@@ -7,6 +7,7 @@ import RouteComparisonPanel from './RouteComparisonPanel';
 import CameraPreviewPanel from './CameraPreviewPanel';
 import CheckpointPanel from './CheckpointPanel';
 import CopilotPanel from './CopilotPanel';
+import VoiceAlertsToggle from './VoiceAlertsToggle';
 import { getDataSources } from '../../lib/config/dataSourceStatus';
 
 interface ContextRailProps {
@@ -251,6 +252,7 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
           <span>CONTEXT RAIL</span>
           <small>{selectedFeature ? "FEATURE SELECTED" : activeSection.toUpperCase()}</small>
         </div>
+        <VoiceAlertsToggle />
         <Button label="More context">•••</Button>
       </div>
       

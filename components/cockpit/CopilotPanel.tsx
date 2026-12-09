@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useCityContext } from '../../lib/contexts/CityContext';
 import { buildRiskBrief } from '../../lib/copilot/riskBrief';
+import { speak, useSpeechSupported } from '../../lib/voice/speech';
 import type { CopilotResponse } from '../../lib/copilot/ask';
 
 interface Turn { question: string; answer: string; source: CopilotResponse['source'] }
@@ -19,6 +20,7 @@ export default function CopilotPanel() {
   const [question, setQuestion] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
+  const canSpeak = useSpeechSupported();
 
   const ask = async (q: string) => {
     if (!mobilityState || !q.trim() || busy) return;
@@ -72,7 +74,12 @@ export default function CopilotPanel() {
           <div key={i} className="rail-section" style={{ padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <span className="text-[11px] font-semibold text-[var(--tp-text-muted)]">{t.question}</span>
             <span className="text-[13px] text-[var(--tp-text-primary)] leading-relaxed">{t.answer}</span>
-            <span className="text-[10px] uppercase tracking-wider text-[var(--tp-accent)] font-bold">{SOURCE_LABEL[t.source]}</span>
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] uppercase tracking-wider text-[var(--tp-accent)] font-bold">{SOURCE_LABEL[t.source]}</span>
+              {canSpeak && (
+                <button onClick={() => speak(t.answer)} aria-label="Read answer aloud" className="text-[11px] text-[var(--tp-text-muted)] hover:text-[var(--tp-accent)]">🔊 Speak</button>
+              )}
+            </div>
           </div>
         ))}
       </div>
