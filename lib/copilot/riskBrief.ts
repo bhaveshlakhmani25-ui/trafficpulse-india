@@ -36,30 +36,43 @@ export function buildRiskBrief(state: MobilityState, maxRoads = 5): RiskBrief {
   };
 }
 
-const describe = (r: RiskBrief['topRisks'][number]) =>
-  `${r.road}: ${r.level} risk (${r.score}/100, confidence ${Math.round(r.confidence * 100)}%)` +
-  (r.factors.length ? ` because of ${r.factors.join(', ').toLowerCase()}` : '');
+const LEVEL_HI: Record<RiskLevel, string> = { HIGH: 'उच्च', ELEVATED: 'बढ़ा हुआ', MODERATE: 'मध्यम', LOW: 'कम' };
+
+function describe(r: RiskBrief['topRisks'][number], hi: boolean) {
+  if (hi) {
+    return `${r.road}: ${LEVEL_HI[r.level]} जोखिम (${r.score}/100, भरोसा ${Math.round(r.confidence * 100)}%)` +
+      (r.factors.length ? `, कारण: ${r.factors.join(', ').toLowerCase()}` : '');
+  }
+  return `${r.road}: ${r.level} risk (${r.score}/100, confidence ${Math.round(r.confidence * 100)}%)` +
+    (r.factors.length ? ` because of ${r.factors.join(', ').toLowerCase()}` : '');
+}
 
 /** Deterministic answer built only from the brief. Used when no LLM key is set or the call fails. */
 export function answerOffline(question: string, brief: RiskBrief): string {
   const q = question.toLowerCase();
-  const note = ` (${brief.dataNote})`;
+  const hi = /[\u0900-\u097F]/.test(question); // Devanagari script -> answer in Hindi
+  const note = hi ? ' (डेमो डेटा: ट्रैफ़िक और मौसम सिम्युलेटेड हैं।)' : ` (${brief.dataNote})`;
+  const d = (r: RiskBrief['topRisks'][number]) => describe(r, hi);
   const named = brief.topRisks.find(r => q.includes(r.road.toLowerCase()));
 
-  if (named) return `${describe(named)}.${note}`;
-  if (/rain|weather|wet|fog|visib|mausam|baarish/.test(q)) {
-    return brief.weather
-      ? `Right now: ${brief.weather.rainfall.toLowerCase()} rain, ${brief.weather.visibility.toLowerCase()} visibility in ${brief.city}. Rain and poor visibility raise the risk score on every road.${note}`
-      : `No weather data is loaded for ${brief.city}.${note}`;
+  if (named) return `${d(named)}.${note}`;
+  if (/rain|weather|wet|fog|visib|mausam|baarish|मौसम|बारिश|कोहरा/.test(q)) {
+    if (!brief.weather) return hi ? `${brief.city} के लिए मौसम डेटा उपलब्ध नहीं है।${note}` : `No weather data is loaded for ${brief.city}.${note}`;
+    return hi
+      ? `अभी ${brief.city} में बारिश: ${brief.weather.rainfall}, दृश्यता: ${brief.weather.visibility}। बारिश और कम दृश्यता हर सड़क का जोखिम बढ़ाती है।${note}`
+      : `Right now: ${brief.weather.rainfall.toLowerCase()} rain, ${brief.weather.visibility.toLowerCase()} visibility in ${brief.city}. Rain and poor visibility raise the risk score on every road.${note}`;
   }
-  if (/incident|accident|crash|durghatna/.test(q)) {
-    return brief.activeIncidents.length
-      ? `Active incidents: ${brief.activeIncidents.map(i => `${i.type} (${i.severity}) on ${i.road}`).join('; ')}.${note}`
-      : `No active incidents in ${brief.city} right now.${note}`;
+  if (/incident|accident|crash|durghatna|दुर्घटना|हादसा/.test(q)) {
+    if (!brief.activeIncidents.length) return hi ? `${brief.city} में अभी कोई सक्रिय दुर्घटना नहीं है।${note}` : `No active incidents in ${brief.city} right now.${note}`;
+    const list = brief.activeIncidents.map(i => hi ? `${i.road} पर ${i.type} (${i.severity})` : `${i.type} (${i.severity}) on ${i.road}`).join('; ');
+    return hi ? `सक्रिय घटनाएँ: ${list}।${note}` : `Active incidents: ${list}.${note}`;
   }
-  if (!brief.topRisks.length) return `No risk scores are available for ${brief.city} yet.${note}`;
-  if (/safe|avoid|worst|danger|risk|khatar|surakshit|highest/.test(q)) {
-    return `Highest-risk roads in ${brief.city}: ${brief.topRisks.slice(0, 3).map(describe).join('; ')}.${note}`;
+  if (!brief.topRisks.length) return hi ? `${brief.city} के लिए अभी कोई जोखिम स्कोर नहीं है।${note}` : `No risk scores are available for ${brief.city} yet.${note}`;
+  if (/safe|avoid|worst|danger|risk|khatar|surakshit|highest|खतर|सुरक्षित|जोखिम/.test(q)) {
+    const top = brief.topRisks.slice(0, 3).map(d).join('; ');
+    return hi ? `${brief.city} की सबसे जोखिम भरी सड़कें: ${top}।${note}` : `Highest-risk roads in ${brief.city}: ${top}.${note}`;
   }
-  return `Top risk in ${brief.city}: ${describe(brief.topRisks[0])}. Ask about a specific road, the weather, or incidents.${note}`;
+  return hi
+    ? `${brief.city} में सबसे बड़ा जोखिम: ${d(brief.topRisks[0])}। किसी सड़क, मौसम या दुर्घटना के बारे में पूछें।${note}`
+    : `Top risk in ${brief.city}: ${d(brief.topRisks[0])}. Ask about a specific road, the weather, or incidents.${note}`;
 }

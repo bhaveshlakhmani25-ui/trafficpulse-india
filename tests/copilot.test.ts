@@ -49,4 +49,11 @@ describe('answerOffline', () => {
     const empty: RiskBrief = { ...brief, topRisks: [], activeIncidents: [], weather: null };
     expect(answerOffline('which road is worst', empty)).toMatch(/No risk scores/);
   });
+
+  it('answers Devanagari questions in Hindi, including the suggestion chip', () => {
+    const a = answerOffline('क्या सबसे खतरनाक सड़क कौन सी है?', brief);
+    expect(a).toMatch(/सबसे जोखिम भरी सड़कें/);
+    expect(a).toMatch(/Ring Road: उच्च जोखिम \(80\/100/);
+    expect(answerOffline('बारिश में क्या हाल है?', brief)).toMatch(/बारिश: Heavy/);
+  });
 });
