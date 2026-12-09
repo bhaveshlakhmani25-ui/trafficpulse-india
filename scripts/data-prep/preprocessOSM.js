@@ -35,8 +35,7 @@ const laneMap = {
     'unclassified': 1
 };
 
-function processCity(cityName, cityId) {
-    const rawPath = path.join(__dirname, `${cityName}_osm_full.json`);
+function processCity(cityName, cityId, rawPath = path.join(__dirname, `${cityName}_osm_full.json`)) {
     if (!fs.existsSync(rawPath)) return;
     
     console.log(`Processing ${cityName}...`);
@@ -119,7 +118,7 @@ function processCity(cityName, cityId) {
         }
     }
     
-    const outPath = path.join(__dirname, `../public/data/cities/${cityId}-roads.json`);
+    const outPath = path.join(__dirname, `../../public/data/cities/${cityId}-roads.json`);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, JSON.stringify(segments));
     
@@ -134,7 +133,12 @@ function processCity(cityName, cityId) {
     console.log('---------------------------------');
 }
 
-processCity('delhi', 'delhi');
-processCity('mumbai', 'mumbai');
-processCity('bengaluru', 'bengaluru');
+// Usage: node scripts/data-prep/preprocessOSM.js <raw-overpass.json> <cityId>
+const [rawArg, cityArg] = process.argv.slice(2);
+if (rawArg && cityArg) {
+    processCity(cityArg, cityArg, path.resolve(rawArg));
+} else {
+    console.error('usage: preprocessOSM.js <raw-overpass.json> <cityId>');
+    process.exit(1);
+}
 

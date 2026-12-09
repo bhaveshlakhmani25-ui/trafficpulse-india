@@ -1,0 +1,174 @@
+{
+  "kind": "blackspot_list",
+  "provenance": "OFFICIAL_BLACKSPOT_LIST",
+  "source": {
+    "publisher": "Delhi Traffic Police annual accident-prone locations list (2025), as reported by Swarajya",
+    "url": "https://swarajyamag.com/news-brief/delhi-traffic-police-identifies-153-accident-prone-spots-grand-trunk-road-records-13-fatal-crashes-at-swaroop-nagar",
+    "publishedAt": "2026-10-22",
+    "coverage": "10 of 153 black spots (only those named in the article); counts are fatal crashes in 2025",
+    "measure": "fatal crashes",
+    "period": "2025"
+  },
+  "spots": [
+    {
+      "id": "dtp-2025-01",
+      "name": "Swaroop Nagar",
+      "road": "Grand Trunk Road",
+      "city": "delhi",
+      "lon": 77.151693,
+      "lat": 28.759644,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Swaroop Nagar, Delhi",
+        "matched": "Swaroop Nagar, Civil Lines, Delhi, North Delhi, Delhi, 110042, India",
+        "matchType": "place/suburb"
+      },
+      "count": 13
+    },
+    {
+      "id": "dtp-2025-02",
+      "name": "Mukarba Chowk",
+      "road": "Grand Trunk Road",
+      "city": "delhi",
+      "lon": 77.151945,
+      "lat": 28.732223,
+      "precision": "exact",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Mukarba Chowk, Delhi",
+        "matched": "Mukarba Chowk, Outer Ring Road, Basant Dada Patil Nagar, Bhalswa, Civil Lines, Delhi, North Delhi, Delhi, 110042, India",
+        "matchType": "highway/bus_stop"
+      },
+      "count": 7
+    },
+    {
+      "id": "dtp-2025-03",
+      "name": "Libas Pur bus stand",
+      "road": "Grand Trunk Road",
+      "city": "delhi",
+      "lon": 77.142996,
+      "lat": 28.753427,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Libaspur, Delhi",
+        "matched": "Libaspur, Swaroop Nagar, Civil Lines, Delhi, North Delhi, Delhi, 110042, India",
+        "matchType": "place/neighbourhood"
+      },
+      "count": 7
+    },
+    {
+      "id": "dtp-2025-04",
+      "name": "Singhu Border",
+      "road": "Grand Trunk Road",
+      "city": "delhi",
+      "lon": 77.134653,
+      "lat": 28.852886,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Singhu, Delhi",
+        "matched": "Singhu, Narela, Delhi, Outer North Delhi, Delhi, India",
+        "matchType": "boundary/political"
+      },
+      "count": 7
+    },
+    {
+      "id": "dtp-2025-05",
+      "name": "Bhalswa Chowk",
+      "road": "Outer Ring Road",
+      "city": "delhi",
+      "lon": 77.172044,
+      "lat": 28.741674,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Bhalswa Lake, Delhi",
+        "matched": "Bhalswa Lake Boating Point, Rajiv Nagar Extension, Bhalswa, Civil Lines, New Delhi, North Delhi, Delhi, India",
+        "matchType": "natural/lake"
+      },
+      "count": 7
+    },
+    {
+      "id": "dtp-2025-06",
+      "name": "Haiderpur Metro Station",
+      "road": "Outer Ring Road",
+      "city": "delhi",
+      "lon": 77.149104,
+      "lat": 28.72994,
+      "precision": "exact",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Haiderpur Badli Mor",
+        "matched": "Haiderpur Badli Mor, Outer Ring Road, Govind Mohalla, Keshavpuram, Delhi, Central North Delhi, Delhi, 110089, India",
+        "matchType": "railway/station"
+      },
+      "count": 7
+    },
+    {
+      "id": "dtp-2025-07",
+      "name": "ISBT Kashmere Gate",
+      "road": "Ring Road",
+      "city": "delhi",
+      "lon": 77.230423,
+      "lat": 28.668696,
+      "precision": "exact",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Kashmere Gate ISBT, Delhi",
+        "matched": "Kashmere Gate ISBT, Mahatma Gandhi Marg, Kashmere Gate, Sadar Bazar, Old Delhi, City & Sadar, Delhi, Old Delhi, Delhi, 110006, India",
+        "matchType": "amenity/bus_station"
+      },
+      "count": 8
+    },
+    {
+      "id": "dtp-2025-08",
+      "name": "Azadpur Chowk",
+      "road": null,
+      "city": "delhi",
+      "lon": 77.181949,
+      "lat": 28.705782,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Azadpur, Delhi",
+        "matched": "Azadpur (Pink Line), Mahatma Gandhi Marg, Ashok Vihar, Shalimar Bagh, Keshavpuram, Delhi, Central North Delhi, Delhi, 110088, India",
+        "matchType": "railway/station"
+      },
+      "count": 6
+    },
+    {
+      "id": "dtp-2025-09",
+      "name": "Modi Mill flyover",
+      "road": "Mathura Road",
+      "city": "delhi",
+      "lon": 77.267965,
+      "lat": 28.556159,
+      "precision": "exact",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Modi Mill Flyover, Delhi",
+        "matched": "Modi Mill Flyover, Okhla, Central, Delhi, South East Delhi, Delhi, 110020, India",
+        "matchType": "highway/primary"
+      },
+      "count": 4
+    },
+    {
+      "id": "dtp-2025-10",
+      "name": "Tughlaqabad Road Metro Station",
+      "road": "Mathura Road",
+      "city": "delhi",
+      "lon": 77.299382,
+      "lat": 28.502543,
+      "precision": "exact",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Tughlakabad Station, Delhi",
+        "matched": "Tughlakabad, Mathura Road, Badarpur, Central, Delhi, South East Delhi, Delhi, 110044, India",
+        "matchType": "railway/station"
+      },
+      "count": 4
+    }
+  ]
+}

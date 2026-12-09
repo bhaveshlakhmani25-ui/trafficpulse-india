@@ -3,7 +3,7 @@ import { askCopilot, parseRequest } from '../lib/copilot/ask';
 import { RiskBrief } from '../lib/copilot/riskBrief';
 
 const brief: RiskBrief = {
-  city: 'delhi', dataNote: 'SIMULATED', weather: null, activeIncidents: [],
+  city: 'delhi', dataNote: 'SIMULATED', weather: null, activeIncidents: [], blackSpots: [], blackSpotSource: null,
   topRisks: [{ road: 'Ring Road', score: 80, level: 'HIGH', confidence: 0.7, factors: ['Rainfall'] }],
 };
 const req = { question: 'Is Ring Road safe?', brief };

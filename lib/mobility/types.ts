@@ -1,5 +1,5 @@
-export type SourceType = 'simulation' | 'mapbox' | 'iudx' | 'user';
-export type Provenance = 'DEMO_SIMULATION' | 'MAPBOX_DIRECTIONS_API' | 'IUDX_ADAPTIVE_TRAFFIC' | 'BTP_HISTORICAL' | 'SYSTEM_GENERATED' | 'CITY_SIMULATION';
+export type SourceType = 'simulation' | 'mapbox' | 'iudx' | 'user' | 'open-meteo';
+export type Provenance = 'DEMO_SIMULATION' | 'MAPBOX_DIRECTIONS_API' | 'IUDX_ADAPTIVE_TRAFFIC' | 'BTP_HISTORICAL' | 'SYSTEM_GENERATED' | 'CITY_SIMULATION' | 'OPEN_METEO' | 'OFFICIAL_BLACKSPOT_LIST' | 'OFFICIAL_CRASH_LOG';
 export type IncidentType = 'accident' | 'breakdown' | 'construction' | 'hazard' | 'congestion';
 export type IncidentSeverity = 'low' | 'medium' | 'high' | 'critical';
 export type TrafficState = 'free-flow' | 'moderate' | 'congested' | 'severe';
@@ -156,7 +156,8 @@ export interface Alert extends BaseEntity {
   type: string;
   title: string;
   roadName: string;
-  distanceMeters: number;
+  /** metres along the active route; undefined when there is no route or it is off-route */
+  distanceMeters?: number;
   expectedDelaySeconds: number;
   timestamp: string; // ISO string
   incidentId?: string;
@@ -179,6 +180,8 @@ export interface MobilityState {
   weather: WeatherImpact | null;
   forecasts: TrafficForecast[];
   incidentRisks: IncidentRisk[];
+  /** real accident locations for this city, with their source (may lie outside the loaded road network) */
+  blackSpotData: import('../blackspots/blackSpots').BlackSpotDataset | null;
   alerts: Alert[];
   evidence: Evidence[];
   recommendedRouteId?: string;

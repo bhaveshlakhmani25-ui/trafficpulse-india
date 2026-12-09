@@ -1,4 +1,4 @@
-import { MobilityState, IncidentRisk, Evidence, Provenance } from '../mobility/types';
+import { MobilityState, IncidentRisk, Evidence, Provenance, DataClass } from '../mobility/types';
 import { scoreRisk } from '../risk/riskModel';
 import { HistoricalPriors } from '../risk/historicalPriors';
 
@@ -20,6 +20,13 @@ export class IncidentRiskEngine {
     for (const segment of state.segments) {
       const roadCondition = state.roadConditions.find(rc => rc.roadName === segment.roadName);
       const prior = priors?.[segment.id] ?? priors?.[segment.roadName];
+      const incident = state.incidents.find(i => i.roadName === segment.roadName && i.status === 'active');
+      // Evidence inherits the data class of the input it came from, so simulated inputs never show as observed.
+      const inputClass: Record<string, DataClass | undefined> = {
+        speed_collapse: segment.dataClass, stop_go: segment.dataClass,
+        rain: state.weather?.dataClass, visibility: state.weather?.dataClass,
+        road_condition: roadCondition?.dataClass, active_incident: incident?.dataClass,
+      };
 
       const result = scoreRisk({
         roadClass: segment.roadClass,
@@ -29,19 +36,20 @@ export class IncidentRiskEngine {
         rainfall: state.weather?.rainfall ?? 'None',
         visibility: state.weather?.visibility ?? 'Clear',
         poorRoadCondition: !!roadCondition && (roadCondition.surfaceQuality === 'Poor' || roadCondition.potholeRisk === 'High' || roadCondition.safetyRisk === 'High'),
-        activeIncident: state.incidents.some(i => i.roadName === segment.roadName && i.status === 'active'),
-        historicalPrior: prior,
+        activeIncident: !!incident,
+        historicalPrior: prior?.prior,
+        historicalDetail: prior?.detail,
       });
 
       const evidenceIds: string[] = [];
       for (const f of result.factors) {
         const id = `ev-risk-${segment.id}-${f.key}`;
         const historical = f.key === 'historical';
-        const provenance: Provenance = historical ? 'BTP_HISTORICAL' : 'SYSTEM_GENERATED';
+        const provenance: Provenance = historical && prior ? prior.provenance : 'SYSTEM_GENERATED';
         evidence.push({
           id, type: f.key, source: segment.id, observedAt: generatedAt,
           value: f.detail, contribution: `${f.label} (+${f.points})`,
-          provenance, dataClass: historical ? 'HISTORICAL' : f.dataBacked ? 'OBSERVED' : 'PREDICTED',
+          provenance, dataClass: historical ? 'HISTORICAL' : f.dataBacked ? (inputClass[f.key] ?? 'OBSERVED') : 'PREDICTED',
         });
         evidenceIds.push(id);
       }

@@ -3,7 +3,7 @@ import { CityRegistry } from '../../config/CityRegistry';
 
 const SOURCE: SourceType = 'simulation';
 const PROV: Provenance = 'CITY_SIMULATION';
-const OBSERVED: DataClass = 'OBSERVED';
+const SIMULATED: DataClass = 'SIMULATED';
 
 export const getFallbackSimulation = (cityId: string) => {
   const cityConfig = CityRegistry.getCityConfig(cityId);
@@ -34,7 +34,7 @@ export const getFallbackSimulation = (cityId: string) => {
         trend: 'stable',
         sourceType: SOURCE,
         provenance: PROV,
-        dataClass: OBSERVED,
+        dataClass: SIMULATED,
         timestamp: new Date().toISOString(),
       }
     ] as TrafficSegment[],
@@ -54,7 +54,7 @@ export const getFallbackSimulation = (cityId: string) => {
         observedAt: new Date().toISOString(),
         sourceType: SOURCE,
         provenance: PROV,
-        dataClass: OBSERVED
+        dataClass: SIMULATED
       }
     ] as TrafficIntelligenceNode[],
     
@@ -70,7 +70,7 @@ export const getFallbackSimulation = (cityId: string) => {
         lastUpdated: new Date().toISOString(),
         sourceType: SOURCE,
         provenance: PROV,
-        dataClass: OBSERVED
+        dataClass: SIMULATED
       }
     ] as Camera[],
 
@@ -87,7 +87,7 @@ export const getFallbackSimulation = (cityId: string) => {
       confidence: 'Low',
       sourceType: SOURCE,
       provenance: PROV,
-      dataClass: OBSERVED
+      dataClass: SIMULATED
     } as WeatherImpact,
 
     demoIncident: {
@@ -101,7 +101,7 @@ export const getFallbackSimulation = (cityId: string) => {
       status: 'active',
       sourceType: SOURCE,
       provenance: PROV,
-      dataClass: OBSERVED
+      dataClass: SIMULATED
     } as Incident,
 
     routes: [
@@ -118,7 +118,7 @@ export const getFallbackSimulation = (cityId: string) => {
         hasAlternatives: false,
         sourceType: SOURCE,
         provenance: PROV,
-        dataClass: OBSERVED
+        dataClass: SIMULATED
       }
     ] as Route[]
   };

@@ -53,14 +53,14 @@ export default function FeaturePanel({ view }: { view: string }) {
       badgeType = "Predicted";
       facts = [
         ["HIGH RISKS", highRisk.toString().padStart(2, '0')],
-        ["CONFIDENCE", "85%"],
+        ["CONFIDENCE", mobilityState.incidentRisks.length ? `${Math.round(100 * mobilityState.incidentRisks.reduce((a, b) => a + b.confidence, 0) / mobilityState.incidentRisks.length)}%` : "--"],
         ["AVG SCORE", `${Math.round(mobilityState.incidentRisks.reduce((a, b) => a + b.score, 0) / (mobilityState.incidentRisks.length || 1))}/100`]
       ];
       break;
     case "roadQuality":
       title = "Road Quality";
       intro = "Surface quality and ride consistency on the active route.";
-      badgeType = "Historical";
+      badgeType = mobilityState.roadConditions[0]?.dataClass === 'SIMULATED' ? "Simulated" : "Observed";
       const poorRoads = mobilityState.roadConditions.filter(r => r.surfaceQuality === 'Poor').length;
       facts = [
         ["MONITORED", mobilityState.roadConditions.length.toString().padStart(2, '0')],
@@ -110,8 +110,10 @@ export default function FeaturePanel({ view }: { view: string }) {
       intro = "Transparent provenance for every layer in the current network view.";
       facts = [
         ["OSM GEOMETRY", "Loaded"],
-        ["ROUTING", "Mapbox Directions"],
-        ["TRAFFIC MODEL", "Simulated"]
+        ["ROUTING", process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN ? "Mapbox Directions" : "Simulated routes"],
+        ["TRAFFIC MODEL", "Simulated"],
+        ["WEATHER", mobilityState.weather?.provenance === 'OPEN_METEO' ? "Open-Meteo (live)" : "Simulated"],
+        ["ACCIDENT DATA", mobilityState.blackSpotData ? `${mobilityState.blackSpotData.spots.length} ${mobilityState.blackSpotData.kind === 'crash_log' ? 'recent fatal crashes' : 'official black spots'}` : "None published"]
       ];
       break;
     default:

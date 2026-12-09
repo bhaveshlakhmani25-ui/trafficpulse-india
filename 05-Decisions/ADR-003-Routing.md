@@ -2,7 +2,7 @@
 
 ## Status
 
-🟡 PENDING
+🟢 DECIDED (hackathon scope)
 
 ---
 
@@ -634,7 +634,7 @@ This is NOT the final decision.
 
 # 17. Final Decision
 
-**PENDING**
+**Superseded — see the decision update at the end of this file.**
 
 ---
 
@@ -689,4 +689,8 @@ The routing decision will determine:
 Which routing engine will support dynamic routing with mobility penalties?
 
 ## Decision
-**PENDING**
+**Superseded — see the decision update at the end of this file.**
+
+## ✅ Decision update — 9 Dec 2026
+
+Implemented for the hackathon: two simulated demo routes per city scored by a deterministic cost (`lib/routing/scoreRoute.ts`: base time + congestion + incident + forecast penalties). A Mapbox Directions provider exists in `lib/routing` but is not wired into the app yet; it needs `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN`. A risk-aware "safer route" option is in Phase 4 of `docs/FUTURE_SCOPE.md`.

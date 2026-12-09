@@ -479,6 +479,20 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
       }
     });
 
+    // Police black spots (real records). Hollow ring = approximate location.
+    map.current.addSource('blackspots', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.current.addLayer({
+      id: 'blackspots-layer',
+      type: 'circle',
+      source: 'blackspots',
+      paint: {
+        'circle-color': ['case', ['==', ['get', 'precision'], 'exact'], '#7f1d1d', 'rgba(0,0,0,0)'],
+        'circle-radius': ['interpolate', ['linear'], ['coalesce', ['get', 'count'], 3], 1, 6, 30, 14],
+        'circle-stroke-width': 2,
+        'circle-stroke-color': '#f87171'
+      }
+    });
+
     // Vehicles (Symbol)
     map.current.addSource('vehicles', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.current.addLayer({
@@ -592,6 +606,17 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
         properties: { id: inc.id, severity: inc.severity },
       })) : [],
     });
+
+    // Black spots
+    const showBlackSpots = ['overview', 'incidents', 'risk', 'roadAhead'].includes(section);
+    (map.current.getSource('blackspots') as mapboxgl.GeoJSONSource)?.setData({
+      type: 'FeatureCollection',
+      features: showBlackSpots ? (mobilityState.blackSpotData?.spots ?? []).map(b => ({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [b.lon, b.lat] },
+        properties: { id: b.id, name: b.name, count: b.count, precision: b.precision },
+      })) : [],
+    });
   }
 
   const getTrafficColor = (level: string) => {
@@ -688,7 +713,6 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
         </div>
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gray-950 relative">
-          <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-10" />
           <div className="z-10 bg-gray-900/80 backdrop-blur-md p-8 rounded-xl border border-gray-800">
             <h3 className="text-xl font-bold text-white mb-2">Mapbox Configuration Required</h3>
             <p className="text-gray-400 max-w-sm mb-4">

@@ -17,6 +17,8 @@ export interface RiskInputs {
   activeIncident: boolean;
   /** 0-1 share of accidents on this road vs. the city, from REAL data. Omit when unknown. */
   historicalPrior?: number;
+  /** why the prior applies, e.g. the black spot name and its crash count */
+  historicalDetail?: string;
 }
 
 export interface RiskFactor {
@@ -71,7 +73,7 @@ export function scoreRisk(input: RiskInputs): RiskResult {
 
   if (input.historicalPrior !== undefined) {
     const prior = Math.min(1, Math.max(0, input.historicalPrior));
-    add({ key: 'historical', label: 'Historical accident concentration', points: Math.round(prior * 30), detail: `Top ${Math.round((1 - prior) * 100)}% of roads by recorded accidents`, dataBacked: true });
+    add({ key: 'historical', label: 'Historical accident concentration', points: Math.round(prior * 30), detail: input.historicalDetail ?? `Top ${Math.round((1 - prior) * 100)}% of locations by recorded accidents`, dataBacked: true });
   }
 
   const score = Math.min(100, BASE_SCORE + factors.reduce((a, f) => a + f.points, 0));

@@ -18,7 +18,7 @@ export class TrafficForecastEngine {
       // Check for active incidents on this road
       const activeIncidents = state.incidents.filter(i => i.roadName === segment.roadName && i.status === 'active');
       if (activeIncidents.length > 0) {
-        const evId = `ev-inc-${Date.now()}-${Math.random()}`;
+        const evId = `ev-fc-${segment.id}-incident`;
         newEvidence.push({
           id: evId,
           type: 'active_incident',
@@ -27,7 +27,7 @@ export class TrafficForecastEngine {
           value: 'Active incident on road',
           contribution: 'Increases delay and congestion',
           provenance: PROV,
-          dataClass: 'OBSERVED'
+          dataClass: activeIncidents[0].dataClass
         });
         evidenceIds.push(evId);
         contributingFactors.push('Incident upstream');
@@ -40,7 +40,7 @@ export class TrafficForecastEngine {
       const checkpoints = state.checkpoints.filter(c => c.roadId === segment.id);
       for (const chk of checkpoints) {
         if (chk.queueLengthMeters > 100 || chk.trafficDensity === 'high' || chk.trafficDensity === 'critical') {
-          const evId = `ev-q-${Date.now()}-${Math.random()}`;
+          const evId = `ev-fc-${segment.id}-queue-${chk.id}`;
           newEvidence.push({
             id: evId,
             type: 'queue_growth',
@@ -49,7 +49,7 @@ export class TrafficForecastEngine {
             value: `Queue length: ${chk.queueLengthMeters}m`,
             contribution: 'Indicates compounding traffic',
             provenance: PROV,
-            dataClass: 'OBSERVED'
+            dataClass: chk.dataClass
           });
           evidenceIds.push(evId);
           contributingFactors.push('Queue length increasing');
@@ -59,7 +59,7 @@ export class TrafficForecastEngine {
         }
 
         if (chk.averageSpeedKmph < segment.freeFlowSpeedKmh * 0.5) {
-          const evId = `ev-spd-${Date.now()}-${Math.random()}`;
+          const evId = `ev-fc-${segment.id}-speed-${chk.id}`;
           newEvidence.push({
             id: evId,
             type: 'speed_decline',
@@ -68,7 +68,7 @@ export class TrafficForecastEngine {
             value: `Speed dropped to ${chk.averageSpeedKmph} km/h`,
             contribution: 'Significantly below free flow',
             provenance: PROV,
-            dataClass: 'OBSERVED'
+            dataClass: chk.dataClass
           });
           evidenceIds.push(evId);
           contributingFactors.push('Average speed declining');
@@ -80,7 +80,7 @@ export class TrafficForecastEngine {
       confidence = Math.min(0.95, confidence);
 
       forecasts.push({
-        id: `fc-${segment.id}-${Date.now()}`,
+        id: `fc-${segment.id}`, // stable id: alerts derived from it must not look new on every engine run
         segmentId: segment.id,
         currentState: segment.trafficState,
         predictedState,

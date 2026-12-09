@@ -22,7 +22,7 @@ export default function TrafficTrend() {
           <small>PAST 30 MIN → NEXT 15 MIN</small>
         </div>
         <div>
-          <DataClassBadge type="Observed" />
+          <DataClassBadge type="Simulated" />
           <DataClassBadge type="Predicted" />
         </div>
       </div>

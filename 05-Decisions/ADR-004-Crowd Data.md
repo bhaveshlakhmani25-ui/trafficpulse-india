@@ -2,7 +2,7 @@
 
 ## Status
 
-🟡 PENDING
+⏸ DEFERRED
 
 ---
 
@@ -558,7 +558,7 @@ This is NOT the final decision.
 
 # 22. Final Decision
 
-**PENDING**
+**Deferred — see the decision update at the end of this file.**
 
 ---
 
@@ -622,4 +622,8 @@ How will crowd density be measured or estimated?
 - Hybrid model
 
 ## Decision
-**PENDING**
+**Deferred — see the decision update at the end of this file.**
+
+## ⏸ Decision update — 9 Dec 2026
+
+Deferred. No crowd signal is implemented; road-accident risk is the focus. Surat's IUDX occupancy resources are PRIVATE (see the IUDX note), so revisit only if access is granted.

@@ -86,6 +86,13 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  // Starting the demo drive plays the incident scenario; stopping it restores the calm network.
+  const toggleDemoDrive = (active: boolean) => {
+    setDemoDriveActive(active);
+    if (active) demoScenarioEngine.triggerIncident();
+    else demoScenarioEngine.resetScenario(activeCity.id);
+  };
+
   const value: CityContextValue = {
     activeCity,
     activeSection,
@@ -98,7 +105,7 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
     setActiveCity,
     setActiveSection,
     setSelectedFeature,
-    setDemoDriveActive,
+    setDemoDriveActive: toggleDemoDrive,
     setSidebarCollapsed,
     setMapMode,
   };

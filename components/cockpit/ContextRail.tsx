@@ -59,7 +59,7 @@ function MobilityCard({ mobilityState }: { mobilityState: MobilityState }) {
 
   return (
     <section className="rail-section">
-      <div className="section-heading"><span>TRAFFIC INTELLIGENCE</span><DataClassBadge type="Observed" /></div>
+      <div className="section-heading"><span>TRAFFIC INTELLIGENCE</span><DataClassBadge type="Simulated" /></div>
       <div className="intel-grid">
         {rows.map(([label, value]) => (
           <div key={label}>
@@ -113,7 +113,7 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
     <div className="flex flex-col h-full bg-[var(--tp-bg)] w-full">
       {renderSectionHeader('Data Sources', 'System provenance and integrations', "Historical")}
       <div className="p-4 overflow-y-auto no-scrollbar flex flex-col gap-3">
-        {getDataSources({ mapboxToken: process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN }).map((src, i) => (
+        {getDataSources({ mapboxToken: process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN, weatherLive: mobilityState.weather?.provenance === 'OPEN_METEO' }).map((src, i) => (
           <div key={i} className="rail-section" style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <div className="flex justify-between items-center">
               <span className="text-[13px] font-bold text-[var(--tp-text-primary)] tracking-wide">{src.name}</span>
