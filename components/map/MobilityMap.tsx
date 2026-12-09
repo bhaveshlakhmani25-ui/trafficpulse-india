@@ -126,51 +126,51 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
       const props = feature.properties;
       
       const popupNode = document.createElement('div');
-      const popup = new mapboxgl.Popup({ offset: 15, closeButton: true, className: 'custom-popup bg-gray-900 border border-gray-800 rounded-lg p-0 text-white' }).setDOMContent(popupNode);
+      const popup = new mapboxgl.Popup({ offset: 15, closeButton: true, className: 'custom-popup bg-[var(--paper)] border border-[var(--rule)] rounded-none p-0 text-white' }).setDOMContent(popupNode);
       
       const root = createRoot(popupNode);
       root.render(
-        <div className="p-3 w-64 text-sm bg-gray-900 text-white rounded">
-          <div className="font-bold text-xs uppercase tracking-widest text-gray-400 mb-2">ROAD TRAFFIC</div>
+        <div className="p-3 w-64 text-sm bg-[var(--paper)] text-white rounded">
+          <div className="font-bold text-xs uppercase tracking-widest text-[var(--ink-3)] mb-2">ROAD TRAFFIC</div>
           <div className="font-semibold mb-2">{props?.roadName}</div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Traffic:</span>
-            <span className="font-bold text-orange-400">{props?.trafficState?.toUpperCase()}</span>
+            <span className="text-[var(--ink-3)]">Traffic:</span>
+            <span className="font-bold text-[var(--risk-elev)]">{props?.trafficState?.toUpperCase()}</span>
           </div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Current speed:</span>
+            <span className="text-[var(--ink-3)]">Current speed:</span>
             <span>{props?.currentSpeedKmh} km/h</span>
           </div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Free-flow:</span>
+            <span className="text-[var(--ink-3)]">Free-flow:</span>
             <span>{props?.freeFlowSpeedKmh} km/h</span>
           </div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Density:</span>
+            <span className="text-[var(--ink-3)]">Density:</span>
             <span>{props?.density} veh/km/lane</span>
           </div>
-          <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-gray-800">
-            <span className="text-gray-400">Estimated flow:</span>
+          <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-[var(--rule)]">
+            <span className="text-[var(--ink-3)]">Estimated flow:</span>
             <span>{props?.flow} veh/hour</span>
           </div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Modelled capacity:</span>
+            <span className="text-[var(--ink-3)]">Modelled capacity:</span>
             <span>{props?.capacity} veh/hour</span>
           </div>
-          <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-gray-800">
-            <span className="text-blue-400 font-bold uppercase text-[10px]">VISUAL REPRESENTATION</span>
+          <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-[var(--rule)]">
+            <span className="text-[var(--action)] font-bold uppercase text-[10px]">VISUAL REPRESENTATION</span>
           </div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Vehicles shown:</span>
+            <span className="text-[var(--ink-3)]">Vehicles shown:</span>
             <span>{props?.population}</span>
           </div>
           {props?.forecastState && (
-            <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-gray-800">
-              <span className="text-gray-400">Forecast:</span>
-              <span className="text-red-400 font-medium">{props.forecastState.toUpperCase()} in {props.forecastHorizon}m</span>
+            <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-[var(--rule)]">
+              <span className="text-[var(--ink-3)]">Forecast:</span>
+              <span className="text-[var(--risk-high)] font-medium">{props.forecastState.toUpperCase()} in {props.forecastHorizon}m</span>
             </div>
           )}
-          <div className="flex justify-between text-[10px] mt-2 pt-2 text-gray-500">
+          <div className="flex justify-between text-[10px] mt-2 pt-2 text-[var(--ink-3)]">
             <span>Data: SIMULATION</span>
           </div>
         </div>

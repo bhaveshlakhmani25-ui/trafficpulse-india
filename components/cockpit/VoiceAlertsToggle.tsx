@@ -28,7 +28,7 @@ export default function VoiceAlertsToggle() {
       onClick={toggle}
       aria-pressed={enabled}
       title="Speak road-ahead warnings aloud"
-      className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${enabled ? 'border-[var(--tp-accent)] text-[var(--tp-accent)] bg-[var(--tp-accent-dim)]' : 'border-[var(--tp-border)] text-[var(--tp-text-muted)]'}`}
+      className={`text-[11px] font-bold px-2.5 py-1 rounded-none border ${enabled ? 'border-[var(--tp-accent)] text-[var(--tp-accent)] bg-[var(--tp-accent-dim)]' : 'border-[var(--tp-border)] text-[var(--tp-text-muted)]'}`}
     >
       {enabled ? '🔊 Voice on' : '🔈 Voice off'}
     </button>

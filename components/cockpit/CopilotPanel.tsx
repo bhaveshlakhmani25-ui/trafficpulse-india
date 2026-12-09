@@ -54,7 +54,7 @@ export default function CopilotPanel() {
             maxLength={300}
             placeholder="Is Ring Road safe at night?"
             aria-label="Ask the Co-Pilot"
-            className="flex-1 rounded-lg border border-[var(--tp-border)] bg-[var(--tp-surface)] px-3 py-2 text-[13px] text-[var(--tp-text-primary)] outline-none focus:border-[var(--tp-accent)]"
+            className="flex-1 rounded-none border border-[var(--tp-border)] bg-[var(--tp-surface)] px-3 py-2 text-[13px] text-[var(--tp-text-primary)] outline-none focus:border-[var(--tp-accent)]"
           />
           <button type="submit" disabled={busy || !mobilityState} className="button px-3 text-[12px] font-bold disabled:opacity-50">
             {busy ? '…' : 'Ask'}
@@ -62,7 +62,7 @@ export default function CopilotPanel() {
         </form>
         <div className="flex flex-wrap gap-2">
           {SUGGESTIONS.map(s => (
-            <button key={s} onClick={() => ask(s)} disabled={busy || !mobilityState} className="text-[11px] px-2 py-1 rounded-full border border-[var(--tp-border)] text-[var(--tp-text-secondary)] hover:border-[var(--tp-accent)] disabled:opacity-50">
+            <button key={s} onClick={() => ask(s)} disabled={busy || !mobilityState} className="text-[11px] px-2 py-1 rounded-none border border-[var(--tp-border)] text-[var(--tp-text-secondary)] hover:border-[var(--tp-accent)] disabled:opacity-50">
               {s}
             </button>
           ))}

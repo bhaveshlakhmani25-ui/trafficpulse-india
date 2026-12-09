@@ -7,9 +7,9 @@ interface CheckpointPanelProps {
 
 export default function CheckpointPanel({ checkpoint }: CheckpointPanelProps) {
   return (
-    <div className="w-full bg-[var(--tp-surface)] text-[var(--tp-text-primary)] rounded-xl p-5 shadow-sm border border-[var(--tp-border)]">
+    <div className="w-full bg-[var(--tp-surface)] text-[var(--tp-text-primary)] rounded-none p-5 shadow-none border border-[var(--tp-border)]">
       <div className="flex items-center space-x-2 mb-3">
-        <div className="w-2 h-2 rounded-full bg-[var(--tp-accent)] shadow-[0_0_8px_var(--tp-accent)]"></div>
+        <div className="w-2 h-2 rounded-full bg-[var(--tp-accent)]"></div>
         <h3 className="text-[10px] font-bold tracking-widest uppercase text-[var(--tp-text-muted)]">CHECKPOINT</h3>
       </div>
       <p className="text-[14px] font-bold mb-4 text-[var(--tp-text-primary)]">{checkpoint.name}</p>

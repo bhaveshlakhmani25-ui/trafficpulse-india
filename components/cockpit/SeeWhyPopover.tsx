@@ -22,7 +22,7 @@ export default function SeeWhyPopover({ evidence, buttonText = "See Why" }: SeeW
       </button>
 
       {isOpen && (
-        <div className="absolute z-50 mt-2 w-72 bg-[var(--tp-surface)] border border-[var(--tp-border-light)] rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] p-4 right-0 md:left-0 md:right-auto">
+        <div className="absolute z-50 mt-2 w-72 bg-[var(--tp-surface)] border border-[var(--tp-border-light)] rounded-none shadow-[0_2px_6px_rgba(26,29,33,0.12)] p-4 right-0 md:left-0 md:right-auto">
           <h4 className="text-[10px] font-bold text-[var(--tp-text-muted)] uppercase tracking-widest mb-3 border-b border-[var(--tp-border)] pb-2">Intelligence Chain</h4>
           <div className="space-y-4 max-h-64 overflow-y-auto no-scrollbar">
             {evidence.map((ev, i) => (
@@ -34,8 +34,8 @@ export default function SeeWhyPopover({ evidence, buttonText = "See Why" }: SeeW
                 
                 <div className="flex items-start">
                   <div className={`w-3.5 h-3.5 rounded-full mt-0.5 mr-3 shrink-0 z-10 ring-4 ring-[var(--tp-surface)] ${
-                    ev.dataClass === 'OBSERVED' ? 'bg-[var(--tp-accent)] shadow-[0_0_8px_var(--tp-accent)]' :
-                    ev.dataClass === 'HISTORICAL' ? 'bg-purple-500 shadow-[0_0_8px_purple]' : 'bg-emerald-500 shadow-[0_0_8px_green]'
+                    ev.dataClass === 'OBSERVED' ? 'bg-[var(--tp-accent)]' :
+                    ev.dataClass === 'HISTORICAL' ? 'bg-purple-500' : 'bg-[var(--ok)]'
                   }`} />
                   
                   <div className="flex flex-col gap-0.5">

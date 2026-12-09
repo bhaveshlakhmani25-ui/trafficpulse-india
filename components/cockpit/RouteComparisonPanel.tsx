@@ -18,10 +18,10 @@ export default function RouteComparisonPanel({ routes, recommendedId }: RouteCom
           const delayMins = Math.round((r.incidentPenalty + r.congestionPenalty) / 60);
 
           return (
-            <div key={r.id} className={`p-4 rounded-xl border transition-[var(--tp-transition)] shadow-sm ${isRecommended ? 'border-[var(--tp-accent)] bg-[var(--tp-accent-dim)]' : 'border-[var(--tp-border)] bg-[var(--tp-surface)]'}`}>
+            <div key={r.id} className={`p-4 rounded-none border transition-[var(--tp-transition)] shadow-none ${isRecommended ? 'border-[var(--tp-accent)] bg-[var(--tp-accent-dim)]' : 'border-[var(--tp-border)] bg-[var(--tp-surface)]'}`}>
               <div className="flex justify-between items-start mb-3">
                 <div className="flex flex-col gap-1">
-                  {isRecommended && <span className="text-[10px] font-bold text-[var(--tp-accent)] uppercase tracking-widest bg-[var(--tp-accent)]/10 self-start px-2 py-0.5 rounded-full mb-1 shadow-[0_0_8px_var(--tp-accent)]">RECOMMENDED</span>}
+                  {isRecommended && <span className="text-[10px] font-bold text-[var(--tp-accent)] uppercase tracking-widest bg-[var(--tp-accent)]/10 self-start px-2 py-0.5 rounded-full mb-1">RECOMMENDED</span>}
                   <p className="text-[14px] font-bold text-[var(--tp-text-primary)]">{r.name}</p>
                 </div>
                 <div className="text-right flex flex-col gap-0.5">
@@ -30,7 +30,7 @@ export default function RouteComparisonPanel({ routes, recommendedId }: RouteCom
                 </div>
               </div>
               <div className="flex space-x-3 text-[11px] font-bold">
-                <span className={`px-2.5 py-1 rounded-md ${delayMins > 0 ? 'bg-red-500/10 text-red-400 border border-red-500/20' : 'bg-emerald-500/10 text-[var(--tp-traffic-free)] border border-emerald-500/20'}`}>
+                <span className={`px-2.5 py-1 rounded-none ${delayMins > 0 ? 'bg-[var(--risk-high-tint)] text-[var(--risk-high)] border border-[var(--risk-high)]' : 'bg-[var(--ok-tint)] text-[var(--tp-traffic-free)] border border-[var(--ok)]'}`}>
                   Delay: +{delayMins} min
                 </span>
               </div>

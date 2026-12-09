@@ -11,6 +11,12 @@ import RiskiestRoads from './RiskiestRoads';
 import VoiceAlertsToggle from './VoiceAlertsToggle';
 import { getDataSources } from '../../lib/config/dataSourceStatus';
 
+const SECTION_NAMES: Record<string, string> = {
+  overview: 'overview', roadAhead: 'road ahead', traffic: 'traffic', incidents: 'incidents', risk: 'risk and forecast',
+  roadQuality: 'road quality', cameras: 'cameras', checkpoints: 'checkpoints', weather: 'weather', routes: 'routes',
+  copilot: 'Risk Co-Pilot', dataSources: 'data sources',
+};
+
 interface ContextRailProps {
   mobilityState: MobilityState;
 }
@@ -224,10 +230,9 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
       <div className="rail-title">
         <div>
           <span>Details</span>
-          <small>{selectedFeature ? "FEATURE SELECTED" : activeSection.toUpperCase()}</small>
+          <small>{selectedFeature ? "selected feature" : SECTION_NAMES[activeSection] ?? activeSection}</small>
         </div>
         <VoiceAlertsToggle />
-        <Button label="More context">•••</Button>
       </div>
       
       {selectedFeature && (
@@ -236,7 +241,7 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
             onClick={() => setSelectedFeature(null)}
             className="w-full justify-center"
           >
-            ← BACK TO {activeSection.toUpperCase()}
+            ← Back to {SECTION_NAMES[activeSection] ?? activeSection}
           </Button>
         </div>
       )}

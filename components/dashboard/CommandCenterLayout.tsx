@@ -28,7 +28,7 @@ export default function CommandCenterLayout() {
 
   if (!activeCity) {
     return (
-      <div className="flex items-center justify-center h-screen w-full bg-gray-950">
+      <div className="flex items-center justify-center h-screen w-full bg-[var(--paper)]">
         <LocationSelector 
           onCitySelected={(cityName) => {}} 
         />
