@@ -487,7 +487,7 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
       source: 'blackspots',
       paint: {
         'circle-color': ['case', ['==', ['get', 'precision'], 'exact'], '#7f1d1d', 'rgba(0,0,0,0)'],
-        'circle-radius': ['interpolate', ['linear'], ['get', 'fatalCrashes'], 1, 6, 13, 14],
+        'circle-radius': ['interpolate', ['linear'], ['coalesce', ['get', 'count'], 3], 1, 6, 30, 14],
         'circle-stroke-width': 2,
         'circle-stroke-color': '#f87171'
       }
@@ -611,10 +611,10 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
     const showBlackSpots = ['overview', 'incidents', 'risk', 'roadAhead'].includes(section);
     (map.current.getSource('blackspots') as mapboxgl.GeoJSONSource)?.setData({
       type: 'FeatureCollection',
-      features: showBlackSpots ? mobilityState.blackSpots.map(b => ({
+      features: showBlackSpots ? (mobilityState.blackSpotData?.spots ?? []).map(b => ({
         type: 'Feature',
         geometry: { type: 'Point', coordinates: [b.lon, b.lat] },
-        properties: { id: b.id, name: b.name, fatalCrashes: b.fatalCrashes, precision: b.precision },
+        properties: { id: b.id, name: b.name, count: b.count, precision: b.precision },
       })) : [],
     });
   }

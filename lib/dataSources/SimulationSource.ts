@@ -16,6 +16,11 @@ export class SimulationSource implements TrafficSource, IncidentSource, Checkpoi
   private static segmentCache: Map<string, TrafficSegment[]> = new Map();
   private static activeRequest: AbortController | null = null;
   
+  /** true once a real OSM road file has loaded for this city (false for simulated fallback geometry) */
+  static hasRealRoadNetwork(cityId: string): boolean {
+    return SimulationSource.segmentCache.has(cityId);
+  }
+
   private getSimulationData(cityId: string) {
     if (cityId === 'bengaluru') return getBengaluruSimulation();
     if (cityId === 'delhi') return getDelhiSimulation();

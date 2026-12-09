@@ -15,10 +15,14 @@ const state = {
     { ...base, id: 'r3', roadId: 's3', riskLevel: 'LOW', score: 12, confidence: 0.4, contributingFactors: [] },
   ],
   incidents: [{ roadName: 'Ring Road', type: 'accident', severity: 'high', status: 'active' }],
-  blackSpots: [
-    { name: 'Swaroop Nagar', road: 'Grand Trunk Road', fatalCrashes: 13, year: 2025, precision: 'approximate' },
-    { name: 'ISBT Kashmere Gate', road: 'Ring Road', fatalCrashes: 8, year: 2025, precision: 'exact' },
-  ],
+  blackSpotData: {
+    kind: 'blackspot_list',
+    source: { publisher: 'Delhi Traffic Police list', measure: 'fatal crashes', period: '2025' },
+    spots: [
+      { name: 'ISBT Kashmere Gate', road: 'Ring Road', count: 8, precision: 'exact' },
+      { name: 'Swaroop Nagar', road: 'Grand Trunk Road', count: 13, precision: 'approximate' },
+    ],
+  },
   weather: { rainfall: 'Heavy', visibility: 'Reduced' },
 } as unknown as MobilityState;
 
@@ -69,7 +73,20 @@ describe('answerOffline', () => {
 
   it('lists real police black spots, worst first, in English and Hindi', () => {
     const a = answerOffline('Where are the accident black spots?', brief);
-    expect(a).toMatch(/Swaroop Nagar \(Grand Trunk Road\): 13 fatal crashes, 2025; ISBT Kashmere Gate/);
-    expect(answerOffline('ब्लैक स्पॉट कहाँ हैं?', brief)).toMatch(/13 घातक दुर्घटनाएँ/);
+    expect(a).toMatch(/\(2025\): Swaroop Nagar \(Grand Trunk Road\): 13 fatal crashes; ISBT Kashmere Gate/);
+    expect(a).toMatch(/Real data: Delhi Traffic Police list/);
+    expect(answerOffline('ब्लैक स्पॉट कहाँ हैं?', brief)).toMatch(/वास्तविक डेटा: Delhi Traffic Police list/);
+  });
+
+  it('says "count not published" for name-only lists and labels crash logs as recent crashes', () => {
+    const names = buildRiskBrief({ ...state, blackSpotData: { kind: 'blackspot_list', source: { publisher: 'BMC', measure: null, period: '2019–2021' }, spots: [{ name: 'Sion Circle', road: null, count: null, precision: 'exact' }] } } as unknown as MobilityState);
+    expect(answerOffline('black spots?', names)).toMatch(/Sion Circle: listed \(count not published\)/);
+    const log = buildRiskBrief({ ...state, blackSpotData: { kind: 'crash_log', source: { publisher: 'Kolkata Police', measure: 'killed in fatal crashes', period: 'Nov 2026' }, spots: [{ name: 'A.J.C. Bose Road at Minto Park', road: 'A.J.C. Bose Road', count: 1, precision: 'approximate' }] } } as unknown as MobilityState);
+    expect(answerOffline('accident prone places?', log)).toMatch(/^Recent fatal crashes in delhi \(Nov 2026\): A\.J\.C\. Bose Road at Minto Park: 1 killed in fatal crashes/);
+  });
+
+  it('says plainly when a city has no published data', () => {
+    const none = buildRiskBrief({ ...state, blackSpotData: null } as unknown as MobilityState);
+    expect(answerOffline('black spots?', none)).toMatch(/No public, location-level accident list/);
   });
 });

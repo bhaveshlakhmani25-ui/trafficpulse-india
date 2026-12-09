@@ -8,7 +8,9 @@ export interface RiskBrief {
   activeIncidents: { road: string; type: string; severity: string }[];
   topRisks: { road: string; score: number; level: RiskLevel; confidence: number; factors: string[] }[];
   /** real police black spots (fatal crashes), most dangerous first */
-  blackSpots: { name: string; road: string | null; fatalCrashes: number; year: number; locationApproximate: boolean }[];
+  blackSpots: { name: string; road: string | null; count: number | null; locationApproximate: boolean }[];
+  /** where the accident locations come from; null when the city has no published data */
+  blackSpotSource: { kind: 'blackspot_list' | 'crash_log'; publisher: string; measure: string | null; period: string } | null;
 }
 
 const LEVEL_ORDER: RiskLevel[] = ['HIGH', 'ELEVATED', 'MODERATE', 'LOW'];
@@ -36,10 +38,13 @@ export function buildRiskBrief(state: MobilityState, maxRoads = 5): RiskBrief {
     weather: state.weather ? { rainfall: state.weather.rainfall, visibility: state.weather.visibility, live: weatherLive } : null,
     activeIncidents: state.incidents.filter(i => i.status === 'active').map(i => ({ road: i.roadName, type: i.type, severity: i.severity })),
     topRisks,
-    blackSpots: [...(state.blackSpots ?? [])]
-      .sort((a, b) => b.fatalCrashes - a.fatalCrashes)
+    blackSpots: [...(state.blackSpotData?.spots ?? [])]
+      .sort((a, b) => (b.count ?? -1) - (a.count ?? -1))
       .slice(0, 5)
-      .map(b => ({ name: b.name, road: b.road, fatalCrashes: b.fatalCrashes, year: b.year, locationApproximate: b.precision !== 'exact' })),
+      .map(b => ({ name: b.name, road: b.road, count: b.count, locationApproximate: b.precision !== 'exact' })),
+    blackSpotSource: state.blackSpotData
+      ? { kind: state.blackSpotData.kind, publisher: state.blackSpotData.source.publisher, measure: state.blackSpotData.source.measure, period: state.blackSpotData.source.period }
+      : null,
   };
 }
 
@@ -67,11 +72,21 @@ export function answerOffline(question: string, brief: RiskBrief): string {
   if (named) return `${d(named)}.${note}`;
   if (/black ?spot|accident.?prone|history|histor|past|record|ब्लैक|इतिहास|पिछल/.test(q)) {
     const spots = brief.blackSpots ?? [];
-    if (!spots.length) return hi ? `${brief.city} के लिए अभी कोई पुलिस ब्लैक-स्पॉट डेटा लोड नहीं है।` : `No police black-spot data is loaded for ${brief.city} yet.`;
-    const list = spots.map(b => `${b.name}${b.road ? ` (${b.road})` : ''}: ${b.fatalCrashes} ${hi ? 'घातक दुर्घटनाएँ' : 'fatal crashes'}, ${b.year}`).join('; ');
+    const src = brief.blackSpotSource;
+    if (!spots.length || !src) {
+      return hi
+        ? `${brief.city} के लिए कोई सार्वजनिक, स्थान-वार दुर्घटना सूची नहीं मिली।`
+        : `No public, location-level accident list was found for ${brief.city}.`;
+    }
+    const amount = (b: RiskBrief['blackSpots'][number]) =>
+      b.count === null ? (hi ? 'सूची में (संख्या प्रकाशित नहीं)' : 'listed (count not published)') : `${b.count} ${src.measure ?? ''}`.trim();
+    const list = spots.map(b => `${b.name}${b.road && !b.name.includes(b.road) ? ` (${b.road})` : ''}: ${amount(b)}`).join('; ');
+    const what = src.kind === 'crash_log'
+      ? (hi ? `हाल की घातक दुर्घटनाएँ` : 'Recent fatal crashes')
+      : (hi ? 'सबसे खतरनाक आधिकारिक ब्लैक स्पॉट' : 'Most dangerous officially listed black spots');
     return hi
-      ? `पुलिस रिकॉर्ड के अनुसार ${brief.city} के सबसे खतरनाक ब्लैक स्पॉट: ${list}। (वास्तविक डेटा: दिल्ली ट्रैफ़िक पुलिस सूची।)`
-      : `Most dangerous police-listed black spots in ${brief.city}: ${list}. (Real data: Delhi Traffic Police list, as reported in the news.)`;
+      ? `${brief.city} में ${what} (${src.period}): ${list}। (वास्तविक डेटा: ${src.publisher})`
+      : `${what} in ${brief.city} (${src.period}): ${list}. (Real data: ${src.publisher}.)`;
   }
   if (/rain|weather|wet|fog|visib|mausam|baarish|मौसम|बारिश|कोहरा/.test(q)) {
     if (!brief.weather) return hi ? `${brief.city} के लिए मौसम डेटा उपलब्ध नहीं है।${note}` : `No weather data is loaded for ${brief.city}.${note}`;

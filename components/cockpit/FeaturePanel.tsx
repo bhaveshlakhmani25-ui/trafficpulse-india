@@ -113,7 +113,7 @@ export default function FeaturePanel({ view }: { view: string }) {
         ["ROUTING", process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN ? "Mapbox Directions" : "Simulated routes"],
         ["TRAFFIC MODEL", "Simulated"],
         ["WEATHER", mobilityState.weather?.provenance === 'OPEN_METEO' ? "Open-Meteo (live)" : "Simulated"],
-        ["BLACK SPOTS", mobilityState.blackSpots?.length ? `${mobilityState.blackSpots.length} police-listed` : "None loaded"]
+        ["ACCIDENT DATA", mobilityState.blackSpotData ? `${mobilityState.blackSpotData.spots.length} ${mobilityState.blackSpotData.kind === 'crash_log' ? 'recent fatal crashes' : 'official black spots'}` : "None published"]
       ];
       break;
     default:

@@ -30,8 +30,9 @@ export class ScenarioEngine {
     const roadConditions = await this.simulationSource.getConditions(cityId);
     const weather = await this.weatherSource.getCurrentWeather(cityId);
     const routes = this.simulationSource.getDemoRoutes(cityId);
-    const blackSpots = getBlackSpotDataset(cityId)?.spots ?? [];
-    this.priors = blackSpotPriors(segments, blackSpots);
+    const blackSpotData = getBlackSpotDataset(cityId) ?? null;
+    // Real accident history only attaches to real roads, never to simulated fallback geometry.
+    this.priors = SimulationSource.hasRealRoadNetwork(cityId) ? blackSpotPriors(segments, blackSpotData ?? undefined) : {};
 
     this.state = {
       scenarioState: 'NORMAL',
@@ -46,7 +47,7 @@ export class ScenarioEngine {
       weather,
       forecasts: [],
       incidentRisks: [],
-      blackSpots,
+      blackSpotData,
       alerts: [],
       evidence: [],
       recommendedRouteId: routes.length > 0 ? routes[0].id : undefined,

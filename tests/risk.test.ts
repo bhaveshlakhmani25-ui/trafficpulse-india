@@ -40,10 +40,10 @@ describe('scoreRisk', () => {
 
 describe('priorsFromCounts', () => {
   it('ranks roads by accident count and gives zero-accident roads no prior', () => {
-    const p = priorsFromCounts({ a: 1, b: 5, c: 20, d: 0 }, 'DTP_BLACKSPOT_LIST');
+    const p = priorsFromCounts({ a: 1, b: 5, c: 20, d: 0 }, 'OFFICIAL_BLACKSPOT_LIST');
     expect(p.c.prior).toBe(1);
     expect(p.a.prior).toBeLessThan(p.b.prior);
     expect(p.d.prior).toBe(0);
-    expect(p.c.provenance).toBe('DTP_BLACKSPOT_LIST');
+    expect(p.c.provenance).toBe('OFFICIAL_BLACKSPOT_LIST');
   });
 });
