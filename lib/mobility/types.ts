@@ -1,5 +1,5 @@
 export type SourceType = 'simulation' | 'mapbox' | 'iudx' | 'user' | 'open-meteo';
-export type Provenance = 'DEMO_SIMULATION' | 'MAPBOX_DIRECTIONS_API' | 'IUDX_ADAPTIVE_TRAFFIC' | 'BTP_HISTORICAL' | 'SYSTEM_GENERATED' | 'CITY_SIMULATION' | 'OPEN_METEO';
+export type Provenance = 'DEMO_SIMULATION' | 'MAPBOX_DIRECTIONS_API' | 'IUDX_ADAPTIVE_TRAFFIC' | 'BTP_HISTORICAL' | 'SYSTEM_GENERATED' | 'CITY_SIMULATION' | 'OPEN_METEO' | 'DTP_BLACKSPOT_LIST';
 export type IncidentType = 'accident' | 'breakdown' | 'construction' | 'hazard' | 'congestion';
 export type IncidentSeverity = 'low' | 'medium' | 'high' | 'critical';
 export type TrafficState = 'free-flow' | 'moderate' | 'congested' | 'severe';
@@ -180,6 +180,8 @@ export interface MobilityState {
   weather: WeatherImpact | null;
   forecasts: TrafficForecast[];
   incidentRisks: IncidentRisk[];
+  /** real police black spots for this city (may lie outside the loaded road network) */
+  blackSpots: import('../blackspots/blackSpots').BlackSpot[];
   alerts: Alert[];
   evidence: Evidence[];
   recommendedRouteId?: string;

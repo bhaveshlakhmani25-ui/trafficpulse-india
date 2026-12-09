@@ -37,14 +37,15 @@ export class IncidentRiskEngine {
         visibility: state.weather?.visibility ?? 'Clear',
         poorRoadCondition: !!roadCondition && (roadCondition.surfaceQuality === 'Poor' || roadCondition.potholeRisk === 'High' || roadCondition.safetyRisk === 'High'),
         activeIncident: !!incident,
-        historicalPrior: prior,
+        historicalPrior: prior?.prior,
+        historicalDetail: prior?.detail,
       });
 
       const evidenceIds: string[] = [];
       for (const f of result.factors) {
         const id = `ev-risk-${segment.id}-${f.key}`;
         const historical = f.key === 'historical';
-        const provenance: Provenance = historical ? 'BTP_HISTORICAL' : 'SYSTEM_GENERATED';
+        const provenance: Provenance = historical && prior ? prior.provenance : 'SYSTEM_GENERATED';
         evidence.push({
           id, type: f.key, source: segment.id, observedAt: generatedAt,
           value: f.detail, contribution: `${f.label} (+${f.points})`,

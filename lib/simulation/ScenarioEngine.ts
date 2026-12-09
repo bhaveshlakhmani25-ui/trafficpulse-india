@@ -1,6 +1,8 @@
 import { MobilityState, ScenarioState, Alert } from '../mobility/types';
 import { OpenMeteoWeatherSource } from '../dataSources/OpenMeteoWeatherSource';
 import { CityRegistry } from '../config/CityRegistry';
+import { blackSpotPriors, getBlackSpotDataset } from '../blackspots/blackSpots';
+import { HistoricalPriors } from '../risk/historicalPriors';
 import { SimulationSource } from '../dataSources/SimulationSource';
 import { TrafficForecastEngine } from '../intelligence/TrafficForecastEngine';
 import { IncidentRiskEngine } from '../intelligence/IncidentRiskEngine';
@@ -14,6 +16,7 @@ export class ScenarioEngine {
   private listeners: Set<StateListener> = new Set();
   private timers: ReturnType<typeof setTimeout>[] = [];
   private simulationSource = new SimulationSource();
+  private priors: HistoricalPriors = {};
   private weatherSource = new OpenMeteoWeatherSource(this.simulationSource, id => CityRegistry.getCityConfig(id).centerCoordinates);
 
   constructor(cityId: string = 'bengaluru') {
@@ -27,6 +30,8 @@ export class ScenarioEngine {
     const roadConditions = await this.simulationSource.getConditions(cityId);
     const weather = await this.weatherSource.getCurrentWeather(cityId);
     const routes = this.simulationSource.getDemoRoutes(cityId);
+    const blackSpots = getBlackSpotDataset(cityId)?.spots ?? [];
+    this.priors = blackSpotPriors(segments, blackSpots);
 
     this.state = {
       scenarioState: 'NORMAL',
@@ -41,6 +46,7 @@ export class ScenarioEngine {
       weather,
       forecasts: [],
       incidentRisks: [],
+      blackSpots,
       alerts: [],
       evidence: [],
       recommendedRouteId: routes.length > 0 ? routes[0].id : undefined,
@@ -80,7 +86,7 @@ export class ScenarioEngine {
     this.state.forecasts = forecasts;
     this.state.evidence.push(...fcEvidence);
 
-    const { risks, evidence: riskEvidence } = IncidentRiskEngine.calculateRisk(this.state);
+    const { risks, evidence: riskEvidence } = IncidentRiskEngine.calculateRisk(this.state, this.priors);
     this.state.incidentRisks = risks;
     this.state.evidence.push(...riskEvidence);
 
