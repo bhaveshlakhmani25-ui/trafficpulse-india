@@ -21,8 +21,8 @@ export default function RiskForecast() {
     <section className="analytics-card risk-card">
       <div className="analytics-head">
         <div>
-          <span>RISK FORECAST</span>
-          <small>NEXT 15 MIN</small>
+          <span>Risk forecast <span lang="hi">जोखिम पूर्वानुमान</span></span>
+          <small>Next 15 min</small>
         </div>
         <DataClassBadge type="Predicted" />
       </div>

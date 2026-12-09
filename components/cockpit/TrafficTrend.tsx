@@ -18,8 +18,8 @@ export default function TrafficTrend() {
     <section className="analytics-card trend-card">
       <div className="analytics-head">
         <div>
-          <span>TRAFFIC TREND</span>
-          <small>PAST 30 MIN → NEXT 15 MIN</small>
+          <span>Traffic trend <span lang="hi">यातायात रुझान</span></span>
+          <small>Past 30 min, next 15 min</small>
         </div>
         <div>
           <DataClassBadge type="Simulated" />

@@ -20,6 +20,8 @@ import { calculateMobilityIndex, calculateAverageSpeed, getNetworkTrafficState }
 
 // Dynamically import MobilityMap
 const MobilityMap = dynamic(() => import('../map/MobilityMap'), { ssr: false });
+// 3D and satellite views need Mapbox; the schematic has one view.
+const hasMapboxToken = !!process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
 
 export default function CommandCenterLayout() {
   const { activeCity, mobilityState, isDemoDriveActive, isTransitioning, activeSection, selectedFeature, setSelectedFeature, sidebarCollapsed, mapMode, setMapMode } = useCityContext();
@@ -28,7 +30,7 @@ export default function CommandCenterLayout() {
 
   if (!activeCity) {
     return (
-      <div className="flex items-center justify-center h-screen w-full bg-gray-950">
+      <div className="flex items-center justify-center h-screen w-full bg-[var(--paper)]">
         <LocationSelector 
           onCitySelected={(cityName) => {}} 
         />
@@ -53,56 +55,16 @@ export default function CommandCenterLayout() {
           {/* CONTENT AREA */}
           <div className="content-area">
             
-            {/* KPI Row */}
-              <div className="kpi-row">
-                <div className="kpi cyan">
-                  <div className="eyebrow">Mobility index</div>
-                  <div className="kpi-value">{mobilityState ? calculateMobilityIndex(mobilityState) : '--'}<small>/100</small></div>
-                  <div className="kpi-meta"><span className="status-dot" />Current Simulated Score</div>
-                </div>
-                <div className="kpi moderate">
-                  <div className="eyebrow">Traffic</div>
-                  <div className="kpi-value">{mobilityState ? getNetworkTrafficState(mobilityState) : '--'}</div>
-                  <div className="kpi-meta"><span className="status-dot" />Network-wide</div>
-                </div>
-                <div className="kpi cyan">
-                  <div className="eyebrow">Avg. speed</div>
-                  <div className="kpi-value">{mobilityState ? calculateAverageSpeed(mobilityState) : '--'}<small>km/h</small></div>
-                  <div className="kpi-meta"><span className="status-dot" />Simulated Network</div>
-                </div>
-                <div className="kpi orange">
-                  <div className="eyebrow">Active incidents</div>
-                  <div className="kpi-value">{mobilityState ? (mobilityState.incidents.length.toString().padStart(2, '0')) : '00'}</div>
-                  <div className="kpi-meta"><span className="status-dot" />Simulated</div>
-                </div>
-              </div>
-
               {/* CENTER MAP FRAME */}
               <div 
                 ref={mapContainerRef} 
                 className="map-frame"
               >
-                {/* MAP MODE CONTROLS */}
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[5] bg-[rgba(13,23,36,0.9)] border border-[var(--border)] rounded-[8px] flex items-center p-1 shadow-[var(--shadow-float)] gap-1">
-                  <button 
-                    onClick={() => setMapMode('3d')}
-                    className={`px-3 py-1.5 text-[8px] font-bold tracking-[1px] uppercase rounded-[6px] transition-colors ${mapMode === '3d' ? 'bg-[var(--cyan-soft)] text-[var(--cyan)]' : 'text-[var(--text-secondary)] hover:text-white'}`}
-                  >
-                    3D Map
-                  </button>
-                  <button 
-                    onClick={() => setMapMode('2d')}
-                    className={`px-3 py-1.5 text-[8px] font-bold tracking-[1px] uppercase rounded-[6px] transition-colors ${mapMode === '2d' ? 'bg-[var(--cyan-soft)] text-[var(--cyan)]' : 'text-[var(--text-secondary)] hover:text-white'}`}
-                  >
-                    2D Map
-                  </button>
-                  <button 
-                    onClick={() => setMapMode('satellite')}
-                    className={`px-3 py-1.5 text-[8px] font-bold tracking-[1px] uppercase rounded-[6px] transition-colors ${mapMode === 'satellite' ? 'bg-[var(--cyan-soft)] text-[var(--cyan)]' : 'text-[var(--text-secondary)] hover:text-white'}`}
-                  >
-                    Satellite
-                  </button>
-                </div>
+                {hasMapboxToken && <div className="map-modes" role="group" aria-label="Map view">
+                  {([['3d', '3D'], ['2d', '2D'], ['satellite', 'Satellite']] as const).map(([mode, label]) => (
+                    <button key={mode} aria-pressed={mapMode === mode} className={mapMode === mode ? 'on' : ''} onClick={() => setMapMode(mode)}>{label}</button>
+                  ))}
+                </div>}
 
                 {mobilityState && (
                   <MobilityMap 
@@ -116,25 +78,19 @@ export default function CommandCenterLayout() {
                   />
                 )}
                 
-                {/* COMPACT MAP LEGEND */}
-                <div className="absolute bottom-4 right-4 bg-[#0d1724]/80 backdrop-blur-md border border-[var(--border)] rounded-lg p-3 text-xs shadow-lg pointer-events-none z-10">
-                  <h4 className="font-semibold text-[var(--text-secondary)] mb-2 uppercase tracking-wider">Traffic</h4>
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[var(--green)]"></div><span className="text-[var(--text-primary)]">Free</span></div>
-                    <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[var(--yellow)]"></div><span className="text-[var(--text-primary)]">Moderate</span></div>
-                    <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[var(--orange)]"></div><span className="text-[var(--text-primary)]">Heavy</span></div>
-                    <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[var(--red)]"></div><span className="text-[var(--text-primary)]">Severe</span></div>
-                  </div>
+                <div className="map-key">
+                  <strong>Key <span lang="hi">कुंजी</span></strong>
+                  <span><i className="ln free" />Free flow</span>
+                  <span><i className="ln moderate" />Moderate</span>
+                  <span><i className="ln heavy" />Elevated risk</span>
+                  <span><i className="ln severe" />High risk</span>
+                  <span><i className="pt exact" />Police black spot</span>
+                  <span><i className="pt" />Black spot, approximate</span>
                 </div>
-                
+
                 {/* TRANSITION OVERLAY */}
                 {isTransitioning && (
-                   <div className="absolute inset-0 bg-[#0d1724]/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center">
-                      <span className="text-[var(--cyan)] text-4xl mb-4 animate-spin">⧖</span>
-                      <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">SWITCHING MOBILITY CONTEXT</h2>
-                      <h3 className="text-xl text-[var(--text-secondary)] mb-4">{activeCity.name}</h3>
-                      <p className="text-[var(--text-muted)]">Loading city intelligence...</p>
-                   </div>
+                  <div className="map-loading" role="status">Loading {activeCity.name} roads and records…</div>
                 )}
               </div>
               

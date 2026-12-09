@@ -5,7 +5,7 @@ export type IconName =
   | "camera" | "checkpoint" | "weather" | "route" | "database"
   | "location" | "layers" | "plus" | "minus" | "compass" | "arrow"
   | "car" | "clock" | "chevron" | "chevron-right" | "alert" | "spark"
-  | "refresh" | "crosshair";
+  | "refresh" | "crosshair" | "volume" | "volume-off" | "info";
 
 const iconPaths: Record<IconName, ReactNode> = {
   grid: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
@@ -31,6 +31,9 @@ const iconPaths: Record<IconName, ReactNode> = {
   "chevron-right": <path d="M10 8l4 4-4 4" />,
   alert: <><circle cx="12" cy="12" r="9" /><path d="M12 7v6m0 4h.01" /></>,
   spark: <><path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3z" /><path d="M19 16l.6 2.4L22 19l-2.4.6L19 22l-.6-2.4L16 19l2.4-.6L19 16z" /></>,
+  volume: <><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 010 7" /><path d="M19 6a8.5 8.5 0 010 12" /></>,
+  "volume-off": <><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M17 10l4 4m0-4l-4 4" /></>,
+  info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6m0-10h.01" /></>,
   refresh: <><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8" /><path d="M3 3v5h5" /></>,
   crosshair: <><circle cx="12" cy="12" r="10" /><path d="M12 2v4m0 12v4M2 12h4m12 0h4" /></>,
 };

@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-split-flap.html"
+        ],
+        "createdAt": "2026-12-09T07:13:49.005Z",
+        "reason": "Claude: split-flap character cells are intentionally flush, it is the board's grammar; throwaway decision sketch"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-gate-board.html"
+        ],
+        "createdAt": "2026-12-09T07:13:49.019Z",
+        "reason": "Claude: boarding-pass segment and barcode cell are a throwaway decision sketch, not shipping UI"
+      }
+    ]
+  }
+}

@@ -1,82 +1,29 @@
-import React, { useState } from 'react';
-import { MobilityState, Alert, Route, TrafficSegment } from '../../lib/mobility/types';
+import React from 'react';
+import { MobilityState, Alert } from '../../lib/mobility/types';
 import { useCityContext } from '../../lib/contexts/CityContext';
 import { Button, Icon, DataClassBadge } from '../ui/FigmaShared';
-import RoadAheadPanel from './RoadAheadPanel';
-import RouteComparisonPanel from './RouteComparisonPanel';
 import CameraPreviewPanel from './CameraPreviewPanel';
 import CheckpointPanel from './CheckpointPanel';
 import CopilotPanel from './CopilotPanel';
+import RiskiestRoads from './RiskiestRoads';
 import VoiceAlertsToggle from './VoiceAlertsToggle';
 import { getDataSources } from '../../lib/config/dataSourceStatus';
+
+const SECTION_NAMES: Record<string, string> = {
+  overview: 'overview', roadAhead: 'road ahead', traffic: 'traffic', incidents: 'incidents', risk: 'risk and forecast',
+  roadQuality: 'road quality', cameras: 'cameras', checkpoints: 'checkpoints', weather: 'weather', routes: 'routes',
+  copilot: 'Risk Co-Pilot', dataSources: 'data sources',
+};
 
 interface ContextRailProps {
   mobilityState: MobilityState;
 }
 
-function EtaCard({ mobilityState, driving }: { mobilityState: MobilityState, driving: boolean }) {
-  const activeRoute = mobilityState.routes.find(r => r.id === mobilityState.recommendedRouteId) || mobilityState.routes[0];
-  let baseETA = 0;
-  let incidentDelay = 0;
-  let congestionDelay = 0;
-  let forecastDelay = 0;
-
-  if (activeRoute) {
-    baseETA = Math.round(activeRoute.baseTimeSeconds / 60);
-    incidentDelay = Math.round(activeRoute.incidentPenalty / 60);
-    congestionDelay = Math.round(activeRoute.congestionPenalty / 60);
-    forecastDelay = Math.round(activeRoute.forecastPenalty / 60);
-  }
-  const totalETA = baseETA + incidentDelay + congestionDelay + forecastDelay;
-  const totalDelay = incidentDelay + congestionDelay + forecastDelay;
-
-  return (
-    <section className="rail-section eta-card">
-      <div className="section-heading"><span>ESTIMATED ARRIVAL</span><DataClassBadge type="Predicted" /></div>
-      <div className="eta-row">
-        <div className="eta-value">{totalETA}<small>MIN</small></div>
-        <div className="eta-meta">
-          <span>Typical <strong>{baseETA} min</strong></span>
-          <span>Delay <strong className={totalDelay > 0 ? "severe-text" : "good-text"}>+{totalDelay} min</strong></span>
-        </div>
-      </div>
-      {driving && <div className="drive-progress"><div><span>CURRENT ROUTE</span><strong>In progress</strong></div><div className="progress-track"><span style={{width: "42%"}} /></div></div>}
-    </section>
-  );
-}
-
-function MobilityCard({ mobilityState }: { mobilityState: MobilityState }) {
-  const incidentCount = mobilityState.incidents.length;
-  const nodeCount = mobilityState.checkpoints.length;
-  const trafficState = mobilityState.segments.length > 0 ? mobilityState.segments[0].trafficState : 'unknown';
-
-  const rows = [
-    ["Traffic", trafficState.charAt(0).toUpperCase() + trafficState.slice(1)], 
-    ["Nodes", `${nodeCount}`], 
-    ["Incidents", `${incidentCount}`], 
-    ["Avg. speed", `${mobilityState.segments.length > 0 ? Math.round(mobilityState.segments[0].currentSpeedKmh) : '--'} km/h`]
-  ];
-
-  return (
-    <section className="rail-section">
-      <div className="section-heading"><span>TRAFFIC INTELLIGENCE</span><DataClassBadge type="Simulated" /></div>
-      <div className="intel-grid">
-        {rows.map(([label, value]) => (
-          <div key={label}>
-            <span>{label}</span>
-            <strong className={label === "Traffic" && trafficState !== 'free-flow' ? (trafficState === 'severe' ? 'severe-text' : 'moderate-text') : ""}>{value}</strong>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function AlertCard({ alert }: { alert?: Alert }) {
   if (!alert) {
     return (
-      <section className="alert-card" style={{opacity: 0.6}}>
-        <div className="alert-top"><span><Icon name="alert" size={16} /> NO ACTIVE ALERTS</span></div>
+      <section className="alert-card quiet">
+        <div className="alert-top"><span><Icon name="alert" size={16} /> No active alerts</span></div>
         <div className="alert-copy">Network is currently clear</div>
       </section>
     );
@@ -86,21 +33,21 @@ function AlertCard({ alert }: { alert?: Alert }) {
   const delay = alert.expectedDelaySeconds ? Math.round(alert.expectedDelaySeconds/60) : 0;
 
   return (
-    <section className="alert-card" style={isSevere ? { borderColor: 'rgba(255, 60, 60, 0.4)', backgroundColor: 'rgba(255, 60, 60, 0.05)' } : undefined}>
-      <div className="alert-top"><span className={isSevere ? "severe-text" : "moderate-text"}><Icon name="alert" size={16} /> ACTIVE ALERT</span><span>NOW</span></div>
+    <section className={`alert-card ${isSevere ? 'severe' : ''}`}>
+      <div className="alert-top"><span className={isSevere ? "severe-text" : "moderate-text"}><Icon name="alert" size={16} /> Active alert</span><span>Now</span></div>
       <div className="alert-copy">{alert.title}</div>
       <div className="alert-road">{alert.roadName}</div>
       <div className="alert-stats">
-        <div><small>IMPACT</small><strong className={delay > 0 ? "severe-text" : ""}>+{delay} min</strong></div>
-        <div><small>CLASS</small><strong>{alert.alertClass.replace('_', ' ')}</strong></div>
-        <div><small>FORECAST</small><strong>{alert.severity}</strong></div>
+        <div><small>Impact</small><strong className={delay > 0 ? "severe-text" : ""}>+{delay} min</strong></div>
+        <div><small>Type</small><strong>{alert.alertClass.replace(/_/g, ' ').toLowerCase()}</strong></div>
+        <div><small>Severity</small><strong>{alert.severity}</strong></div>
       </div>
     </section>
   );
 }
 
 export default function ContextRail({ mobilityState }: ContextRailProps) {
-  const { activeSection, selectedFeature, setSelectedFeature, isDemoDriveActive } = useCityContext();
+  const { activeSection, selectedFeature, setSelectedFeature } = useCityContext();
 
   const renderSectionHeader = (title: string, subtitle?: string, dataClass: "Observed" | "Predicted" | "Historical" | "Simulated" = "Simulated") => (
     <div className="section-heading" style={{ padding: "16px 20px" }}>
@@ -116,19 +63,19 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
         {getDataSources({ mapboxToken: process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN, weatherLive: mobilityState.weather?.provenance === 'OPEN_METEO' }).map((src, i) => (
           <div key={i} className="rail-section" style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <div className="flex justify-between items-center">
-              <span className="text-[13px] font-bold text-[var(--tp-text-primary)] tracking-wide">{src.name}</span>
-              <span className={`text-[10px] px-2 py-0.5 rounded font-bold tracking-wider border ${src.status === 'ACTIVE' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-red-500/10 text-red-400 border-red-500/20'}`}>{src.status}</span>
+              <span className="text-[13px] font-bold text-[var(--tp-text-primary)]">{src.name}</span>
+              <span className={`text-[12px] px-2 py-0.5 rounded-none font-bold border ${src.status === 'ACTIVE' ? 'bg-[var(--ok-tint)] text-[var(--ok)] border-[var(--ok)]' : 'bg-[var(--risk-high-tint)] text-[var(--risk-high)] border-[var(--risk-high)]'}`}>{src.status}</span>
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Type</span><span className="text-[var(--tp-text-secondary)] font-medium">{src.type}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Data Class</span>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Type</span><span className="text-[var(--tp-text-secondary)] font-medium">{src.type}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Data Class</span>
                 {src.dataClass === 'SIMULATED' ? (
-                   <span className="text-amber-400 font-semibold text-[11px] bg-amber-500/10 self-start px-1.5 py-0.5 rounded">{src.dataClass}</span>
+                   <span className="text-[var(--risk-elev)] font-semibold text-[12px] bg-[var(--risk-elev-tint)] self-start px-1.5 py-0.5 rounded-none">{src.dataClass}</span>
                 ) : (
-                   <span className="text-[var(--tp-accent)] font-semibold text-[11px] bg-[var(--tp-accent-dim)] self-start px-1.5 py-0.5 rounded">{src.dataClass}</span>
+                   <span className="text-[var(--ok)] font-semibold text-[12px] bg-[var(--ok-tint)] self-start px-1.5 py-0.5 rounded-none">{src.dataClass}</span>
                 )}
               </div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Freshness</span><span className="text-[var(--tp-text-secondary)] font-medium">{src.freshness}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Freshness</span><span className="text-[var(--tp-text-secondary)] font-medium">{src.freshness}</span></div>
             </div>
           </div>
         ))}
@@ -164,16 +111,16 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
           {renderSectionHeader('Incident Details', undefined, "Simulated")}
           <div className="p-4 space-y-4">
             <div className="rail-section" style={{ borderColor: 'rgba(255, 60, 60, 0.4)', backgroundColor: 'rgba(255, 60, 60, 0.05)', padding: '16px' }}>
-              <p className="text-[13px] text-red-400 font-bold mb-2 tracking-wide">🚨 {inc.type.replace('_', ' ').toUpperCase()}</p>
+              <p className="text-[13px] text-[var(--risk-high)] font-bold mb-2"><Icon name="alert" size={14} /> {inc.type.replace('_', ' ')}</p>
               <p className="text-[var(--tp-text-primary)] text-[14px] font-medium mb-3 leading-snug">{inc.description}</p>
-              <p className="text-[11px] text-[var(--tp-text-muted)] font-medium truncate">{inc.roadName}</p>
+              <p className="text-[12px] text-[var(--tp-text-muted)] font-medium truncate">{inc.roadName}</p>
             </div>
             
             <div className="rail-section" style={{ padding: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 8px' }}>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Severity</span><span className="text-[var(--tp-traffic-severe)] font-bold uppercase tracking-wider">{inc.severity}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Status</span><span className="text-[var(--tp-text-primary)] font-medium uppercase">{inc.status}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Data Class</span><span className="text-[var(--tp-accent)] font-medium bg-[var(--tp-accent-dim)] px-1.5 py-0.5 rounded self-start">{inc.dataClass}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Provenance</span><span className="text-[var(--tp-text-secondary)] font-medium">{inc.provenance}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Severity</span><span className="text-[var(--tp-traffic-severe)] font-bold">{inc.severity}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Status</span><span className="text-[var(--tp-text-primary)] font-medium">{inc.status}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Data Class</span><span className="text-[var(--ink-2)] font-medium bg-[var(--paper-2)] px-1.5 py-0.5 rounded-none self-start">{inc.dataClass}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Provenance</span><span className="text-[var(--tp-text-secondary)] font-medium">{inc.provenance}</span></div>
             </div>
           </div>
         </div>
@@ -188,18 +135,18 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
           <div className="p-4 space-y-4 text-xs">
             <div className="rail-section" style={{ padding: '16px' }}>
               <p className="text-[14px] font-bold text-[var(--tp-text-primary)] mb-1">{seg.roadName || 'Unnamed Road'}</p>
-              <p className="text-[11px] text-[var(--tp-text-muted)] font-medium">Class: <span className="uppercase text-[var(--tp-text-secondary)]">{seg.roadClass || 'unclassified'}</span></p>
+              <p className="text-[12px] text-[var(--tp-text-muted)] font-medium">Class: <span className="uppercase text-[var(--tp-text-secondary)]">{seg.roadClass || 'unclassified'}</span></p>
             </div>
             <div className="rail-section" style={{ padding: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 8px' }}>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Traffic State</span><span className={`font-bold tracking-wide ${
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Traffic State</span><span className={`font-bold ${
                   seg.trafficState === 'free-flow' ? 'text-[var(--tp-traffic-free)]' :
                   seg.trafficState === 'moderate' ? 'text-[var(--tp-traffic-moderate)]' :
                   seg.trafficState === 'congested' ? 'text-[var(--tp-traffic-heavy)]' :
                   seg.trafficState === 'severe' ? 'text-[var(--tp-traffic-severe)]' : 'text-[var(--tp-text-secondary)]'
-              } uppercase`}>{seg.trafficState}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Speed</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{Math.round(seg.currentSpeedKmh)} km/h</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Density</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{Math.round(seg.estimatedDensityVehPerKmPerLane)} veh/km/ln</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Flow</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{seg.estimatedFlowVehPerHour} veh/h</span></div>
+              }`}>{seg.trafficState}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Speed</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{Math.round(seg.currentSpeedKmh)} km/h</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Density</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{Math.round(seg.estimatedDensityVehPerKmPerLane)} veh/km/ln</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Flow</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{seg.estimatedFlowVehPerHour} veh/h</span></div>
             </div>
           </div>
         </div>
@@ -237,8 +184,7 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
       default:
         return (
           <>
-            <EtaCard mobilityState={mobilityState} driving={isDemoDriveActive} />
-            <MobilityCard mobilityState={mobilityState} />
+            <RiskiestRoads mobilityState={mobilityState} />
             <AlertCard alert={mobilityState.alerts[0]} />
           </>
         );
@@ -249,11 +195,10 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
     <aside className="context-rail">
       <div className="rail-title">
         <div>
-          <span>CONTEXT RAIL</span>
-          <small>{selectedFeature ? "FEATURE SELECTED" : activeSection.toUpperCase()}</small>
+          <span>Details</span>
+          <small>{selectedFeature ? "selected feature" : SECTION_NAMES[activeSection] ?? activeSection}</small>
         </div>
         <VoiceAlertsToggle />
-        <Button label="More context">•••</Button>
       </div>
       
       {selectedFeature && (
@@ -262,7 +207,7 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
             onClick={() => setSelectedFeature(null)}
             className="w-full justify-center"
           >
-            ← BACK TO {activeSection.toUpperCase()}
+            ← Back to {SECTION_NAMES[activeSection] ?? activeSection}
           </Button>
         </div>
       )}

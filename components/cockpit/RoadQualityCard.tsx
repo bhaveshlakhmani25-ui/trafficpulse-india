@@ -30,8 +30,8 @@ export default function RoadQualityCard() {
     <section className="analytics-card quality-card">
       <div className="analytics-head">
         <div>
-          <span>ROAD QUALITY</span>
-          <small>ACTIVE ROUTE</small>
+          <span>Road quality <span lang="hi">सड़क की हालत</span></span>
+          <small>Active route</small>
         </div>
         <DataClassBadge type={mobilityState?.roadConditions[0]?.dataClass === "OBSERVED" ? "Observed" : "Simulated"} />
       </div>

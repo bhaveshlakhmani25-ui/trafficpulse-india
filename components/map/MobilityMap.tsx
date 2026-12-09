@@ -7,6 +7,7 @@ import { MobilityState, TrafficSegment, FocusedFeature } from '../../lib/mobilit
 import { CityConfig } from '../../lib/config/CityRegistry';
 import { RoadAheadCameraController } from '../../lib/map/RoadAheadCameraController';
 import { createRoot } from 'react-dom/client';
+import SchematicMap from './SchematicMap';
 import CheckpointPanel from '../cockpit/CheckpointPanel';
 import CameraPreviewPanel from '../cockpit/CameraPreviewPanel';
 import { VehicleFlowSimulator } from '../../lib/traffic/VehicleFlowSimulator';
@@ -74,7 +75,7 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
     resizeObserver.observe(mapContainer.current);
 
     map.current.on('style.load', () => {
-      map.current?.setConfigProperty('basemap', 'lightPreset', 'dusk');
+      map.current?.setConfigProperty('basemap', 'lightPreset', 'day');
       cameraControllerRef.current = new RoadAheadCameraController(map.current!);
       
       const carSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 20L12 17L20 20L12 2Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1"/></svg>';
@@ -125,51 +126,51 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
       const props = feature.properties;
       
       const popupNode = document.createElement('div');
-      const popup = new mapboxgl.Popup({ offset: 15, closeButton: true, className: 'custom-popup bg-gray-900 border border-gray-800 rounded-lg p-0 text-white' }).setDOMContent(popupNode);
+      const popup = new mapboxgl.Popup({ offset: 15, closeButton: true, className: 'custom-popup bg-[var(--paper)] border border-[var(--rule)] rounded-none p-0 text-white' }).setDOMContent(popupNode);
       
       const root = createRoot(popupNode);
       root.render(
-        <div className="p-3 w-64 text-sm bg-gray-900 text-white rounded">
-          <div className="font-bold text-xs uppercase tracking-widest text-gray-400 mb-2">ROAD TRAFFIC</div>
+        <div className="p-3 w-64 text-sm bg-[var(--paper)] text-white rounded">
+          <div className="font-bold text-xs uppercase tracking-widest text-[var(--ink-3)] mb-2">ROAD TRAFFIC</div>
           <div className="font-semibold mb-2">{props?.roadName}</div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Traffic:</span>
-            <span className="font-bold text-orange-400">{props?.trafficState?.toUpperCase()}</span>
+            <span className="text-[var(--ink-3)]">Traffic:</span>
+            <span className="font-bold text-[var(--risk-elev)]">{props?.trafficState?.toUpperCase()}</span>
           </div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Current speed:</span>
+            <span className="text-[var(--ink-3)]">Current speed:</span>
             <span>{props?.currentSpeedKmh} km/h</span>
           </div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Free-flow:</span>
+            <span className="text-[var(--ink-3)]">Free-flow:</span>
             <span>{props?.freeFlowSpeedKmh} km/h</span>
           </div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Density:</span>
+            <span className="text-[var(--ink-3)]">Density:</span>
             <span>{props?.density} veh/km/lane</span>
           </div>
-          <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-gray-800">
-            <span className="text-gray-400">Estimated flow:</span>
+          <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-[var(--rule)]">
+            <span className="text-[var(--ink-3)]">Estimated flow:</span>
             <span>{props?.flow} veh/hour</span>
           </div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Modelled capacity:</span>
+            <span className="text-[var(--ink-3)]">Modelled capacity:</span>
             <span>{props?.capacity} veh/hour</span>
           </div>
-          <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-gray-800">
-            <span className="text-blue-400 font-bold uppercase text-[10px]">VISUAL REPRESENTATION</span>
+          <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-[var(--rule)]">
+            <span className="text-[var(--action)] font-bold uppercase text-[10px]">VISUAL REPRESENTATION</span>
           </div>
           <div className="flex justify-between text-xs mb-1">
-            <span className="text-gray-400">Vehicles shown:</span>
+            <span className="text-[var(--ink-3)]">Vehicles shown:</span>
             <span>{props?.population}</span>
           </div>
           {props?.forecastState && (
-            <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-gray-800">
-              <span className="text-gray-400">Forecast:</span>
-              <span className="text-red-400 font-medium">{props.forecastState.toUpperCase()} in {props.forecastHorizon}m</span>
+            <div className="flex justify-between text-xs mb-1 mt-2 pt-2 border-t border-[var(--rule)]">
+              <span className="text-[var(--ink-3)]">Forecast:</span>
+              <span className="text-[var(--risk-high)] font-medium">{props.forecastState.toUpperCase()} in {props.forecastHorizon}m</span>
             </div>
           )}
-          <div className="flex justify-between text-[10px] mt-2 pt-2 text-gray-500">
+          <div className="flex justify-between text-[10px] mt-2 pt-2 text-[var(--ink-3)]">
             <span>Data: SIMULATION</span>
           </div>
         </div>
@@ -207,7 +208,7 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
       map.current.once('style.load', () => {
         // Restore dusk lighting if standard
         if (targetStyle === 'mapbox://styles/mapbox/standard') {
-          map.current?.setConfigProperty('basemap', 'lightPreset', 'dusk');
+          map.current?.setConfigProperty('basemap', 'lightPreset', 'day');
         }
         
         // Ensure image is restored
@@ -486,10 +487,10 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
       type: 'circle',
       source: 'blackspots',
       paint: {
-        'circle-color': ['case', ['==', ['get', 'precision'], 'exact'], '#7f1d1d', 'rgba(0,0,0,0)'],
+        'circle-color': ['case', ['==', ['get', 'precision'], 'exact'], '#b8322b', 'rgba(0,0,0,0)'],
         'circle-radius': ['interpolate', ['linear'], ['coalesce', ['get', 'count'], 3], 1, 6, 30, 14],
         'circle-stroke-width': 2,
-        'circle-stroke-color': '#f87171'
+        'circle-stroke-color': '#b8322b'
       }
     });
 
@@ -560,7 +561,7 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
         type: 'Feature',
         geometry: { type: 'LineString', coordinates: r.geometry },
         properties: { 
-          color: r.id === mobilityState.recommendedRouteId ? '#3b82f6' : '#6b7280',
+          color: r.id === mobilityState.recommendedRouteId ? '#1f3a93' : '#62676e',
           width: r.id === mobilityState.recommendedRouteId ? 6 : 3,
           opacity: r.id === mobilityState.recommendedRouteId ? 0.8 : 0.4
         },
@@ -621,10 +622,10 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
 
   const getTrafficColor = (level: string) => {
     switch (level) {
-      case 'free-flow': return '#10b981';
-      case 'moderate': return '#f59e0b';
-      case 'congested': return '#ef4444';
-      case 'severe': return '#991b1b';
+      case 'free-flow': return '#2b7350';
+      case 'moderate': return '#8f7414';
+      case 'congested': return '#c98a1a';
+      case 'severe': return '#b8322b';
       default: return '#6b7280';
     }
   };
@@ -681,7 +682,7 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
   };
 
   return (
-    <div className="w-full h-full bg-gray-950">
+    <div className="w-full h-full">
       {hasToken ? (
         <div className="w-full h-full relative">
           <div ref={mapContainer} className="w-full h-full" />
@@ -706,20 +707,13 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
             </button>
           </div>
           {locationError && (
-            <div className="absolute top-4 left-4 bg-gray-900/90 border border-red-500/50 text-red-400 text-[10px] font-bold px-3 py-1.5 rounded uppercase tracking-wider z-10 shadow-lg">
+            <div className="map-error" role="status">
               {locationError}
             </div>
           )}
         </div>
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gray-950 relative">
-          <div className="z-10 bg-gray-900/80 backdrop-blur-md p-8 rounded-xl border border-gray-800">
-            <h3 className="text-xl font-bold text-white mb-2">Mapbox Configuration Required</h3>
-            <p className="text-gray-400 max-w-sm mb-4">
-              Add <code className="bg-gray-800 px-1 py-0.5 rounded text-gray-300 text-sm">NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN</code> to enable the interactive 3D map.
-            </p>
-          </div>
-        </div>
+        <SchematicMap mobilityState={mobilityState} />
       )}
     </div>
   );
