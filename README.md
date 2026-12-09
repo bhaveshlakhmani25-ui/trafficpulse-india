@@ -796,6 +796,11 @@ OpenStreetMap data is used as a geographic source; TrafficPulse traffic intellig
 * With `ANTHROPIC_API_KEY` set (server-side, e.g. in `.env.local`), answers come from Claude via `/api/copilot`.
 * Without a key, or if the call fails, a deterministic rule-based answer is returned, so the demo never breaks. Each answer is labelled with its source.
 
+**Real data in the loop**
+
+* **Live weather** from Open-Meteo (free, no key) feeds rain and visibility into the risk score; it falls back to simulated weather if the call fails, and the Data Sources panels say which one you are seeing.
+* **Delhi police black spots**: 10 locations with 2025 fatal-crash counts, geocoded and cited in `lib/blackspots/data/delhi-2025.json`. Shown on the map and cited by the Co-Pilot.
+
 **Voice road-ahead alerts** (rail header → *Voice*): speaks the most important new alert using the browser's built-in speech engine. No key, off by default, never repeats an alert within two minutes.
 
 AI explains; the deterministic engines still compute every score.

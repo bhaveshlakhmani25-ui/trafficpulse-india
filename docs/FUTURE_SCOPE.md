@@ -8,19 +8,40 @@ accident-prevention idea more *credible*, not more *shiny*.
 | Area | State |
 |---|---|
 | Road geometry | Real OSM networks for Delhi, Mumbai, Bengaluru |
-| Traffic state | Simulated, clearly labelled `SIMULATED` |
+| Traffic state | Simulated, clearly labelled `SIMULATED` everywhere |
+| Weather | **Live** from Open-Meteo (no key), simulated fallback |
 | Risk model | Transparent factor score (`lib/risk`), **assumed** weights, accepts real history |
-| Real accident data | Not yet loaded: the plug-in point exists (`priorsFromCounts`) |
+| Real accident data | **10 Delhi police black spots** (2025 fatal crashes), geocoded; see below |
 | Cameras | UI preview only; no live feeds |
-| Incidents | Simulated scenario + lifecycle model |
+| Incidents | Simulated scenario, played by *Start demo drive* |
 | AI | Risk Co-Pilot (Claude, grounded, offline fallback) and voice road-ahead alerts |
 
 ## Phase 1: Make the risk real (highest value)
 
-1. **Calibrate the risk model.** Load open accident records (data.gov.in
-   state/city tables, MoRTH reports, city police black-spot lists), match them to
-   road segments, and feed them in through `priorsFromCounts`.
-2. **Back-test.** Hold out the latest year, predict, and report the hit rate
+### Done
+
+- Delhi Traffic Police black spots: the 10 of 153 named in
+  [news coverage of the 2025 list](https://swarajyamag.com/news-brief/delhi-traffic-police-identifies-153-accident-prone-spots-grand-trunk-road-records-13-fatal-crashes-at-swaroop-nagar),
+  in `lib/blackspots/data/delhi-2025.json`, geocoded with Nominatim
+  (`scripts/data-prep/geocode_blackspots.mjs`). Five are exact (stations, stops,
+  flyover); five are locality centroids and are map-only.
+- Segments within the police 500 m definition of an exact spot get a
+  historical prior. **Limit:** the loaded Delhi network covers central Delhi
+  only, and the nearest exact spot (ISBT Kashmere Gate) is 1.4 km outside it,
+  so no road score changes yet. Spots still show on the map and in the Co-Pilot.
+
+### Blocked, and how to unblock
+
+| Need | Status | Unblock |
+|---|---|---|
+| Full Delhi list (153 spots) | Only 10 named publicly | Delhi Open Data "Accident Prone Areas" PDF, or an RTI request |
+| Bengaluru black spots (64) + BTP 2024 crash data | On data.opencity.in, which blocks automated access | Download in a browser and drop the CSV/PDF into `data/raw/` |
+| Per-location records over several years | iRAD / e-DAR are not public | Needed before any honest back-test |
+| Bigger Delhi network | Current OSM extract is central Delhi only | Re-run `scripts/data-prep` with a wider bbox to cover GT Road and Outer Ring Road |
+
+1. **Calibrate the risk model.** Once per-location records exist, feed them in
+   through `priorsFromCounts` / `blackSpotPriors`.
+2. **Back-test (not possible yet: needs multi-year per-location data).** Hold out the latest year, predict, and report the hit rate
    (for example: "top 10% of roads by score hold X% of next-year accidents").
    Replace the guessed weights in `riskModel.ts` with fitted ones (start with
    logistic regression; it stays explainable).
@@ -31,8 +52,7 @@ accident-prevention idea more *credible*, not more *shiny*.
 
 - Traffic speeds from one real source (Mapbox Traffic if licensed, an open
   city feed, or probe data from partners). Keep the simulator as the fallback.
-- Real weather (rain, visibility) from an open weather API behind the existing
-  `WeatherSource` interface.
+- ~~Real weather~~: done (Open-Meteo). Next: per-route weather, not just the city centre.
 - Operator and citizen incident reports (ADR-005's lifecycle) with a
   confidence score that rises when reports agree.
 
@@ -58,9 +78,9 @@ accident-prevention idea more *credible*, not more *shiny*.
 
 ## Pitch checklist for the next hackathon
 
-- [ ] One city with **real** historical accident data wired in
+- [ ] One city with **real** historical accident data wired in (partly: 10 Delhi black spots, outside the current network)
 - [ ] Back-test result on one slide
-- [ ] One live signal (speed or weather) that is not simulated
+- [x] One live signal (speed or weather) that is not simulated: live weather
 - [ ] Every number on screen carries a provenance badge
 - [ ] Co-Pilot demo: judge asks a question out loud, answer cites real risk factors
 - [ ] 90-second demo: pick a route, see risk ahead, see *why*
