@@ -105,10 +105,6 @@ button { font: inherit; }
 .labels text { fill: #75869a; font-size: 8px; letter-spacing: 1.6px; font-weight: 600; }.route-pin circle { fill: #0c1723; stroke: var(--cyan); stroke-width: 2; }.route-pin.start circle:last-child { fill: var(--cyan); }.route-pin.end path { fill: var(--cyan); }.incident-pin { cursor: pointer; }.incident-pin circle { fill: rgba(240,100,99,.16); stroke: rgba(240,100,99,.38); stroke-width: 2; }.incident-pin path:first-of-type { fill: var(--red); }.incident-pin path:last-of-type { fill: none; stroke: #fff; stroke-width: 1.4; }.selected-road rect { fill: rgba(10,20,31,.94); stroke: rgba(77,227,232,.45); }.selected-road text:first-of-type { fill: var(--cyan); font-size: 6px; font-weight: 800; letter-spacing: 1px; }.selected-road text:last-of-type { fill: var(--text-primary); font-size: 7px; font-weight: 600; }.vehicles rect { fill: var(--text-primary); }.vehicles circle { fill: var(--cyan); }
 .traffic-legend { position: absolute; z-index: 4; left: 16px; bottom: 14px; display: flex; align-items: center; gap: 14px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: rgba(13,23,36,.9); box-shadow: var(--shadow-float); }.traffic-legend div { display: flex; align-items: center; gap: 5px; color: var(--text-secondary); font-size: 6px; text-transform: uppercase; letter-spacing: .65px; }.legend-line { width: 14px; height: 3px; border-radius: 3px; }.legend-line.free,.bar-row i.free { background: var(--green); }.legend-line.moderate,.bar-row i.moderate { background: var(--yellow); }.legend-line.heavy,.bar-row i.heavy { background: var(--orange); }.legend-line.severe,.bar-row i.severe { background: var(--red); }
 .map-scale { position: absolute; z-index: 4; right: 17px; bottom: 16px; color: var(--text-muted); font-size: 6px; letter-spacing: 1px; }.map-scale span { display: block; width: 54px; height: 4px; margin-top: 4px; border: solid var(--text-muted); border-width: 0 1px 1px; }
-.route-bar { grid-column: 1; grid-row: 3; display: flex; align-items: center; gap: 24px; padding: 0 16px; min-height: 76px; background: #0b1521; border-top: 1px solid var(--border); z-index: 4; }
-.route-path { width: 265px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; }.route-node { display: flex; align-items: center; gap: 9px; }.route-node > span { width: 10px; height: 10px; border: 2px solid var(--cyan); border-radius: 50%; }.route-node.end > span { border-radius: 2px; }.route-node div { display: flex; flex-direction: column; gap: 3px; }.route-node small,.current-road small { color: var(--text-muted); font-size: 12px; font-weight: 600; letter-spacing: 1px; }.route-node strong { font-size: 16px; font-weight: 650; }.route-connector { padding: 0 9px; }.route-connector span { display: block; border-top: 1px dashed var(--border); }
-.route-summary { display: flex; align-items: center; gap: 13px; padding-left: 22px; border-left: 1px solid var(--border); }.route-summary > div { display: flex; align-items: baseline; gap: 3px; }.route-summary > div strong { font-size: 32px; font-weight: 650; }.route-summary small,.route-summary > span { color: var(--text-muted); font-size: 13px; font-weight: 600; letter-spacing: .8px; white-space: nowrap; }.route-summary > span { padding-left: 12px; border-left: 1px solid var(--border); }.route-summary i { width: 5px; height: 5px; display: inline-block; border-radius: 50%; background: var(--yellow); }
-.current-road { display: flex; flex-direction: column; gap: 2px; padding-left: 18px; border-left: 1px solid var(--border); }.current-road strong { font-size: 16px; }.current-road span { color: var(--text-muted); font-size: 13px; font-weight: 600; }.route-actions { margin-left: auto; display: flex; gap: 8px; }.route-options { height: 42px; gap: 8px; padding: 0 13px; border: 1px solid var(--border); border-radius: var(--radius-control); color: var(--text-secondary); text-transform: uppercase; font-size: 12px; font-weight: 750; letter-spacing: .8px; }.route-options:hover { color: var(--cyan); background: var(--surface-hover); }
 
 
 @media (max-width: 1180px) {
@@ -316,3 +312,25 @@ button { font: inherit; }
 .feature-facts strong { font-size: 14px; font-weight: 500; }
 .feature-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .feature-actions .button { gap: 6px; color: var(--action); font-size: 13px; }
+
+/* ---------- Route strip ---------- */
+.route-bar { grid-column: 1; grid-row: 3; display: flex; align-items: center; gap: 24px; padding: 0 20px; min-height: 64px; background: var(--paper); border-top: 1px solid var(--rule-strong); z-index: 4; }
+.route-path { display: flex; align-items: center; gap: 0; min-width: 0; }
+.route-node { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.route-node > span { width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; flex: none; }
+.route-node.end > span { border-radius: 0; background: var(--ink); }
+.route-node div { display: flex; flex-direction: column; min-width: 0; }
+.route-node small, .current-road small { font-size: 12px; color: var(--ink-3); }
+.route-node strong { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+.route-connector { width: 48px; padding: 0 10px; }
+.route-connector span { display: block; border-top: 1px dashed var(--ink-3); }
+.route-summary { display: flex; align-items: center; gap: 16px; padding-left: 20px; border-left: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.route-summary > div { display: flex; align-items: baseline; gap: 4px; }
+.route-summary > div strong { font-size: 26px; font-weight: 700; color: var(--ink); }
+.route-summary > div small { font-size: 13px; color: var(--ink-3); }
+.route-summary > span { padding-left: 16px; border-left: 1px solid var(--rule); }
+.current-road { display: flex; flex-direction: column; padding-left: 20px; border-left: 1px solid var(--rule); }
+.current-road strong { font-size: 14px; font-weight: 500; }
+.route-actions { margin-left: auto; display: flex; gap: 8px; }
+.route-options { height: 36px; gap: 8px; padding: 0 14px; border: 1px solid var(--action); color: var(--action); font-size: 13px; font-weight: 500; }
+.route-options:hover { background: var(--action-tint); }

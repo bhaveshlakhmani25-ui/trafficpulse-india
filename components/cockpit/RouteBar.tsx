@@ -3,72 +3,57 @@
 import React from 'react';
 import { useCityContext } from '../../lib/contexts/CityContext';
 import { Button, Icon } from '../ui/FigmaShared';
+import { RiskLevel } from '../../lib/mobility/types';
+
+const LEVEL_ORDER: RiskLevel[] = ['LOW', 'MODERATE', 'ELEVATED', 'HIGH'];
 
 export default function RouteBar() {
-  const { isDemoDriveActive, setDemoDriveActive, activeCity, mobilityState } = useCityContext();
+  const { isDemoDriveActive, activeCity, mobilityState, setActiveSection } = useCityContext();
 
   if (!mobilityState || !activeCity) {
     return null;
   }
 
-  // Get active route if any
-  const recommendedRoute = mobilityState.routes.find(r => r.id === mobilityState.recommendedRouteId) || mobilityState.routes[0];
-  const etaMinutes = recommendedRoute ? Math.round(recommendedRoute.baseTimeSeconds / 60) : 0;
-  
-  // Calculate average delay logic (mocked or derived)
-  const delayMinutes = recommendedRoute ? Math.round((recommendedRoute.incidentPenalty + recommendedRoute.congestionPenalty + recommendedRoute.forecastPenalty) / 60) : 0;
+  const route = mobilityState.routes.find(r => r.id === mobilityState.recommendedRouteId) || mobilityState.routes[0];
+  const etaMinutes = route ? Math.round(route.baseTimeSeconds / 60) : 0;
+  const delayMinutes = route ? Math.round((route.incidentPenalty + route.congestionPenalty + route.forecastPenalty) / 60) : 0;
+  // Highest risk level the model currently reports in this city.
+  const topLevel = mobilityState.incidentRisks.reduce<RiskLevel>((top, r) =>
+    LEVEL_ORDER.indexOf(r.riskLevel) > LEVEL_ORDER.indexOf(top) ? r.riskLevel : top, 'LOW');
+  const levelClass = topLevel === 'HIGH' ? 'severe-text' : topLevel === 'ELEVATED' ? 'moderate-text' : '';
 
   return (
     <footer className="route-bar">
       <div className="route-path">
-        <div className="route-node start">
+        <div className="route-node">
           <span />
-          <div>
-            <small>FROM</small>
-            <strong>Central {activeCity.name}</strong>
-          </div>
+          <div><small>From</small><strong>Central {activeCity.name}</strong></div>
         </div>
         <div className="route-connector"><span /></div>
         <div className="route-node end">
           <span />
-          <div>
-            <small>TO</small>
-            <strong>Destination</strong>
-          </div>
+          <div><small>To</small><strong>{route ? route.name : 'No route'}</strong></div>
         </div>
       </div>
-      
+
       <div className="route-summary">
-        <div>
-          <strong>{etaMinutes}</strong>
-          <small>MIN</small>
-        </div>
-        <span>+{delayMinutes} MIN DELAY</span>
-        <span className="moderate-text">
-          <i /> MODERATE
-        </span>
+        <div><strong>{etaMinutes + delayMinutes}</strong><small>min</small></div>
+        <span>+{delayMinutes} min delay</span>
+        <span className={levelClass}>Highest risk in {activeCity.name}: {topLevel.toLowerCase()}</span>
       </div>
-      
+
       {isDemoDriveActive && (
-        <div className="current-road">
-          <small>CURRENT ROAD</small>
-          <strong>Main Road</strong>
-          <span>Next · Connector Road</span>
+        <div className="current-road" role="status">
+          <small>Demo drive</small>
+          <strong>Incident scenario playing</strong>
         </div>
       )}
-      
+
       <div className="route-actions">
-        <Button className="route-options">
+        <Button className="route-options" onClick={() => setActiveSection('routes')}>
           <Icon name="route" size={16} />
-          Route options
+          Compare routes
         </Button>
-        <button 
-          className="flex items-center gap-2 text-[var(--text-secondary)] text-[10px] uppercase font-bold tracking-wider hover:text-[var(--cyan)] transition-colors ml-4"
-          onClick={() => setDemoDriveActive(!isDemoDriveActive)}
-        >
-          <Icon name={isDemoDriveActive ? "route" : "car"} size={15} />
-          {isDemoDriveActive ? "Stop Drive" : "Drive Mode"}
-        </button>
       </div>
     </footer>
   );
