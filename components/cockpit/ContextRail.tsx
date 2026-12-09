@@ -7,6 +7,7 @@ import RouteComparisonPanel from './RouteComparisonPanel';
 import CameraPreviewPanel from './CameraPreviewPanel';
 import CheckpointPanel from './CheckpointPanel';
 import CopilotPanel from './CopilotPanel';
+import RiskiestRoads from './RiskiestRoads';
 import VoiceAlertsToggle from './VoiceAlertsToggle';
 import { getDataSources } from '../../lib/config/dataSourceStatus';
 
@@ -41,33 +42,6 @@ function EtaCard({ mobilityState, driving }: { mobilityState: MobilityState, dri
         </div>
       </div>
       {driving && <div className="drive-progress"><div><span>Current route</span><strong>In progress</strong></div><div className="progress-track"><span style={{width: "42%"}} /></div></div>}
-    </section>
-  );
-}
-
-function MobilityCard({ mobilityState }: { mobilityState: MobilityState }) {
-  const incidentCount = mobilityState.incidents.length;
-  const nodeCount = mobilityState.checkpoints.length;
-  const trafficState = mobilityState.segments.length > 0 ? mobilityState.segments[0].trafficState : 'unknown';
-
-  const rows = [
-    ["Traffic", trafficState.charAt(0).toUpperCase() + trafficState.slice(1)], 
-    ["Nodes", `${nodeCount}`], 
-    ["Incidents", `${incidentCount}`], 
-    ["Avg. speed", `${mobilityState.segments.length > 0 ? Math.round(mobilityState.segments[0].currentSpeedKmh) : '--'} km/h`]
-  ];
-
-  return (
-    <section className="rail-section">
-      <div className="section-heading"><span>Traffic <span lang="hi">यातायात</span></span><DataClassBadge type="Simulated" /></div>
-      <div className="intel-grid">
-        {rows.map(([label, value]) => (
-          <div key={label}>
-            <span>{label}</span>
-            <strong className={label === "Traffic" && trafficState !== 'free-flow' ? (trafficState === 'severe' ? 'severe-text' : 'moderate-text') : ""}>{value}</strong>
-          </div>
-        ))}
-      </div>
     </section>
   );
 }
@@ -238,7 +212,7 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
         return (
           <>
             <EtaCard mobilityState={mobilityState} driving={isDemoDriveActive} />
-            <MobilityCard mobilityState={mobilityState} />
+            <RiskiestRoads mobilityState={mobilityState} />
             <AlertCard alert={mobilityState.alerts[0]} />
           </>
         );
