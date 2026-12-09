@@ -5,11 +5,13 @@ import { MobilityState, RiskLevel } from '../../lib/mobility/types';
 import { buildRiskBrief } from '../../lib/copilot/riskBrief';
 import { calculateMobilityIndex } from '../../lib/mobility/selectors';
 import { buildSourceNotes, noteNumber, SourceNote } from '../../lib/provenance/sources';
-import { sheetFor, midpoint } from '../../lib/map/sheet';
+import { sheetFor, midpoint, placeNumbers } from '../../lib/map/sheet';
+import { getDistanceMeters } from '../../lib/mobility/selectors';
+import { BLACK_SPOT_RADIUS_M } from '../../lib/blackspots/blackSpots';
 
 const LEVEL_LABEL: Record<RiskLevel, string> = { HIGH: 'High', ELEVATED: 'Elevated', MODERATE: 'Moderate', LOW: 'Low' };
 const HISTORY = 'Historical accident concentration';
-export const RISKIEST_ROWS = 5;
+export const RISKIEST_ROWS = 4;
 
 /**
  * "Riskiest roads, now" set like an official data table. Every figure carries a
@@ -26,6 +28,12 @@ export default function RiskiestRoads({ mobilityState }: { mobilityState: Mobili
   const nSpots = noteNumber(notes, 'blackspots');
   const nWeather = noteNumber(notes, 'weather')!;
   const bs = mobilityState.blackSpotData;
+  const rows = brief.topRisks.filter(r => segById.has(r.segmentId));
+  const refs = sheet ? placeNumbers(sheet, rows.map(r => midpoint(segById.get(r.segmentId)!.coordinates))).map(p => p.ref) : [];
+  const spotsNear = (segId: string) => {
+    const seg = segById.get(segId);
+    return (bs?.spots ?? []).filter(b => seg?.coordinates.some(c => getDistanceMeters(c, [b.lon, b.lat]) <= BLACK_SPOT_RADIUS_M)).length;
+  };
   const asOf = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'short' }).format(new Date());
 
   const mark = (n: number) => (
@@ -54,7 +62,7 @@ export default function RiskiestRoads({ mobilityState }: { mobilityState: Mobili
         <div className={isLit(nWeather)}><span>Rain now <span lang="hi">बारिश</span></span><strong>{mobilityState.weather?.rainfall === 'None' ? 'Nil' : (mobilityState.weather?.rainfall ?? '–')}{mark(nWeather)}</strong></div>
       </div>
 
-      {brief.topRisks.length === 0 ? (
+      {rows.length === 0 ? (
         <p className="fn-empty">No risk scores for {brief.city} yet. They appear once the road network loads.</p>
       ) : (
         <table className="fn-table">
@@ -68,14 +76,14 @@ export default function RiskiestRoads({ mobilityState }: { mobilityState: Mobili
             </tr>
           </thead>
           <tbody>
-            {brief.topRisks.map((r, i) => {
+            {rows.map((r, i) => {
               const history = r.factors.includes(HISTORY) && nSpots !== undefined;
-              const seg = segById.get(r.segmentId);
-              const ref = sheet && seg ? sheet.gridRef(...midpoint(seg.coordinates)) : '–';
+              const ref = refs[i] ?? '–';
+              const near = history ? spotsNear(r.segmentId) : 0;
               const why = r.factors.join(', ').toLowerCase();
               // A score is a composite: it always cites the simulated model, and the police list too when history went in.
               const record = history
-                ? `Police list, ${bs!.source.period} · model, simulated`
+                ? `${near} police black spot${near === 1 ? '' : 's'} within 500 m, ${bs!.source.period} · model, simulated`
                 : 'Model, simulated traffic';
               return (
                 <tr key={r.road} className={isLit(nTraffic, history ? nSpots : undefined)} title={`Why: ${why}`}>
