@@ -32,15 +32,15 @@ function EtaCard({ mobilityState, driving }: { mobilityState: MobilityState, dri
 
   return (
     <section className="rail-section eta-card">
-      <div className="section-heading"><span>ESTIMATED ARRIVAL</span><DataClassBadge type="Predicted" /></div>
+      <div className="section-heading"><span>Estimated arrival <span lang="hi">पहुँचने का समय</span></span><DataClassBadge type="Predicted" /></div>
       <div className="eta-row">
-        <div className="eta-value">{totalETA}<small>MIN</small></div>
+        <div className="eta-value">{totalETA}<small>min</small></div>
         <div className="eta-meta">
           <span>Typical <strong>{baseETA} min</strong></span>
           <span>Delay <strong className={totalDelay > 0 ? "severe-text" : "good-text"}>+{totalDelay} min</strong></span>
         </div>
       </div>
-      {driving && <div className="drive-progress"><div><span>CURRENT ROUTE</span><strong>In progress</strong></div><div className="progress-track"><span style={{width: "42%"}} /></div></div>}
+      {driving && <div className="drive-progress"><div><span>Current route</span><strong>In progress</strong></div><div className="progress-track"><span style={{width: "42%"}} /></div></div>}
     </section>
   );
 }
@@ -59,7 +59,7 @@ function MobilityCard({ mobilityState }: { mobilityState: MobilityState }) {
 
   return (
     <section className="rail-section">
-      <div className="section-heading"><span>TRAFFIC INTELLIGENCE</span><DataClassBadge type="Simulated" /></div>
+      <div className="section-heading"><span>Traffic <span lang="hi">यातायात</span></span><DataClassBadge type="Simulated" /></div>
       <div className="intel-grid">
         {rows.map(([label, value]) => (
           <div key={label}>
@@ -75,8 +75,8 @@ function MobilityCard({ mobilityState }: { mobilityState: MobilityState }) {
 function AlertCard({ alert }: { alert?: Alert }) {
   if (!alert) {
     return (
-      <section className="alert-card" style={{opacity: 0.6}}>
-        <div className="alert-top"><span><Icon name="alert" size={16} /> NO ACTIVE ALERTS</span></div>
+      <section className="alert-card quiet">
+        <div className="alert-top"><span><Icon name="alert" size={16} /> No active alerts</span></div>
         <div className="alert-copy">Network is currently clear</div>
       </section>
     );
@@ -86,14 +86,14 @@ function AlertCard({ alert }: { alert?: Alert }) {
   const delay = alert.expectedDelaySeconds ? Math.round(alert.expectedDelaySeconds/60) : 0;
 
   return (
-    <section className="alert-card" style={isSevere ? { borderColor: 'rgba(255, 60, 60, 0.4)', backgroundColor: 'rgba(255, 60, 60, 0.05)' } : undefined}>
-      <div className="alert-top"><span className={isSevere ? "severe-text" : "moderate-text"}><Icon name="alert" size={16} /> ACTIVE ALERT</span><span>NOW</span></div>
+    <section className={`alert-card ${isSevere ? 'severe' : ''}`}>
+      <div className="alert-top"><span className={isSevere ? "severe-text" : "moderate-text"}><Icon name="alert" size={16} /> Active alert</span><span>Now</span></div>
       <div className="alert-copy">{alert.title}</div>
       <div className="alert-road">{alert.roadName}</div>
       <div className="alert-stats">
-        <div><small>IMPACT</small><strong className={delay > 0 ? "severe-text" : ""}>+{delay} min</strong></div>
-        <div><small>CLASS</small><strong>{alert.alertClass.replace('_', ' ')}</strong></div>
-        <div><small>FORECAST</small><strong>{alert.severity}</strong></div>
+        <div><small>Impact</small><strong className={delay > 0 ? "severe-text" : ""}>+{delay} min</strong></div>
+        <div><small>Type</small><strong>{alert.alertClass.replace(/_/g, ' ').toLowerCase()}</strong></div>
+        <div><small>Severity</small><strong>{alert.severity}</strong></div>
       </div>
     </section>
   );
@@ -249,7 +249,7 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
     <aside className="context-rail">
       <div className="rail-title">
         <div>
-          <span>CONTEXT RAIL</span>
+          <span>Details</span>
           <small>{selectedFeature ? "FEATURE SELECTED" : activeSection.toUpperCase()}</small>
         </div>
         <VoiceAlertsToggle />
