@@ -1,0 +1,94 @@
+{
+  "kind": "blackspot_list",
+  "provenance": "OFFICIAL_BLACKSPOT_LIST",
+  "source": {
+    "publisher": "Pune City Police road safety report (top 5 of 20 black spots), as reported by Punekar News",
+    "url": "https://www.punekarnews.in/pune-police-release-road-safety-report-fatal-accidents-dip-in-2025-but-black-spots-and-night-traffic-remain-major-concerns/",
+    "publishedAt": "2026-01-08",
+    "coverage": "5 of 20 black spots (only the top 5 are named); all located at locality level, so map-only",
+    "measure": "fatal or serious crashes",
+    "period": "2022–2024"
+  },
+  "spots": [
+    {
+      "id": "pune-01",
+      "name": "In front of Hadapsar Police Station",
+      "road": "Pune-Solapur Road",
+      "city": "pune",
+      "count": 30,
+      "lon": 73.927825,
+      "lat": 18.526967,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Hadapsar, Pune",
+        "matched": "Hadapsar, Hadapsar Railway Station Road, Mundhwa, Pune, Pune City Subdistrict, Pune, Maharashtra, 411001, India",
+        "matchType": "railway/station"
+      }
+    },
+    {
+      "id": "pune-02",
+      "name": "Katraj Chowk",
+      "road": "Pune-Satara Road",
+      "city": "pune",
+      "count": 22,
+      "lon": 73.85632,
+      "lat": 18.453679,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Katraj, Pune",
+        "matched": "Katraj, Pune, Pune City Subdistrict, Pune, Maharashtra, 411046, India",
+        "matchType": "place/suburb"
+      }
+    },
+    {
+      "id": "pune-03",
+      "name": "Near Warje Traffic Police Office / Flyover",
+      "road": null,
+      "city": "pune",
+      "count": 20,
+      "lon": 73.80017,
+      "lat": 18.482044,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Warje, Pune",
+        "matched": "Warje, Anandnagar, Pune City Subdistrict, Pune, Maharashtra, 411058, India",
+        "matchType": "place/suburb"
+      }
+    },
+    {
+      "id": "pune-04",
+      "name": "Near Kirloskar Pneumatic, Hadapsar MIDC",
+      "road": null,
+      "city": "pune",
+      "count": 24,
+      "lon": 73.915961,
+      "lat": 18.509894,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Hadapsar Industrial Estate, Pune",
+        "matched": "Hadapsar Industrial Estate, Fatima Nagar, Pune, Pune City Subdistrict, Pune, Maharashtra, 411001, India",
+        "matchType": "landuse/industrial"
+      }
+    },
+    {
+      "id": "pune-05",
+      "name": "Perne Phata",
+      "road": "Pune-Ahmednagar Road",
+      "city": "pune",
+      "count": 22,
+      "lon": 74.063954,
+      "lat": 18.632018,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Perne, Haveli, Pune",
+        "matched": "PHC, Perne, Perane Road, Waghmare Vasti, Perane, Haveli Subdistrict, Pune, Maharashtra, 412216, India",
+        "matchType": "healthcare/centre"
+      }
+    }
+  ]
+}

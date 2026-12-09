@@ -1,0 +1,110 @@
+{
+  "kind": "blackspot_list",
+  "provenance": "OFFICIAL_BLACKSPOT_LIST",
+  "source": {
+    "publisher": "BMC list of 20 high-risk intersections, as reported by Free Press Journal",
+    "url": "https://www.freepressjournal.in/mumbai/redesigning-deadliest-places-of-mumbai-bmc-identifies-20-black-spots-in-city",
+    "publishedAt": "2023-04-07",
+    "coverage": "6 of 20 intersections located; 14 (mostly highway intersections, incl. Kalanagar) could not be geocoded reliably and were dropped. No per-location counts were published.",
+    "measure": null,
+    "period": "2019–2021"
+  },
+  "spots": [
+    {
+      "id": "mumbai-01",
+      "name": "Amar Mahal Junction, Ghatkopar",
+      "road": null,
+      "city": "mumbai",
+      "count": null,
+      "lon": 72.898989,
+      "lat": 19.065252,
+      "precision": "exact",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Amar Mahal Junction, Mumbai",
+        "matched": "Amar Mahal Junction Flyover, Jyoti Nagar, Chheda Nagar, M/W Ward, Mumbai Zone 5, Mumbai, Mumbai Suburban District, Maharashtra, 400089, India",
+        "matchType": "highway/trunk"
+      }
+    },
+    {
+      "id": "mumbai-02",
+      "name": "Priyadarshini Junction, Sion-Chembur",
+      "road": null,
+      "city": "mumbai",
+      "count": null,
+      "lon": 72.879793,
+      "lat": 19.052385,
+      "precision": "exact",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Priyadarshini, Chembur, Mumbai",
+        "matched": "Priyadarshini Bus Stop, Sewri-Chembur Road, Rahul Nagar No.2, Kurla East, L Ward, Mumbai Zone 5, Mumbai, Mumbai Suburban District, Maharashtra, 400024, India",
+        "matchType": "highway/bus_stop"
+      }
+    },
+    {
+      "id": "mumbai-03",
+      "name": "Sion Circle Junction, Sion (West)",
+      "road": null,
+      "city": "mumbai",
+      "count": null,
+      "lon": 72.863491,
+      "lat": 19.042733,
+      "precision": "exact",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Sion Circle, Mumbai",
+        "matched": "Sion Circle, Sion Koliwada, Sion East, F/N Ward, Mumbai Zone 2, Mumbai, Mumbai City District, Maharashtra, 400022, India",
+        "matchType": "highway/primary"
+      }
+    },
+    {
+      "id": "mumbai-04",
+      "name": "King Circle Junction, Matunga (East)",
+      "road": null,
+      "city": "mumbai",
+      "count": null,
+      "lon": 72.857737,
+      "lat": 19.031682,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "King's Circle, Matunga, Mumbai",
+        "matched": "King's Circle, Laxmibai Kelkar Marg, Guru Tegh Bahadur Nagar, F/N Ward, Mumbai Zone 2, Mumbai, Mumbai City District, Maharashtra, 400022, India",
+        "matchType": "railway/station"
+      }
+    },
+    {
+      "id": "mumbai-05",
+      "name": "Chedda Nagar Junction, Ghatkopar (East)",
+      "road": null,
+      "city": "mumbai",
+      "count": null,
+      "lon": 72.906668,
+      "lat": 19.066924,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Chheda Nagar, Mumbai",
+        "matched": "Chheda Nagar, M/W Ward, Mumbai Zone 5, Mumbai, Mumbai Suburban District, Maharashtra, 400089, India",
+        "matchType": "place/suburb"
+      }
+    },
+    {
+      "id": "mumbai-06",
+      "name": "Sakinaka Junction, Andheri (East)",
+      "road": null,
+      "city": "mumbai",
+      "count": null,
+      "lon": 72.88284,
+      "lat": 19.108206,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Saki Naka, Mumbai",
+        "matched": "Saki Naka, K/E Ward, Mumbai Zone 3, Mumbai, Mumbai Suburban District, Maharashtra, 400072, India",
+        "matchType": "place/suburb"
+      }
+    }
+  ]
+}

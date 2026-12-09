@@ -1,0 +1,94 @@
+{
+  "kind": "crash_log",
+  "provenance": "OFFICIAL_CRASH_LOG",
+  "source": {
+    "publisher": "Kolkata Police Traffic, Accidents Information page (rolling list, read 2026-12-09)",
+    "url": "https://kolkatatrafficpolice.net/KTPGOVIN/Show_Accidents.aspx",
+    "publishedAt": "2026-12-09",
+    "coverage": "5 of 7 fatal-crash locations located; Vidyasagar Setu (3 deaths) and Biren Roy Road at Muchipara More (1 death) could not be geocoded reliably. Recent individual crashes, not black spots; never used for road scores.",
+    "measure": "killed in fatal crashes",
+    "period": "14 Nov–5 Dec 2026"
+  },
+  "spots": [
+    {
+      "id": "kolkata-01",
+      "name": "Khidderpur Road near Hastings Mazar",
+      "road": "Khidderpur Road",
+      "city": "kolkata",
+      "count": 1,
+      "lon": 88.331401,
+      "lat": 22.544937,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Kidderpore Road, Hastings, Kolkata",
+        "matched": "Kidderpore Road, Hastings, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700022, India",
+        "matchType": "highway/secondary"
+      }
+    },
+    {
+      "id": "kolkata-02",
+      "name": "Khidderpore Flyover",
+      "road": "Khidderpore Flyover",
+      "city": "kolkata",
+      "count": 1,
+      "lon": 88.320609,
+      "lat": 22.53538,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Kidderpore, Kolkata",
+        "matched": "Kidderpore, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700023, India",
+        "matchType": "place/suburb"
+      }
+    },
+    {
+      "id": "kolkata-03",
+      "name": "C.I.T. Road near Sundari Mohan Avenue",
+      "road": "C.I.T. Road",
+      "city": "kolkata",
+      "count": 1,
+      "lon": 88.372058,
+      "lat": 22.554343,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Sundari Mohan Avenue, Kolkata",
+        "matched": "CIT Road (Dr. Sundari Mohan Avenue), Entali, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700014, India",
+        "matchType": "highway/secondary"
+      }
+    },
+    {
+      "id": "kolkata-04",
+      "name": "Basanti Highway near Bamunia, Bhangar",
+      "road": "Basanti Highway",
+      "city": "kolkata",
+      "count": 1,
+      "lon": 88.556353,
+      "lat": 22.535017,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Bamunia, Bhangar",
+        "matched": "Bamunia, Greater Kolkata, Bhangar - II, South 24 Parganas, West Bengal, India",
+        "matchType": "place/suburb"
+      }
+    },
+    {
+      "id": "kolkata-05",
+      "name": "A.J.C. Bose Road at Minto Park",
+      "road": "A.J.C. Bose Road",
+      "city": "kolkata",
+      "count": 1,
+      "lon": 88.354714,
+      "lat": 22.541947,
+      "precision": "approximate",
+      "geocode": {
+        "service": "OpenStreetMap Nominatim",
+        "query": "Minto Park, Kolkata",
+        "matched": "Minto Park, Ho Chi Minh Sarani, Kolkata, Greater Kolkata, Kolkata, West Bengal, India",
+        "matchType": "leisure/park"
+      }
+    }
+  ]
+}
