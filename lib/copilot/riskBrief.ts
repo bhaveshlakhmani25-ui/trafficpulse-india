@@ -6,7 +6,7 @@ export interface RiskBrief {
   dataNote: string;
   weather: { rainfall: string; visibility: string; live: boolean } | null;
   activeIncidents: { road: string; type: string; severity: string }[];
-  topRisks: { road: string; score: number; level: RiskLevel; confidence: number; factors: string[] }[];
+  topRisks: { road: string; segmentId: string; score: number; level: RiskLevel; confidence: number; factors: string[] }[];
   /** real police black spots (fatal crashes), most dangerous first */
   blackSpots: { name: string; road: string | null; count: number | null; locationApproximate: boolean }[];
   /** where the accident locations come from; null when the city has no published data */
@@ -24,7 +24,7 @@ export function buildRiskBrief(state: MobilityState, maxRoads = 5): RiskBrief {
     if (!road || /^unnamed/i.test(road)) continue; // a road the user cannot identify is not a useful answer
     const prev = byRoad.get(road);
     if (!prev || r.score > prev.score) {
-      byRoad.set(road, { road, score: r.score, level: r.riskLevel, confidence: r.confidence, factors: r.contributingFactors });
+      byRoad.set(road, { road, segmentId: r.roadId, score: r.score, level: r.riskLevel, confidence: r.confidence, factors: r.contributingFactors });
     }
   }
   const topRisks = [...byRoad.values()]

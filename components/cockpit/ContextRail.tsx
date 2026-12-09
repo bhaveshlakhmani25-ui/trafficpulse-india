@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
-import { MobilityState, Alert, Route, TrafficSegment } from '../../lib/mobility/types';
+import React from 'react';
+import { MobilityState, Alert } from '../../lib/mobility/types';
 import { useCityContext } from '../../lib/contexts/CityContext';
 import { Button, Icon, DataClassBadge } from '../ui/FigmaShared';
-import RoadAheadPanel from './RoadAheadPanel';
-import RouteComparisonPanel from './RouteComparisonPanel';
 import CameraPreviewPanel from './CameraPreviewPanel';
 import CheckpointPanel from './CheckpointPanel';
 import CopilotPanel from './CopilotPanel';
@@ -19,37 +17,6 @@ const SECTION_NAMES: Record<string, string> = {
 
 interface ContextRailProps {
   mobilityState: MobilityState;
-}
-
-function EtaCard({ mobilityState, driving }: { mobilityState: MobilityState, driving: boolean }) {
-  const activeRoute = mobilityState.routes.find(r => r.id === mobilityState.recommendedRouteId) || mobilityState.routes[0];
-  let baseETA = 0;
-  let incidentDelay = 0;
-  let congestionDelay = 0;
-  let forecastDelay = 0;
-
-  if (activeRoute) {
-    baseETA = Math.round(activeRoute.baseTimeSeconds / 60);
-    incidentDelay = Math.round(activeRoute.incidentPenalty / 60);
-    congestionDelay = Math.round(activeRoute.congestionPenalty / 60);
-    forecastDelay = Math.round(activeRoute.forecastPenalty / 60);
-  }
-  const totalETA = baseETA + incidentDelay + congestionDelay + forecastDelay;
-  const totalDelay = incidentDelay + congestionDelay + forecastDelay;
-
-  return (
-    <section className="rail-section eta-card">
-      <div className="section-heading"><span>Estimated arrival <span lang="hi">पहुँचने का समय</span></span><DataClassBadge type="Predicted" /></div>
-      <div className="eta-row">
-        <div className="eta-value">{totalETA}<small>min</small></div>
-        <div className="eta-meta">
-          <span>Typical <strong>{baseETA} min</strong></span>
-          <span>Delay <strong className={totalDelay > 0 ? "severe-text" : "good-text"}>+{totalDelay} min</strong></span>
-        </div>
-      </div>
-      {driving && <div className="drive-progress"><div><span>Current route</span><strong>In progress</strong></div><div className="progress-track"><span style={{width: "42%"}} /></div></div>}
-    </section>
-  );
 }
 
 function AlertCard({ alert }: { alert?: Alert }) {
@@ -80,7 +47,7 @@ function AlertCard({ alert }: { alert?: Alert }) {
 }
 
 export default function ContextRail({ mobilityState }: ContextRailProps) {
-  const { activeSection, selectedFeature, setSelectedFeature, isDemoDriveActive } = useCityContext();
+  const { activeSection, selectedFeature, setSelectedFeature } = useCityContext();
 
   const renderSectionHeader = (title: string, subtitle?: string, dataClass: "Observed" | "Predicted" | "Historical" | "Simulated" = "Simulated") => (
     <div className="section-heading" style={{ padding: "16px 20px" }}>
@@ -217,7 +184,6 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
       default:
         return (
           <>
-            <EtaCard mobilityState={mobilityState} driving={isDemoDriveActive} />
             <RiskiestRoads mobilityState={mobilityState} />
             <AlertCard alert={mobilityState.alerts[0]} />
           </>
