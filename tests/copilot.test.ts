@@ -1,0 +1,52 @@
+import { describe, it, expect } from 'vitest';
+import { buildRiskBrief, answerOffline, RiskBrief } from '../lib/copilot/riskBrief';
+import { MobilityState } from '../lib/mobility/types';
+
+const base = { sourceType: 'simulation', provenance: 'SYSTEM_GENERATED', dataClass: 'PREDICTED' } as const;
+
+const state = {
+  cityId: 'delhi',
+  segments: [
+    { id: 's1', roadName: 'Ring Road' }, { id: 's2', roadName: 'Ring Road' }, { id: 's3', roadName: 'Quiet Lane' },
+  ],
+  incidentRisks: [
+    { ...base, id: 'r1', roadId: 's1', riskLevel: 'ELEVATED', score: 55, confidence: 0.6, contributingFactors: ['Rainfall'] },
+    { ...base, id: 'r2', roadId: 's2', riskLevel: 'HIGH', score: 80, confidence: 0.7, contributingFactors: ['Rainfall', 'Night-time driving'] },
+    { ...base, id: 'r3', roadId: 's3', riskLevel: 'LOW', score: 12, confidence: 0.4, contributingFactors: [] },
+  ],
+  incidents: [{ roadName: 'Ring Road', type: 'accident', severity: 'high', status: 'active' }],
+  weather: { rainfall: 'Heavy', visibility: 'Reduced' },
+} as unknown as MobilityState;
+
+describe('buildRiskBrief', () => {
+  const brief = buildRiskBrief(state);
+
+  it('keeps one entry per road, using its riskiest segment, sorted by score', () => {
+    expect(brief.topRisks.map(r => r.road)).toEqual(['Ring Road', 'Quiet Lane']);
+    expect(brief.topRisks[0].score).toBe(80);
+  });
+
+  it('always says the data is simulated', () => {
+    expect(brief.dataNote).toMatch(/SIMULATED/);
+  });
+});
+
+describe('answerOffline', () => {
+  const brief = buildRiskBrief(state);
+
+  it('answers about a named road with its factors', () => {
+    const a = answerOffline('Is Ring Road safe at night?', brief);
+    expect(a).toMatch(/Ring Road: HIGH risk \(80\/100/);
+    expect(a).toMatch(/night-time driving/);
+  });
+
+  it('answers weather and incident questions from the brief', () => {
+    expect(answerOffline('what about the rain', brief)).toMatch(/heavy rain/);
+    expect(answerOffline('any accidents?', brief)).toMatch(/accident \(high\) on Ring Road/);
+  });
+
+  it('never invents numbers when there is no data', () => {
+    const empty: RiskBrief = { ...brief, topRisks: [], activeIncidents: [], weather: null };
+    expect(answerOffline('which road is worst', empty)).toMatch(/No risk scores/);
+  });
+});
