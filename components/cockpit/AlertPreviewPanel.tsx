@@ -19,7 +19,7 @@ export default function AlertPreviewPanel({ alert }: AlertPreviewPanelProps) {
       <div className="space-y-2 text-sm border-t border-red-800 pt-3 mb-4">
         <div className="flex justify-between items-center">
           <span className="text-red-300">Distance</span>
-          <span className="font-mono">{(alert.distanceMeters / 1000).toFixed(1)} km</span>
+          <span className="font-mono">{alert.distanceMeters !== undefined ? `${(alert.distanceMeters / 1000).toFixed(1)} km` : '—'}</span>
         </div>
         <div className="flex justify-between items-center">
           <span className="text-red-300">Traffic impact</span>

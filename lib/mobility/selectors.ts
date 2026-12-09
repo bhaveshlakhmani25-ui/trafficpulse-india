@@ -1,7 +1,7 @@
 import { MobilityState, TrafficIntelligenceNode, Camera, Incident, Hotspot, RoadCondition } from './types';
 
 // Simple turf-like distance calculation (haversine) in meters
-function getDistanceMeters(coord1: [number, number], coord2: [number, number]): number {
+export function getDistanceMeters(coord1: [number, number], coord2: [number, number]): number {
   const R = 6371e3; // Earth radius in meters
   const lat1 = (coord1[1] * Math.PI) / 180;
   const lat2 = (coord2[1] * Math.PI) / 180;
@@ -14,6 +14,23 @@ function getDistanceMeters(coord1: [number, number], coord2: [number, number]): 
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
   return R * c;
+}
+
+/**
+ * Metres from the start of a route to the route vertex nearest `point`.
+ * Returns undefined when the point is more than `maxOffRouteMeters` from the route,
+ * so callers never announce a distance for something that is not on the way.
+ */
+export function distanceAlongRouteMeters(route: [number, number][], point: [number, number], maxOffRouteMeters = 500): number | undefined {
+  let best = -1, bestDist = Infinity;
+  route.forEach((p, i) => {
+    const d = getDistanceMeters(p, point);
+    if (d < bestDist) { bestDist = d; best = i; }
+  });
+  if (best < 0 || bestDist > maxOffRouteMeters) return undefined;
+  let along = 0;
+  for (let i = 1; i <= best; i++) along += getDistanceMeters(route[i - 1], route[i]);
+  return Math.round(along);
 }
 
 // Checks if a point is within a given distance of any point on a line string

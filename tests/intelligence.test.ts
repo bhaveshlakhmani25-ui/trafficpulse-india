@@ -56,3 +56,19 @@ describe('Deterministic Intelligence', () => {
     vi.useRealTimers();
   });
 });
+
+import { distanceAlongRouteMeters } from '../lib/mobility/selectors';
+
+describe('distanceAlongRouteMeters', () => {
+  // ~111 m per 0.001 degree of latitude
+  const route: [number, number][] = [[77.2, 28.6], [77.2, 28.601], [77.2, 28.602], [77.2, 28.603]];
+
+  it('measures distance from the route start to the nearest vertex', () => {
+    expect(distanceAlongRouteMeters(route, [77.2, 28.602])).toBeCloseTo(222, -1);
+    expect(distanceAlongRouteMeters(route, [77.2, 28.6])).toBe(0);
+  });
+
+  it('returns undefined for points far off the route', () => {
+    expect(distanceAlongRouteMeters(route, [77.3, 28.7])).toBeUndefined();
+  });
+});

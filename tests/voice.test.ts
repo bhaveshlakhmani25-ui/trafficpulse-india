@@ -16,6 +16,9 @@ describe('alertToSpeech', () => {
     expect(alertToSpeech(mk({ severity: 'low' }))).toBeNull();
     expect(alertToSpeech(mk({ expectedDelaySeconds: 0 }))).not.toMatch(/delay/);
   });
+  it('omits the distance instead of inventing one when it is unknown', () => {
+    expect(alertToSpeech(mk({ distanceMeters: undefined, expectedDelaySeconds: 0 }))).toBe('Warning ahead on Ring Road. Incident risk is high for the next 30 min.');
+  });
   it('rounds distances for speech', () => {
     expect(spokenDistance(840)).toBe('800 metres');
     expect(spokenDistance(2000)).toBe('2 kilometres');

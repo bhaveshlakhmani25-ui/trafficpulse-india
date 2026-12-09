@@ -14,7 +14,9 @@ export function alertToSpeech(alert: Alert): string | null {
   const delayMin = Math.round(alert.expectedDelaySeconds / 60);
   return [
     `${lead} ahead on ${alert.roadName}.`,
-    `${alert.title.replace(/\.$/, '')}, in about ${spokenDistance(alert.distanceMeters)}.`,
+    alert.distanceMeters !== undefined
+      ? `${alert.title.replace(/\.$/, '')}, in about ${spokenDistance(alert.distanceMeters)}.`
+      : `${alert.title.replace(/\.$/, '')}.`,
     delayMin >= 1 ? `Expect about ${delayMin} minute${delayMin > 1 ? 's' : ''} delay.` : '',
   ].filter(Boolean).join(' ');
 }

@@ -156,7 +156,8 @@ export interface Alert extends BaseEntity {
   type: string;
   title: string;
   roadName: string;
-  distanceMeters: number;
+  /** metres along the active route; undefined when there is no route or it is off-route */
+  distanceMeters?: number;
   expectedDelaySeconds: number;
   timestamp: string; // ISO string
   incidentId?: string;
