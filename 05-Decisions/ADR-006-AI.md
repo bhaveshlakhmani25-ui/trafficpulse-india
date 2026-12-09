@@ -2,7 +2,7 @@
 
 ## Status
 
-🟡 PENDING
+🟢 DECIDED (hackathon scope)
 
 ---
 
@@ -685,3 +685,7 @@ The AI decision will determine:
 - [[ADR-004-Crowd-Data]]
 - [[ADR-005-Incident-Data]]
 - [[MVP]]
+
+## ✅ Decision update — 9 Dec 2026
+
+Implemented: an LLM **explains** only. The Risk Co-Pilot receives a small fact brief from the deterministic risk engine and may not add facts; a rule-based fallback answers when the LLM is unavailable. Voice alerts use the browser speech engine. All scoring stays deterministic.

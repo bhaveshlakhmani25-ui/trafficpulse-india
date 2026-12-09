@@ -13,6 +13,7 @@ accident-prevention idea more *credible*, not more *shiny*.
 | Real accident data | Not yet loaded: the plug-in point exists (`priorsFromCounts`) |
 | Cameras | UI preview only; no live feeds |
 | Incidents | Simulated scenario + lifecycle model |
+| AI | Risk Co-Pilot (Claude, grounded, offline fallback) and voice road-ahead alerts |
 
 ## Phase 1: Make the risk real (highest value)
 
@@ -61,6 +62,7 @@ accident-prevention idea more *credible*, not more *shiny*.
 - [ ] Back-test result on one slide
 - [ ] One live signal (speed or weather) that is not simulated
 - [ ] Every number on screen carries a provenance badge
+- [ ] Co-Pilot demo: judge asks a question out loud, answer cites real risk factors
 - [ ] 90-second demo: pick a route, see risk ahead, see *why*
 - [ ] Honest limits slide: what is simulated, what is calibrated
 
