@@ -789,7 +789,27 @@ OpenStreetMap data is used as a geographic source; TrafficPulse traffic intellig
 
 ---
 
+## 🤖 AI Features
+
+**Risk Co-Pilot** (sidebar → *Risk Co-Pilot*): ask about road risk in English or Hindi. The answer is grounded in a small brief built from the risk model, so it can only talk about real computed numbers and always says when data is simulated.
+
+* With `ANTHROPIC_API_KEY` set (server-side, e.g. in `.env.local`), answers come from Claude via `/api/copilot`.
+* Without a key, or if the call fails, a deterministic rule-based answer is returned, so the demo never breaks. Each answer is labelled with its source.
+
+**Voice road-ahead alerts** (rail header → *Voice*): speaks the most important new alert using the browser's built-in speech engine. No key, off by default, never repeats an alert within two minutes.
+
+AI explains; the deterministic engines still compute every score.
+
+---
+
 ## 🧪 Testing & Quality
+
+```bash
+npm test      # unit tests (Vitest)
+npm run lint  # ESLint
+```
+
+The accident-risk model (`lib/risk`) is an additive score of named factors with **assumed** weights; real accident history plugs in through `priorsFromCounts` once loaded.
 
 TrafficPulse is developed with a verification-first workflow.
 
@@ -875,6 +895,8 @@ TrafficPulse aims to answer:
 ---
 
 ## 🔭 Future Direction
+
+See the full roadmap in [docs/FUTURE_SCOPE.md](docs/FUTURE_SCOPE.md).
 
 Potential future capabilities include:
 

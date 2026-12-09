@@ -6,6 +6,9 @@ import RoadAheadPanel from './RoadAheadPanel';
 import RouteComparisonPanel from './RouteComparisonPanel';
 import CameraPreviewPanel from './CameraPreviewPanel';
 import CheckpointPanel from './CheckpointPanel';
+import CopilotPanel from './CopilotPanel';
+import VoiceAlertsToggle from './VoiceAlertsToggle';
+import { getDataSources } from '../../lib/config/dataSourceStatus';
 
 interface ContextRailProps {
   mobilityState: MobilityState;
@@ -110,17 +113,11 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
     <div className="flex flex-col h-full bg-[var(--tp-bg)] w-full">
       {renderSectionHeader('Data Sources', 'System provenance and integrations', "Historical")}
       <div className="p-4 overflow-y-auto no-scrollbar flex flex-col gap-3">
-        {[
-          { name: 'OPENSTREETMAP', type: 'Geometry', status: 'ACTIVE', dataClass: 'OBSERVED', freshness: 'Static Cache' },
-          { name: 'SIMULATION ENGINE', type: 'Traffic State', status: 'ACTIVE', dataClass: 'SIMULATED', freshness: 'Real-time' },
-          { name: 'MAPBOX', type: 'Base Map', status: 'ACTIVE', dataClass: 'OBSERVED', freshness: 'Live' },
-          { name: 'INTELLIGENCE NODES', type: 'Sensors', status: 'ACTIVE', dataClass: 'SIMULATED', freshness: 'Real-time' },
-          { name: 'WEATHER SERVICE', type: 'Environment', status: 'ACTIVE', dataClass: 'OBSERVED', freshness: '15 mins' }
-        ].map((src, i) => (
+        {getDataSources({ mapboxToken: process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN }).map((src, i) => (
           <div key={i} className="rail-section" style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <div className="flex justify-between items-center">
               <span className="text-[13px] font-bold text-[var(--tp-text-primary)] tracking-wide">{src.name}</span>
-              <span className="text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded font-bold tracking-wider">{src.status}</span>
+              <span className={`text-[10px] px-2 py-0.5 rounded font-bold tracking-wider border ${src.status === 'ACTIVE' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-red-500/10 text-red-400 border-red-500/20'}`}>{src.status}</span>
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Type</span><span className="text-[var(--tp-text-secondary)] font-medium">{src.type}</span></div>
@@ -223,6 +220,8 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
     }
 
     switch(activeSection) {
+      case 'copilot':
+        return <CopilotPanel />;
       case 'dataSources':
         return renderDataSources();
       case 'overview':
@@ -253,6 +252,7 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
           <span>CONTEXT RAIL</span>
           <small>{selectedFeature ? "FEATURE SELECTED" : activeSection.toUpperCase()}</small>
         </div>
+        <VoiceAlertsToggle />
         <Button label="More context">•••</Button>
       </div>
       

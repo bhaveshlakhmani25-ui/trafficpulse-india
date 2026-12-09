@@ -10,7 +10,7 @@ export default function CongestionDistribution() {
   let free = 38, moderate = 42, heavy = 16, severe = 4;
   
   if (mobilityState && mobilityState.segments.length > 0) {
-    let counts = { free: 0, moderate: 0, heavy: 0, severe: 0 };
+    const counts = { free: 0, moderate: 0, heavy: 0, severe: 0 };
     mobilityState.segments.forEach(seg => {
       if (seg.trafficState === 'severe') counts.severe++;
       else if (seg.trafficState === 'congested') counts.heavy++;

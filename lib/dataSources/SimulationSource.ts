@@ -9,6 +9,8 @@ import { getDelhiSimulation } from '../simulation/cities/delhi';
 import { getFallbackSimulation } from '../simulation/cities/default';
 import { getMumbaiSimulation } from '../simulation/cities/mumbai';
 
+type RawSegment = Partial<TrafficSegment> & { id: string };
+
 export class SimulationSource implements TrafficSource, IncidentSource, CheckpointSource, CameraSource, RoadConditionSource, WeatherSource, HistoricalRiskSource {
   
   private static segmentCache: Map<string, TrafficSegment[]> = new Map();
@@ -47,7 +49,7 @@ export class SimulationSource implements TrafficSource, IncidentSource, Checkpoi
       }
       const rawSegments = await response.json();
       
-      const processedSegments = rawSegments.map((seg: any) => {
+      const processedSegments = rawSegments.map((seg: RawSegment) => {
         // Deterministic seeding based on segment ID
         const idNum = parseInt(seg.id.replace(/\D/g, '')) || 0;
         let trafficState: 'free-flow' | 'moderate' | 'congested' | 'severe' = 'free-flow';
@@ -94,8 +96,8 @@ export class SimulationSource implements TrafficSource, IncidentSource, Checkpoi
       
       SimulationSource.segmentCache.set(cityId, processedSegments);
       return processedSegments;
-    } catch (e: any) {
-      if (e.name === 'AbortError') {
+    } catch (e) {
+      if (e instanceof Error && e.name === 'AbortError') {
         console.log(`Fetch aborted for ${cityId}`);
         return [];
       }

@@ -10,7 +10,7 @@ type StateListener = (state: MobilityState) => void;
 export class ScenarioEngine {
   private state!: MobilityState;
   private listeners: Set<StateListener> = new Set();
-  private timers: any[] = [];
+  private timers: ReturnType<typeof setTimeout>[] = [];
   private simulationSource = new SimulationSource();
 
   constructor(cityId: string = 'bengaluru') {

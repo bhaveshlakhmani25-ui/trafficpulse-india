@@ -11,7 +11,7 @@ export class TrafficForecastEngine {
       let predictedState = segment.trafficState;
       let expectedDelay = 0;
       let confidence = 0.5; // Base confidence
-      let forecastHorizon = 15; // default 15 min
+      const forecastHorizon = 15; // default 15 min
       const contributingFactors: string[] = [];
       const evidenceIds: string[] = [];
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-🟡 PENDING
+🟢 DECIDED (hackathon scope)
 
 ---
 
@@ -701,3 +701,7 @@ The incident-data decision will determine:
 - [[Self-Updating Mobility Intelligence]]
 - [[System Architecture]]
 - [[MVP]]
+
+## ✅ Decision update — 9 Dec 2026
+
+Implemented: simulated incident scenario with the lifecycle above, and a transparent accident-risk model (`lib/risk`) that accepts real historical priors. Real accident records and operator reports are Phase 1 and 2 of `docs/FUTURE_SCOPE.md`.

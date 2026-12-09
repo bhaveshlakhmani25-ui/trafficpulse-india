@@ -2,7 +2,7 @@
 
 ## Status
 
-🟡 PENDING
+🟢 DECIDED (hackathon scope)
 
 ---
 
@@ -503,3 +503,7 @@ How will TrafficPulse obtain traffic information?
 
 ## Decision
 **PENDING**
+
+## ✅ Decision update — 9 Dec 2026
+
+Implemented: OpenStreetMap geometry plus a deterministic, clearly labelled **simulation** for traffic state; Mapbox only for map and routing when a token is present. No live city-wide traffic source is verified yet; that is the first item in Phase 2 of `docs/FUTURE_SCOPE.md`.

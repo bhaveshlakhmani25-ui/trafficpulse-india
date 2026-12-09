@@ -41,7 +41,7 @@ The pilot city must be selected based on:
 
 ## Status
 
-🟡 PENDING
+🟢 DECIDED (hackathon scope)
 
 ---
 
@@ -427,3 +427,7 @@ for:
 The city decision remains:
 
 **PENDING**
+
+## ✅ Decision update — 9 Dec 2026
+
+**Delhi, Mumbai and Bengaluru** are implemented through one city-agnostic registry, using real OSM road geometry with simulated traffic. Surat's IUDX transit resources turned out to be PRIVATE, so Surat is not used.
