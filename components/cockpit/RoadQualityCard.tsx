@@ -14,8 +14,8 @@ export default function RoadQualityCard() {
   if (mobilityState) {
     const total = mobilityState.roadConditions.length;
     if (total > 0) {
-      let poor = mobilityState.roadConditions.filter(r => r.surfaceQuality === 'Poor').length;
-      let moderate = mobilityState.roadConditions.filter(r => r.surfaceQuality === 'Moderate').length;
+      const poor = mobilityState.roadConditions.filter(r => r.surfaceQuality === 'Poor').length;
+      const moderate = mobilityState.roadConditions.filter(r => r.surfaceQuality === 'Moderate').length;
       
       score = Math.max(0, 100 - (poor * 15) - (moderate * 5));
       if (score >= 80) label = "GOOD";

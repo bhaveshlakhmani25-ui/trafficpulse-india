@@ -100,7 +100,7 @@ export function calculateMobilityIndex(state: MobilityState): number {
   const avgFree = totalLength > 0 ? (weightedFreeFlowSpeed / totalLength) : 60;
   
   const speedRatio = avgFree > 0 ? Math.min(avgCurrent / avgFree, 1) : 1;
-  let baseScore = speedRatio * 100;
+  const baseScore = speedRatio * 100;
   
   // 2. Apply penalties for active incidents
   const incidentPenalty = state.incidents.reduce((penalty, incident) => {
@@ -116,7 +116,7 @@ export function calculateMobilityIndex(state: MobilityState): number {
   // 3. Normalize congestion penalty by network size
   const normalizedCongestionPenalty = totalLength > 0 ? Math.min(congestionPenalty / totalLength * 15, 30) : 0;
   
-  let finalScore = baseScore - incidentPenalty - normalizedCongestionPenalty;
+  const finalScore = baseScore - incidentPenalty - normalizedCongestionPenalty;
   
   return Math.max(0, Math.min(100, Math.round(finalScore)));
 }
@@ -145,7 +145,7 @@ export function getTrafficTrendPath(state: MobilityState, cityId: string): { obs
   seed += date.getHours() * 100 + timeSlice;
 
   const random = () => {
-    let x = Math.sin(seed++) * 10000;
+    const x = Math.sin(seed++) * 10000;
     return x - Math.floor(x);
   };
   

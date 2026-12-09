@@ -2,7 +2,7 @@ import { MobilityState, TrafficSegment } from '../mobility/types';
 import { TrafficVehicle, TrafficDensityProfile, VehicleType } from './types';
 import { PROFILES } from './trafficSimulationProfiles';
 
-export type GeoJSONFeatureCollection = any;
+export type GeoJSONFeatureCollection = import('geojson').FeatureCollection;
 
 const MAX_VISUAL_VEHICLES_PER_SEGMENT = 100; // Visualization budget
 const SEED_CONSTANT = 12345;
@@ -295,7 +295,7 @@ export class VehicleFlowSimulator {
 
   private emit() {
     if (this.onTickCallback) {
-      const geojson = {
+      const geojson: GeoJSONFeatureCollection = {
         type: 'FeatureCollection',
         features: this.vehicles.map(v => ({
           type: 'Feature',

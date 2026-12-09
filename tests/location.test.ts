@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { LocationProvider } from '../lib/location/LocationProvider';
 import { BrowserGeolocationProvider } from '../lib/location/BrowserGeolocationProvider';
 import { BigDataCloudGeocoder } from '../lib/location/BigDataCloudGeocoder';
@@ -33,8 +33,8 @@ describe('CityRegistry', () => {
 
 describe('LocationProvider', () => {
   let locationProvider: LocationProvider;
-  let mockGeolocationProvider: any;
-  let mockGeocoder: any;
+  let mockGeolocationProvider: { getCurrentPosition: Mock };
+  let mockGeocoder: { reverseGeocode: Mock };
 
   beforeEach(() => {
     mockGeolocationProvider = {

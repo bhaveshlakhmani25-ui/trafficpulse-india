@@ -86,8 +86,11 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
         }
       };
 
+      // Safe: runs on map 'load', long after both hoisted functions below are defined.
+      /* eslint-disable react-hooks/immutability */
       initMapLayers();
       updateMapLayers();
+      /* eslint-enable react-hooks/immutability */
       if (vehicleSimulatorRef.current) vehicleSimulatorRef.current.start();
     });
 
@@ -314,7 +317,7 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusedFeature, isDemoDriveActive]);
 
-  const initMapLayers = () => {
+  function initMapLayers() {
     if (!map.current) return;
     
     // Empty sources
@@ -493,9 +496,9 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
         'icon-opacity': 0.9
       }
     });
-  };
+  }
 
-  const updateMapLayers = () => {
+  function updateMapLayers() {
     if (!map.current || !map.current.isStyleLoaded()) return;
 
     // Determine visibility based on activeSection
@@ -589,7 +592,7 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
         properties: { id: inc.id, severity: inc.severity },
       })) : [],
     });
-  };
+  }
 
   const getTrafficColor = (level: string) => {
     switch (level) {

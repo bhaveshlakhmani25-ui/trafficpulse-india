@@ -3,7 +3,7 @@ export type Provenance = 'DEMO_SIMULATION' | 'MAPBOX_DIRECTIONS_API' | 'IUDX_ADA
 export type IncidentType = 'accident' | 'breakdown' | 'construction' | 'hazard' | 'congestion';
 export type IncidentSeverity = 'low' | 'medium' | 'high' | 'critical';
 export type TrafficState = 'free-flow' | 'moderate' | 'congested' | 'severe';
-export type DataClass = 'OBSERVED' | 'HISTORICAL' | 'PREDICTED';
+export type DataClass = 'OBSERVED' | 'HISTORICAL' | 'PREDICTED' | 'SIMULATED';
 
 export type FocusedFeature = {
   type: "incident" | "checkpoint" | "camera" | "hotspot" | "route";

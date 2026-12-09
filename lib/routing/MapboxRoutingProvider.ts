@@ -3,6 +3,13 @@ import { Route } from '../mobility/types';
 import { SimulationRoutingProvider } from './SimulationRoutingProvider';
 import { scoreRoute } from './scoreRoute';
 
+interface MapboxRoute {
+  duration: number;
+  duration_typical?: number;
+  distance: number;
+  geometry: { coordinates: [number, number][] };
+}
+
 export class MapboxRoutingProvider implements RoutingProvider {
   private fallbackProvider = new SimulationRoutingProvider();
 
@@ -44,7 +51,7 @@ export class MapboxRoutingProvider implements RoutingProvider {
       throw new Error('No routes found');
     }
 
-    return data.routes.map((r: any, idx: number): Route => {
+    return data.routes.map((r: MapboxRoute, idx: number): Route => {
       // When duration_typical is provided, we can calculate actual traffic delay
       const baseTime = r.duration_typical || r.duration; // Use typical as base if available
       const trafficDelay = r.duration_typical ? Math.max(0, r.duration - r.duration_typical) : 0;
