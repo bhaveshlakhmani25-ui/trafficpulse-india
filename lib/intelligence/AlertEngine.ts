@@ -77,14 +77,20 @@ export class AlertEngine {
 
     // Sort by Priority:
     // 1. Severity ('critical' > 'high' > 'medium' > 'low')
-    // 2. Distance (closest first)
-    // 3. Confidence (highest first)
+    // 2. Real incidents before forecasts/risks
+    // 3. Distance (closest first)
+    // 4. Confidence (highest first)
     alerts.sort((a, b) => {
       const severityScores = { critical: 4, high: 3, medium: 2, low: 1 };
       const scoreA = severityScores[a.severity];
       const scoreB = severityScores[b.severity];
 
       if (scoreA !== scoreB) return scoreB - scoreA;
+
+      // A real incident outranks a forecast or risk alert of the same severity.
+      const incA = a.alertClass === 'CURRENT_INCIDENT' ? 0 : 1;
+      const incB = b.alertClass === 'CURRENT_INCIDENT' ? 0 : 1;
+      if (incA !== incB) return incA - incB;
       
       const distA = a.distanceMeters ?? Infinity; // unknown distance sorts last
       const distB = b.distanceMeters ?? Infinity;

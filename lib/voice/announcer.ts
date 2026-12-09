@@ -13,7 +13,7 @@ export function alertToSpeech(alert: Alert): string | null {
   if (!lead) return null;
   const delayMin = Math.round(alert.expectedDelaySeconds / 60);
   return [
-    `${lead} ahead on ${alert.roadName}.`,
+    /^unnamed|unknown/i.test(alert.roadName) ? `${lead} ahead.` : `${lead} ahead on ${alert.roadName}.`,
     alert.distanceMeters !== undefined
       ? `${alert.title.replace(/\.$/, '')}, in about ${spokenDistance(alert.distanceMeters)}.`
       : `${alert.title.replace(/\.$/, '')}.`,
@@ -27,25 +27,33 @@ export function alertToSpeech(alert: Alert): string | null {
  */
 export class AlertAnnouncer {
   private spoken = new Map<string, number>();
+  private lastSpokenAt = -Infinity;
 
   constructor(
     private speak: (text: string) => void,
     private cooldownMs = 120_000,
-    private now: () => number = Date.now
+    private now: () => number = Date.now,
+    /** minimum quiet time between any two announcements, so the driver is not flooded */
+    private minGapMs = 8_000
   ) {}
 
   announce(alerts: Alert[]): string | null {
     const t = this.now();
+    if (t - this.lastSpokenAt < this.minGapMs) return null;
     for (const alert of alerts) {
       const text = alertToSpeech(alert);
-      const last = this.spoken.get(alert.id);
-      if (!text || (last !== undefined && t - last < this.cooldownMs)) continue;
+      if (!text) continue;
+      // One road is often many map segments with identical alerts, so dedupe on the sentence as well as the id.
+      const recent = (key: string) => { const last = this.spoken.get(key); return last !== undefined && t - last < this.cooldownMs; };
+      if (recent(alert.id) || recent(text)) continue;
       this.spoken.set(alert.id, t);
+      this.spoken.set(text, t);
+      this.lastSpokenAt = t;
       this.speak(text);
       return text;
     }
     return null;
   }
 
-  reset() { this.spoken.clear(); }
+  reset() { this.spoken.clear(); this.lastSpokenAt = -Infinity; }
 }

@@ -29,7 +29,7 @@ describe('AlertAnnouncer', () => {
   it('speaks the top new alert once, then moves on, then repeats after the cooldown', () => {
     let t = 0;
     const speak = vi.fn();
-    const a = new AlertAnnouncer(speak, 1000, () => t);
+    const a = new AlertAnnouncer(speak, 1000, () => t, 0);
     const alerts = [mk({ id: 'a1' }), mk({ id: 'a2', roadName: 'Outer Ring' })];
 
     expect(a.announce(alerts)).toMatch(/Ring Road/);
@@ -38,6 +38,29 @@ describe('AlertAnnouncer', () => {
     t = 1500;
     expect(a.announce(alerts)).toMatch(/Ring Road/);  // cooldown over
     expect(speak).toHaveBeenCalledTimes(3);
+  });
+
+  it('waits a minimum gap between announcements', () => {
+    let t = 0;
+    const speak = vi.fn();
+    const a = new AlertAnnouncer(speak, 120_000, () => t, 8000);
+    a.announce([mk({ id: 'a1' })]);
+    t = 3000;
+    expect(a.announce([mk({ id: 'a2', roadName: 'Other' })])).toBeNull();
+    t = 8000;
+    expect(a.announce([mk({ id: 'a2', roadName: 'Other' })])).toMatch(/Other/);
+  });
+
+  it('does not say "Unnamed road"', () => {
+    expect(alertToSpeech(mk({ roadName: 'Unnamed road', expectedDelaySeconds: 0 }))).toMatch(/^Warning ahead\. /);
+  });
+
+  it('does not repeat the same sentence from different segments of one road', () => {
+    const speak = vi.fn();
+    const a = new AlertAnnouncer(speak);
+    a.announce([mk({ id: 'seg1' })]);
+    a.announce([mk({ id: 'seg2' })]);
+    expect(speak).toHaveBeenCalledTimes(1);
   });
 
   it('never speaks low-severity alerts', () => {
