@@ -799,7 +799,7 @@ OpenStreetMap data is used as a geographic source; TrafficPulse traffic intellig
 **Real data in the loop**
 
 * **Live weather** from Open-Meteo (free, no key) feeds rain and visibility into the risk score; it falls back to simulated weather if the call fails, and the Data Sources panels say which one you are seeing.
-* **Delhi police black spots**: 10 locations with 2025 fatal-crash counts, geocoded and cited in `lib/blackspots/data/delhi-2025.json`. Shown on the map and cited by the Co-Pilot.
+* **Real accident locations** for Delhi, Mumbai and Pune (official black-spot lists) and Kolkata (police log of recent fatal crashes), geocoded and cited per spot in `lib/blackspots/data/`. Shown on the map and cited by the Co-Pilot. Bengaluru, Hyderabad, Chennai and Ahmedabad have no usable public location-level list yet; see `docs/FUTURE_SCOPE.md`.
 
 **Voice road-ahead alerts** (rail header → *Voice*): speaks the most important new alert using the browser's built-in speech engine. No key, off by default, never repeats an alert within two minutes.
 

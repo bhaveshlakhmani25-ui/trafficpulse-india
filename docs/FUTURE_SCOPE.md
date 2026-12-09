@@ -11,7 +11,7 @@ accident-prevention idea more *credible*, not more *shiny*.
 | Traffic state | Simulated, clearly labelled `SIMULATED` everywhere |
 | Weather | **Live** from Open-Meteo (no key), simulated fallback |
 | Risk model | Transparent factor score (`lib/risk`), **assumed** weights, accepts real history |
-| Real accident data | **10 Delhi police black spots** (2025 fatal crashes), geocoded; see below |
+| Real accident data | 4 of 8 cities: Delhi, Mumbai, Pune black-spot lists and a Kolkata crash log; see the city table below |
 | Cameras | UI preview only; no live feeds |
 | Incidents | Simulated scenario, played by *Start demo drive* |
 | AI | Risk Co-Pilot (Claude, grounded, offline fallback) and voice road-ahead alerts |
@@ -30,12 +30,29 @@ accident-prevention idea more *credible*, not more *shiny*.
   only, and the nearest exact spot (ISBT Kashmere Gate) is 1.4 km outside it,
   so no road score changes yet. Spots still show on the map and in the Co-Pilot.
 
+### Accident data by city (searched 9 Dec 2026)
+
+| City | Dataset | Located | Scores roads? | Source |
+|---|---|---|---|---|
+| Delhi | Police black spots, fatal crashes 2025 | 10 of 153 named (5 exact) | No: exact spots are 1.4–9.6 km outside the central-Delhi network | [Swarajya](https://swarajyamag.com/news-brief/delhi-traffic-police-identifies-153-accident-prone-spots-grand-trunk-road-records-13-fatal-crashes-at-swaroop-nagar) |
+| Mumbai | BMC high-risk intersections 2019–2021, **no counts published** | 6 of 20 (3 exact) | No: names only, so never ranked | [Free Press Journal](https://www.freepressjournal.in/mumbai/redesigning-deadliest-places-of-mumbai-bmc-identifies-20-black-spots-in-city) |
+| Pune | Police black spots, fatal or serious crashes 2022–2024 | top 5 of 20 (locality level) | No: no real road network loaded, and locations are approximate | [Punekar News](https://www.punekarnews.in/pune-police-release-road-safety-report-fatal-accidents-dip-in-2025-but-black-spots-and-night-traffic-remain-major-concerns/) |
+| Kolkata | Police log of recent fatal crashes, 14 Nov–5 Dec 2026 | 5 of 7 locations | Never: individual crashes are not black spots | [Kolkata Police Traffic](https://kolkatatrafficpolice.net/KTPGOVIN/Show_Accidents.aspx) |
+| Bengaluru | none | — | — | The 64/102-spot list is only on Deccan Herald and OpenCity, both of which block automated reading; other sources are 2012–14 area totals |
+| Hyderabad | none | — | — | Only counts of black spots (20 / 54 / 99, sources disagree), no per-location list |
+| Chennai | none | — | — | Only corridor totals with unclear years |
+| Ahmedabad | none | — | — | 2019 list without counts; 20 of 22 spots were de-listed in 2021 |
+
+Rules every dataset follows: per-spot source and geocode query recorded; points more than 40 km from the city centre are rejected; only *exact, counted* spots on a *real* road network can change a road's score; no personal data (names, ages, house numbers) is stored.
+
 ### Blocked, and how to unblock
 
 | Need | Status | Unblock |
 |---|---|---|
 | Full Delhi list (153 spots) | Only 10 named publicly | Delhi Open Data "Accident Prone Areas" PDF, or an RTI request |
-| Bengaluru black spots (64) + BTP 2024 crash data | On data.opencity.in, which blocks automated access | Download in a browser and drop the CSV/PDF into `data/raw/` |
+| Bengaluru black spots (64 → 102) + BTP 2024 crash data | Deccan Herald and data.opencity.in block automated access | Open them in a browser and save the list/CSV into `data/raw/` |
+| Mumbai counts, Pune's other 15 spots, Hyderabad/Chennai/Ahmedabad lists | Not published at location level | Police annual reports or RTI requests |
+| Road networks for Pune, Kolkata, Hyderabad, Chennai, Ahmedabad | Only Delhi, Mumbai, Bengaluru have OSM road files | Run `scripts/data-prep` for each city |
 | Per-location records over several years | iRAD / e-DAR are not public | Needed before any honest back-test |
 | Bigger Delhi network | Current OSM extract is central Delhi only | Re-run `scripts/data-prep` with a wider bbox to cover GT Road and Outer Ring Road |
 
