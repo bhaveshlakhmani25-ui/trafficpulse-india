@@ -33,7 +33,7 @@ export default function RoadQualityCard() {
           <span>ROAD QUALITY</span>
           <small>ACTIVE ROUTE</small>
         </div>
-        <DataClassBadge type="Historical" />
+        <DataClassBadge type={mobilityState?.roadConditions[0]?.dataClass === "OBSERVED" ? "Observed" : "Simulated"} />
       </div>
       <div className="quality-score">
         <span>{score}<small>/100</small></span>
