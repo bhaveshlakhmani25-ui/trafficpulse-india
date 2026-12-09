@@ -8,10 +8,12 @@ import { getNetworkTrafficState } from '../../lib/mobility/selectors';
 export default function RiskForecast() {
   const { mobilityState } = useCityContext();
   
-  const currentRisk = mobilityState?.incidentRisks.length || 0;
+  const risks = mobilityState?.incidentRisks ?? [];
+  const highCount = risks.filter(r => r.riskLevel === 'HIGH').length;
+  const elevatedCount = risks.filter(r => r.riskLevel === 'ELEVATED').length;
   let riskLabel = "Normal";
-  if (currentRisk > 5) riskLabel = "High";
-  else if (currentRisk > 2) riskLabel = "Elevated";
+  if (highCount > 0) riskLabel = "High";
+  else if (elevatedCount > 0) riskLabel = "Elevated";
   
   const delay = mobilityState?.incidents.length ? (mobilityState.incidents.length * 3) : 0;
   

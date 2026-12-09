@@ -1,100 +1,67 @@
-import { MobilityState, IncidentRisk, RiskLevel, Evidence, Provenance } from '../mobility/types';
+import { MobilityState, IncidentRisk, Evidence, Provenance } from '../mobility/types';
+import { scoreRisk } from '../risk/riskModel';
+import { HistoricalPriors } from '../risk/historicalPriors';
 
 export class IncidentRiskEngine {
-  public static calculateRisk(state: MobilityState): { risks: IncidentRisk[], evidence: Evidence[] } {
+  /**
+   * @param priors real per-road accident priors; when absent, risk is computed
+   *   without any historical contribution and confidence stays lower.
+   * @param now injectable clock so results are deterministic in tests.
+   */
+  public static calculateRisk(
+    state: MobilityState,
+    priors?: HistoricalPriors,
+    now: Date = new Date()
+  ): { risks: IncidentRisk[], evidence: Evidence[] } {
     const risks: IncidentRisk[] = [];
-    const newEvidence: Evidence[] = [];
-    const PROV: Provenance = 'SYSTEM_GENERATED';
+    const evidence: Evidence[] = [];
+    const generatedAt = now.toISOString();
 
     for (const segment of state.segments) {
-      let score = 20; // Base score
-      let riskLevel: RiskLevel = 'LOW';
-      let confidence = 0.4;
-      const contributingFactors: string[] = [];
-      const evidenceIds: string[] = [];
-
-      // Check Road Quality
       const roadCondition = state.roadConditions.find(rc => rc.roadName === segment.roadName);
-      if (roadCondition && (roadCondition.surfaceQuality === 'Poor' || roadCondition.potholeRisk === 'High' || roadCondition.safetyRisk === 'High')) {
-        const evId = `ev-rc-${Date.now()}-${Math.random()}`;
-        newEvidence.push({
-          id: evId,
-          type: 'road_condition',
-          source: roadCondition.id,
-          observedAt: roadCondition.observedAt,
-          value: `Surface Quality: ${roadCondition.surfaceQuality}`,
-          contribution: 'Poor road surface increases collision risk',
-          provenance: PROV,
-          dataClass: 'OBSERVED'
-        });
-        evidenceIds.push(evId);
-        contributingFactors.push('Poor road condition');
-        score += 20;
-        confidence += 0.1;
-      }
+      const prior = priors?.[segment.id] ?? priors?.[segment.roadName];
 
-      // Check Checkpoints for sudden slowdowns (proxy for hard braking)
-      const checkpoints = state.checkpoints.filter(c => c.roadId === segment.id);
-      for (const chk of checkpoints) {
-        if (chk.averageSpeedKmph < segment.freeFlowSpeedKmh * 0.4 && chk.trend === 'worsening') {
-          const evId = `ev-spd-${Date.now()}-${Math.random()}`;
-          newEvidence.push({
-            id: evId,
-            type: 'speed_anomaly',
-            source: chk.id,
-            observedAt: chk.observedAt,
-            value: `Sudden speed drop to ${chk.averageSpeedKmph} km/h`,
-            contribution: 'Abnormal speed drop (potential hard braking)',
-            provenance: PROV,
-            dataClass: 'OBSERVED'
-          });
-          evidenceIds.push(evId);
-          contributingFactors.push('Abnormal speed drop');
-          score += 30;
-          confidence += 0.2;
-        }
-      }
-
-      // We should also check Historical incident frequency, but we assume it's part of the base logic here
-      const evIdHist = `ev-hist-${Date.now()}-${Math.random()}`;
-      newEvidence.push({
-        id: evIdHist,
-        type: 'historical_incident_frequency',
-        source: 'static',
-        observedAt: new Date().toISOString(),
-        value: `Historical risk: Elevated`,
-        contribution: 'Historically elevated incident frequency on this corridor',
-        provenance: 'BTP_HISTORICAL',
-        dataClass: 'HISTORICAL'
+      const result = scoreRisk({
+        roadClass: segment.roadClass,
+        speedRatio: segment.freeFlowSpeedKmh > 0 ? segment.currentSpeedKmh / segment.freeFlowSpeedKmh : 1,
+        trend: segment.trend,
+        hourOfDay: now.getHours(),
+        rainfall: state.weather?.rainfall ?? 'None',
+        visibility: state.weather?.visibility ?? 'Clear',
+        poorRoadCondition: !!roadCondition && (roadCondition.surfaceQuality === 'Poor' || roadCondition.potholeRisk === 'High' || roadCondition.safetyRisk === 'High'),
+        activeIncident: state.incidents.some(i => i.roadName === segment.roadName && i.status === 'active'),
+        historicalPrior: prior,
       });
-      evidenceIds.push(evIdHist);
-      contributingFactors.push('Historically elevated incident frequency');
-      score += 15;
-      confidence += 0.1;
 
-      // Determine level
-      if (score > 70) riskLevel = 'HIGH';
-      else if (score > 50) riskLevel = 'ELEVATED';
-      else if (score > 30) riskLevel = 'MODERATE';
-      
-      confidence = Math.min(0.95, confidence);
+      const evidenceIds: string[] = [];
+      for (const f of result.factors) {
+        const id = `ev-risk-${segment.id}-${f.key}`;
+        const historical = f.key === 'historical';
+        const provenance: Provenance = historical ? 'BTP_HISTORICAL' : 'SYSTEM_GENERATED';
+        evidence.push({
+          id, type: f.key, source: segment.id, observedAt: generatedAt,
+          value: f.detail, contribution: `${f.label} (+${f.points})`,
+          provenance, dataClass: historical ? 'HISTORICAL' : f.dataBacked ? 'OBSERVED' : 'PREDICTED',
+        });
+        evidenceIds.push(id);
+      }
 
       risks.push({
-        id: `risk-${segment.id}-${Date.now()}`,
+        id: `risk-${segment.id}`,
         roadId: segment.id,
-        riskLevel,
-        score: Math.min(100, score),
-        forecastWindow: 30, // next 30 min
-        confidence,
-        contributingFactors,
+        riskLevel: result.level,
+        score: result.score,
+        forecastWindow: 30,
+        confidence: result.confidence,
+        contributingFactors: result.factors.map(f => f.label),
         evidenceIds,
-        generatedAt: new Date().toISOString(),
+        generatedAt,
         sourceType: 'simulation',
-        provenance: PROV,
-        dataClass: 'PREDICTED'
+        provenance: 'SYSTEM_GENERATED',
+        dataClass: 'PREDICTED',
       });
     }
 
-    return { risks, evidence: newEvidence };
+    return { risks, evidence };
   }
 }
