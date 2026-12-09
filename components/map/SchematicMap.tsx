@@ -2,7 +2,7 @@
 
 import React, { useMemo } from 'react';
 import { MobilityState, RiskLevel } from '../../lib/mobility/types';
-import { sheetFor, midpoint, SHEET_W as W, SHEET_H as H, SHEET_COLS, SHEET_ROWS } from '../../lib/map/sheet';
+import { sheetFor, midpoint, placeNumbers, SHEET_W as W, SHEET_H as H, SHEET_COLS, SHEET_ROWS } from '../../lib/map/sheet';
 import { buildRiskBrief } from '../../lib/copilot/riskBrief';
 import { RISKIEST_ROWS } from '../cockpit/RiskiestRoads';
 
@@ -35,19 +35,14 @@ export default function SchematicMap({ mobilityState }: { mobilityState: Mobilit
       .map(b => { const [x, y] = project(b.lon, b.lat); return { id: b.id, name: b.name, x, y, exact: b.precision === 'exact' }; });
     const route = mobilityState.routes.find(r => r.id === mobilityState.recommendedRouteId)?.geometry;
     const segById = new Map(mobilityState.segments.map(s => [s.id, s]));
-    const numbered: { n: number; road: string; x: number; y: number }[] = [];
-    buildRiskBrief(mobilityState, RISKIEST_ROWS).topRisks.forEach((r, i) => {
-      const seg = segById.get(r.segmentId);
-      if (!seg) return;
-      const [x0, y] = project(...midpoint(seg.coordinates));
-      let x = x0;
-      // Nearby roads share a junction: fan their numbers out sideways instead of stacking them.
-      while (numbered.some(m => Math.abs(m.x - x) < 20 && Math.abs(m.y - y) < 20)) x += 20;
-      numbered.push({ n: i + 1, road: r.road, x, y });
-    });
+    const top = buildRiskBrief(mobilityState, RISKIEST_ROWS).topRisks.filter(r => segById.has(r.segmentId));
+    const numbered = placeNumbers(sheet, top.map(r => midpoint(segById.get(r.segmentId)!.coordinates)))
+      .map((pos, i) => ({ n: i + 1, road: top[i].road, x: pos.x, y: pos.y }));
+    const routeStart = route && route.length > 1 ? project(...route[0]) : null;
+    const synthetic = mobilityState.routes.find(r => r.id === mobilityState.recommendedRouteId)?.name.toLowerCase().includes('synthetic');
     return {
       base: base.join(''), major: major.join(''), elevated: elevated.join(''), high: high.join(''),
-      route: route && route.length > 1 ? line(route) : null, spots, numbered,
+      route: route && route.length > 1 ? line(route) : null, routeStart, synthetic, spots, numbered,
     };
   }, [mobilityState]);
 
@@ -67,7 +62,10 @@ export default function SchematicMap({ mobilityState }: { mobilityState: Mobilit
           <>
             <path className="sch-base" d={drawing.base} />
             <path className="sch-major" d={drawing.major} />
-            {drawing.route && <path className="sch-route" d={drawing.route} />}
+            {drawing.route && <path className={drawing.synthetic ? 'sch-route synthetic' : 'sch-route'} d={drawing.route} />}
+            {drawing.routeStart && drawing.synthetic && (
+              <text className="sch-route-label" x={drawing.routeStart[0] + 8} y={drawing.routeStart[1] - 8}>Synthetic demo route</text>
+            )}
             <path className="sch-elevated" d={drawing.elevated} />
             <path className="sch-high" d={drawing.high} />
             {drawing.spots.map(s => (
