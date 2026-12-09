@@ -21,7 +21,7 @@ export function buildRiskBrief(state: MobilityState, maxRoads = 5): RiskBrief {
   const byRoad = new Map<string, RiskBrief['topRisks'][number]>();
   for (const r of state.incidentRisks) {
     const road = roadName.get(r.roadId);
-    if (!road) continue;
+    if (!road || /^unnamed/i.test(road)) continue; // a road the user cannot identify is not a useful answer
     const prev = byRoad.get(road);
     if (!prev || r.score > prev.score) {
       byRoad.set(road, { road, score: r.score, level: r.riskLevel, confidence: r.confidence, factors: r.contributingFactors });

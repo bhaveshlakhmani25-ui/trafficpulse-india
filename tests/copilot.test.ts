@@ -34,6 +34,15 @@ describe('buildRiskBrief', () => {
     expect(brief.topRisks[0].score).toBe(80);
   });
 
+  it('leaves unnamed roads out of the answer', () => {
+    const withUnnamed = buildRiskBrief({
+      ...state,
+      segments: [...state.segments, { id: 'u1', roadName: 'Unnamed road' }],
+      incidentRisks: [...state.incidentRisks, { ...base, id: 'ru', roadId: 'u1', riskLevel: 'HIGH', score: 99, confidence: 0.5, contributingFactors: [] }],
+    } as unknown as MobilityState);
+    expect(withUnnamed.topRisks.map(r => r.road)).not.toContain('Unnamed road');
+  });
+
   it('always says the data is simulated', () => {
     expect(brief.dataNote).toMatch(/SIMULATED/);
   });
