@@ -9,7 +9,7 @@ export default function CheckpointPanel({ checkpoint }: CheckpointPanelProps) {
   return (
     <div className="w-full bg-[var(--tp-surface)] text-[var(--tp-text-primary)] rounded-none p-5 shadow-none border border-[var(--tp-border)]">
       <div className="flex items-center space-x-2 mb-3">
-        <div className="w-2 h-2 rounded-full bg-[var(--tp-accent)]"></div>
+        <div className="w-2 h-2 rounded-full bg-[var(--ink-2)]"></div>
         <h3 className="text-[12px] font-bold text-[var(--tp-text-muted)]">CHECKPOINT</h3>
       </div>
       <p className="text-[14px] font-bold mb-4 text-[var(--tp-text-primary)]">{checkpoint.name}</p>
@@ -35,7 +35,7 @@ export default function CheckpointPanel({ checkpoint }: CheckpointPanelProps) {
       
       <div className="mt-4 pt-2 text-[12px] text-[var(--tp-text-muted)] font-semibold flex justify-between bg-[var(--tp-bg)] p-2 rounded-none">
         <span>Src: {checkpoint.sourceType}</span>
-        <span className="text-[var(--tp-accent)]">{checkpoint.confidence} Conf</span>
+        <span className="text-[var(--ink-2)]">{checkpoint.confidence} Conf</span>
       </div>
     </div>
   );

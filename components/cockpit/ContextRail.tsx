@@ -119,7 +119,7 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
             <div className="rail-section" style={{ padding: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 8px' }}>
               <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Severity</span><span className="text-[var(--tp-traffic-severe)] font-bold">{inc.severity}</span></div>
               <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Status</span><span className="text-[var(--tp-text-primary)] font-medium">{inc.status}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Data Class</span><span className="text-[var(--tp-accent)] font-medium bg-[var(--tp-accent-dim)] px-1.5 py-0.5 rounded-none self-start">{inc.dataClass}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Data Class</span><span className="text-[var(--ink-2)] font-medium bg-[var(--paper-2)] px-1.5 py-0.5 rounded-none self-start">{inc.dataClass}</span></div>
               <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Provenance</span><span className="text-[var(--tp-text-secondary)] font-medium">{inc.provenance}</span></div>
             </div>
           </div>

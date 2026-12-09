@@ -15,7 +15,7 @@ export default function SeeWhyPopover({ evidence, buttonText = "See Why" }: SeeW
     <div className="relative inline-block text-left">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="text-[12px] font-bold text-[var(--tp-accent)] hover:text-[var(--tp-accent-light)] transition-[var(--tp-transition)] flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--tp-accent)] rounded-none px-1"
+        className="text-[12px] font-bold text-[var(--ink-2)] hover:text-[var(--tp-accent-light)] transition-[var(--tp-transition)] flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--tp-accent)] rounded-none px-1"
       >
         <span>{buttonText}</span>
         <svg className={`w-3 h-3 transform transition-transform ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -34,7 +34,7 @@ export default function SeeWhyPopover({ evidence, buttonText = "See Why" }: SeeW
                 
                 <div className="flex items-start">
                   <div className={`w-3.5 h-3.5 rounded-full mt-0.5 mr-3 shrink-0 z-10 ring-4 ring-[var(--tp-surface)] ${
-                    ev.dataClass === 'OBSERVED' ? 'bg-[var(--tp-accent)]' :
+                    ev.dataClass === 'OBSERVED' ? 'bg-[var(--ink-2)]' :
                     ev.dataClass === 'HISTORICAL' ? 'bg-purple-500' : 'bg-[var(--ok)]'
                   }`} />
                   
