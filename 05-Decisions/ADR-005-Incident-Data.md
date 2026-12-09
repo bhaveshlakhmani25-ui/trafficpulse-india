@@ -649,7 +649,7 @@ This is NOT the final decision.
 
 # 25. Final Decision
 
-**PENDING**
+**Superseded — see the decision update at the end of this file.**
 
 ---
 

@@ -631,7 +631,7 @@ This is NOT the final implementation decision.
 
 # 26. Final Decision
 
-**PENDING**
+**Superseded — see the decision update at the end of this file.**
 
 ---
 

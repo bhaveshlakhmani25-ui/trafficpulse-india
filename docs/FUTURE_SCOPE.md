@@ -52,7 +52,7 @@ accident-prevention idea more *credible*, not more *shiny*.
 
 - Traffic speeds from one real source (Mapbox Traffic if licensed, an open
   city feed, or probe data from partners). Keep the simulator as the fallback.
-- ~~Real weather~~: done (Open-Meteo). Next: per-route weather, not just the city centre.
+- ~~Real weather~~: done (Open-Meteo). Next: per-route weather, not just the city centre. Open-Meteo's free tier is for non-commercial use; a product launch needs their paid API or another provider.
 - Operator and citizen incident reports (ADR-005's lifecycle) with a
   confidence score that rises when reports agree.
 

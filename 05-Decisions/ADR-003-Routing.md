@@ -634,7 +634,7 @@ This is NOT the final decision.
 
 # 17. Final Decision
 
-**PENDING**
+**Superseded — see the decision update at the end of this file.**
 
 ---
 
@@ -689,7 +689,7 @@ The routing decision will determine:
 Which routing engine will support dynamic routing with mobility penalties?
 
 ## Decision
-**PENDING**
+**Superseded — see the decision update at the end of this file.**
 
 ## ✅ Decision update — 9 Dec 2026
 

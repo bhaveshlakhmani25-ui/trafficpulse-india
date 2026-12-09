@@ -441,7 +441,7 @@ This is NOT the final architecture decision.
 
 # 14. Final Decision
 
-**PENDING**
+**Superseded — see the decision update at the end of this file.**
 
 ---
 
@@ -502,7 +502,7 @@ How will TrafficPulse obtain traffic information?
 - Hybrid
 
 ## Decision
-**PENDING**
+**Superseded — see the decision update at the end of this file.**
 
 ## ✅ Decision update — 9 Dec 2026
 

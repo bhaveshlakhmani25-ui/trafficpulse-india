@@ -426,7 +426,7 @@ for:
 
 The city decision remains:
 
-**PENDING**
+**Superseded — see the decision update at the end of this file.**
 
 ## ✅ Decision update — 9 Dec 2026
 
