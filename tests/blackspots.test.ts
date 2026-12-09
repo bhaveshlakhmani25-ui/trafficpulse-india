@@ -22,9 +22,10 @@ describe('blackSpotPriors', () => {
     spot({ id: 'uncounted', count: null, lat: 28.9 }),
   ];
 
-  it('gives segments within 500 m the spot rank, with a readable reason', () => {
+  it('gives segments within 500 m the spot rank within the whole city list, with a readable reason', () => {
     const p = blackSpotPriors([seg('near-big', [[77.2, 28.6025]]), seg('near-small', [[77.2, 28.7]])], dataset(spots));
-    expect(p['near-big']).toMatchObject({ prior: 1, provenance: 'OFFICIAL_BLACKSPOT_LIST' });
+    // 'approx' (50) outranks 'big' (10) even though only 'big' can be placed on a road
+    expect(p['near-big']).toMatchObject({ prior: 2 / 3, provenance: 'OFFICIAL_BLACKSPOT_LIST' });
     expect(p['near-big'].detail).toMatch(/Big Junction \(10 fatal crashes, 2025\)/);
     expect(p['near-small'].prior).toBeLessThan(1);
   });

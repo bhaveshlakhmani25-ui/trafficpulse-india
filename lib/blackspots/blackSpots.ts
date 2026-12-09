@@ -50,9 +50,11 @@ export const BLACK_SPOT_RADIUS_M = 500;
  */
 export function blackSpotPriors(segments: TrafficSegment[], dataset: BlackSpotDataset | undefined, radiusM = BLACK_SPOT_RADIUS_M): HistoricalPriors {
   if (!dataset || dataset.kind !== 'blackspot_list') return {};
-  const usable = dataset.spots.filter(s => s.precision === 'exact' && s.count !== null && s.count > 0);
+  const counted = dataset.spots.filter(s => s.count !== null && s.count > 0);
+  // Rank within the city's whole list; geocode precision decides only whether a spot can be placed on a road.
+  const rank = priorsFromCounts(Object.fromEntries(counted.map(s => [s.id, s.count as number])), dataset.provenance);
+  const usable = counted.filter(s => s.precision === 'exact');
   if (!usable.length) return {};
-  const rank = priorsFromCounts(Object.fromEntries(usable.map(s => [s.id, s.count as number])), dataset.provenance);
   const { measure, period } = dataset.source;
   const priors: HistoricalPriors = {};
   for (const seg of segments) {

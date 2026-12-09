@@ -5,7 +5,7 @@
     "publisher": "Pune City Police road safety report (top 5 of 20 black spots), as reported by Punekar News",
     "url": "https://www.punekarnews.in/pune-police-release-road-safety-report-fatal-accidents-dip-in-2025-but-black-spots-and-night-traffic-remain-major-concerns/",
     "publishedAt": "2026-01-08",
-    "coverage": "5 of 20 black spots (only the top 5 are named); all located at locality level, so map-only",
+    "coverage": "5 of 20 black spots (only the top 5 are named). Katraj Chowk and the Warje flyover are located exactly from OpenStreetMap; the other 3 only at locality level (map-only).",
     "measure": "fatal or serious crashes",
     "period": "2022–2024"
   },
@@ -32,14 +32,14 @@
       "road": "Pune-Satara Road",
       "city": "pune",
       "count": 22,
-      "lon": 73.85632,
-      "lat": 18.453679,
-      "precision": "approximate",
+      "lon": 73.858481,
+      "lat": 18.447591,
+      "precision": "exact",
       "geocode": {
-        "service": "OpenStreetMap Nominatim",
-        "query": "Katraj, Pune",
-        "matched": "Katraj, Pune, Pune City Subdistrict, Pune, Maharashtra, 411046, India",
-        "matchType": "place/suburb"
+        "service": "OpenStreetMap (Overpass)",
+        "query": "features named \"Katraj\" near Katraj Chowk",
+        "matched": "Katraj bus stop (node 13556637825), at the junction of Katraj Kondhwa Road and the Katraj-Swargate corridor",
+        "matchType": "highway/bus_stop"
       }
     },
     {
@@ -48,14 +48,14 @@
       "road": null,
       "city": "pune",
       "count": 20,
-      "lon": 73.80017,
-      "lat": 18.482044,
-      "precision": "approximate",
+      "lon": 73.806912,
+      "lat": 18.477167,
+      "precision": "exact",
       "geocode": {
-        "service": "OpenStreetMap Nominatim",
-        "query": "Warje, Pune",
-        "matched": "Warje, Anandnagar, Pune City Subdistrict, Pune, Maharashtra, 411058, India",
-        "matchType": "place/suburb"
+        "service": "OpenStreetMap (Overpass)",
+        "query": "bridges named \"Warje\" near Warje",
+        "matched": "Warje Exit bridge (way 1434364810)",
+        "matchType": "highway/bridge"
       }
     },
     {
