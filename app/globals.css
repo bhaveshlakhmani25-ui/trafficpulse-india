@@ -206,12 +206,15 @@ button { font: inherit; }
 .schematic-grid line { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .schematic-grid text { fill: var(--ink-3); font-size: 12px; }
 .sch-base { fill: none; stroke: #b9bdb6; stroke-width: .6; }
-.sch-major { fill: none; stroke: var(--ink-3); stroke-width: 1.4; }
-.sch-elevated { fill: none; stroke: var(--risk-elev-fill); stroke-width: 3; stroke-linecap: round; }
-.sch-high { fill: none; stroke: var(--risk-high); stroke-width: 3.5; stroke-linecap: round; }
+.sch-major { fill: none; stroke: #9da19b; stroke-width: 1.2; }
+.sch-route { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.sch-num rect { fill: var(--ink); }
+.sch-num text { fill: var(--paper); font-size: 12px; font-weight: 700; text-anchor: middle; }
+.sch-elevated { fill: none; stroke: var(--risk-elev-fill); stroke-width: 4; stroke-linecap: round; }
+.sch-high { fill: none; stroke: var(--risk-high); stroke-width: 4.5; stroke-linecap: round; }
 .sch-spot { fill: var(--paper); stroke: var(--risk-high); stroke-width: 2.5; }
 .sch-spot.exact { fill: var(--risk-high); }
-.schematic-note { margin: 0; padding: 6px 12px 8px 196px; font-size: 12px; color: var(--ink-3); text-align: right; }
+.schematic-note { margin: 0; padding: 6px 12px 8px 200px; font-size: 12px; color: var(--ink-3); text-align: right; }
 .schematic-note code { font-size: 12px; color: var(--ink-2); }
 
 /* ---------- Right rail and analysis panels ---------- */

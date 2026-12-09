@@ -20,6 +20,8 @@ import { calculateMobilityIndex, calculateAverageSpeed, getNetworkTrafficState }
 
 // Dynamically import MobilityMap
 const MobilityMap = dynamic(() => import('../map/MobilityMap'), { ssr: false });
+// 3D and satellite views need Mapbox; the schematic has one view.
+const hasMapboxToken = !!process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
 
 export default function CommandCenterLayout() {
   const { activeCity, mobilityState, isDemoDriveActive, isTransitioning, activeSection, selectedFeature, setSelectedFeature, sidebarCollapsed, mapMode, setMapMode } = useCityContext();
@@ -53,40 +55,16 @@ export default function CommandCenterLayout() {
           {/* CONTENT AREA */}
           <div className="content-area">
             
-            {/* KPI Row */}
-              <div className="kpi-row">
-                <div className="kpi cyan">
-                  <div className="eyebrow">Mobility index</div>
-                  <div className="kpi-value">{mobilityState ? calculateMobilityIndex(mobilityState) : '--'}<small>/100</small></div>
-                  <div className="kpi-meta"><span className="status-dot" />Simulated</div>
-                </div>
-                <div className="kpi moderate">
-                  <div className="eyebrow">Traffic</div>
-                  <div className="kpi-value">{mobilityState ? getNetworkTrafficState(mobilityState) : '--'}</div>
-                  <div className="kpi-meta"><span className="status-dot" />Simulated, city-wide</div>
-                </div>
-                <div className="kpi cyan">
-                  <div className="eyebrow">Avg. speed</div>
-                  <div className="kpi-value">{mobilityState ? calculateAverageSpeed(mobilityState) : '--'}<small>km/h</small></div>
-                  <div className="kpi-meta"><span className="status-dot" />Simulated</div>
-                </div>
-                <div className="kpi orange">
-                  <div className="eyebrow">Active incidents</div>
-                  <div className="kpi-value">{mobilityState ? (mobilityState.incidents.length.toString().padStart(2, '0')) : '00'}</div>
-                  <div className="kpi-meta"><span className="status-dot" />Simulated</div>
-                </div>
-              </div>
-
               {/* CENTER MAP FRAME */}
               <div 
                 ref={mapContainerRef} 
                 className="map-frame"
               >
-                <div className="map-modes" role="group" aria-label="Map view">
+                {hasMapboxToken && <div className="map-modes" role="group" aria-label="Map view">
                   {([['3d', '3D'], ['2d', '2D'], ['satellite', 'Satellite']] as const).map(([mode, label]) => (
                     <button key={mode} aria-pressed={mapMode === mode} className={mapMode === mode ? 'on' : ''} onClick={() => setMapMode(mode)}>{label}</button>
                   ))}
-                </div>
+                </div>}
 
                 {mobilityState && (
                   <MobilityMap 
