@@ -791,6 +791,13 @@ OpenStreetMap data is used as a geographic source; TrafficPulse traffic intellig
 
 ## 🧪 Testing & Quality
 
+```bash
+npm test      # unit tests (Vitest)
+npm run lint  # ESLint
+```
+
+The accident-risk model (`lib/risk`) is an additive score of named factors with **assumed** weights; real accident history plugs in through `priorsFromCounts` once loaded.
+
 TrafficPulse is developed with a verification-first workflow.
 
 The project checks:
@@ -875,6 +882,8 @@ TrafficPulse aims to answer:
 ---
 
 ## 🔭 Future Direction
+
+See the full roadmap in [docs/FUTURE_SCOPE.md](docs/FUTURE_SCOPE.md).
 
 Potential future capabilities include:
 

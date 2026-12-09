@@ -157,4 +157,4 @@ Therefore:
 
 ## Conclusion
 
-Demo city decision: PENDING
+Demo city decision: Delhi, Mumbai and Bengaluru with simulated traffic (Surat resources are private). See ADR-001.
