@@ -1,12 +1,13 @@
 {
-  "name": "next-temp",
+  "name": "trafficpulse-india",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint app components lib tests",
+    "test": "vitest run"
   },
   "dependencies": {
     "lucide-react": "^1.47.0",
