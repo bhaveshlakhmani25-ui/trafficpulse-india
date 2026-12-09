@@ -479,6 +479,20 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
       }
     });
 
+    // Police black spots (real records). Hollow ring = approximate location.
+    map.current.addSource('blackspots', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.current.addLayer({
+      id: 'blackspots-layer',
+      type: 'circle',
+      source: 'blackspots',
+      paint: {
+        'circle-color': ['case', ['==', ['get', 'precision'], 'exact'], '#7f1d1d', 'rgba(0,0,0,0)'],
+        'circle-radius': ['interpolate', ['linear'], ['get', 'fatalCrashes'], 1, 6, 13, 14],
+        'circle-stroke-width': 2,
+        'circle-stroke-color': '#f87171'
+      }
+    });
+
     // Vehicles (Symbol)
     map.current.addSource('vehicles', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.current.addLayer({
@@ -590,6 +604,17 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
         type: 'Feature',
         geometry: { type: 'Point', coordinates: inc.location },
         properties: { id: inc.id, severity: inc.severity },
+      })) : [],
+    });
+
+    // Black spots
+    const showBlackSpots = ['overview', 'incidents', 'risk', 'roadAhead'].includes(section);
+    (map.current.getSource('blackspots') as mapboxgl.GeoJSONSource)?.setData({
+      type: 'FeatureCollection',
+      features: showBlackSpots ? mobilityState.blackSpots.map(b => ({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [b.lon, b.lat] },
+        properties: { id: b.id, name: b.name, fatalCrashes: b.fatalCrashes, precision: b.precision },
       })) : [],
     });
   }

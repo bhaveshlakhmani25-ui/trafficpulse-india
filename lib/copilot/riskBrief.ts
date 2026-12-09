@@ -7,6 +7,8 @@ export interface RiskBrief {
   weather: { rainfall: string; visibility: string; live: boolean } | null;
   activeIncidents: { road: string; type: string; severity: string }[];
   topRisks: { road: string; score: number; level: RiskLevel; confidence: number; factors: string[] }[];
+  /** real police black spots (fatal crashes), most dangerous first */
+  blackSpots: { name: string; road: string | null; fatalCrashes: number; year: number; locationApproximate: boolean }[];
 }
 
 const LEVEL_ORDER: RiskLevel[] = ['HIGH', 'ELEVATED', 'MODERATE', 'LOW'];
@@ -34,6 +36,10 @@ export function buildRiskBrief(state: MobilityState, maxRoads = 5): RiskBrief {
     weather: state.weather ? { rainfall: state.weather.rainfall, visibility: state.weather.visibility, live: weatherLive } : null,
     activeIncidents: state.incidents.filter(i => i.status === 'active').map(i => ({ road: i.roadName, type: i.type, severity: i.severity })),
     topRisks,
+    blackSpots: [...(state.blackSpots ?? [])]
+      .sort((a, b) => b.fatalCrashes - a.fatalCrashes)
+      .slice(0, 5)
+      .map(b => ({ name: b.name, road: b.road, fatalCrashes: b.fatalCrashes, year: b.year, locationApproximate: b.precision !== 'exact' })),
   };
 }
 
@@ -59,6 +65,14 @@ export function answerOffline(question: string, brief: RiskBrief): string {
   const named = brief.topRisks.find(r => q.includes(r.road.toLowerCase()));
 
   if (named) return `${d(named)}.${note}`;
+  if (/black ?spot|accident.?prone|history|histor|past|record|ब्लैक|इतिहास|पिछल/.test(q)) {
+    const spots = brief.blackSpots ?? [];
+    if (!spots.length) return hi ? `${brief.city} के लिए अभी कोई पुलिस ब्लैक-स्पॉट डेटा लोड नहीं है।` : `No police black-spot data is loaded for ${brief.city} yet.`;
+    const list = spots.map(b => `${b.name}${b.road ? ` (${b.road})` : ''}: ${b.fatalCrashes} ${hi ? 'घातक दुर्घटनाएँ' : 'fatal crashes'}, ${b.year}`).join('; ');
+    return hi
+      ? `पुलिस रिकॉर्ड के अनुसार ${brief.city} के सबसे खतरनाक ब्लैक स्पॉट: ${list}। (वास्तविक डेटा: दिल्ली ट्रैफ़िक पुलिस सूची।)`
+      : `Most dangerous police-listed black spots in ${brief.city}: ${list}. (Real data: Delhi Traffic Police list, as reported in the news.)`;
+  }
   if (/rain|weather|wet|fog|visib|mausam|baarish|मौसम|बारिश|कोहरा/.test(q)) {
     if (!brief.weather) return hi ? `${brief.city} के लिए मौसम डेटा उपलब्ध नहीं है।${note}` : `No weather data is loaded for ${brief.city}.${note}`;
     return hi

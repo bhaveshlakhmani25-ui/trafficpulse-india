@@ -15,6 +15,10 @@ const state = {
     { ...base, id: 'r3', roadId: 's3', riskLevel: 'LOW', score: 12, confidence: 0.4, contributingFactors: [] },
   ],
   incidents: [{ roadName: 'Ring Road', type: 'accident', severity: 'high', status: 'active' }],
+  blackSpots: [
+    { name: 'Swaroop Nagar', road: 'Grand Trunk Road', fatalCrashes: 13, year: 2025, precision: 'approximate' },
+    { name: 'ISBT Kashmere Gate', road: 'Ring Road', fatalCrashes: 8, year: 2025, precision: 'exact' },
+  ],
   weather: { rainfall: 'Heavy', visibility: 'Reduced' },
 } as unknown as MobilityState;
 
@@ -61,5 +65,11 @@ describe('answerOffline', () => {
     expect(a).toMatch(/सबसे जोखिम भरी सड़कें/);
     expect(a).toMatch(/Ring Road: उच्च जोखिम \(80\/100/);
     expect(answerOffline('बारिश में क्या हाल है?', brief)).toMatch(/बारिश: Heavy/);
+  });
+
+  it('lists real police black spots, worst first, in English and Hindi', () => {
+    const a = answerOffline('Where are the accident black spots?', brief);
+    expect(a).toMatch(/Swaroop Nagar \(Grand Trunk Road\): 13 fatal crashes, 2025; ISBT Kashmere Gate/);
+    expect(answerOffline('ब्लैक स्पॉट कहाँ हैं?', brief)).toMatch(/13 घातक दुर्घटनाएँ/);
   });
 });
