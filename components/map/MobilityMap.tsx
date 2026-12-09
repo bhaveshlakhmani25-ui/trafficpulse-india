@@ -688,7 +688,6 @@ export default function MobilityMap({ mobilityState, activeCity, focusedFeature,
         </div>
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gray-950 relative">
-          <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-10" />
           <div className="z-10 bg-gray-900/80 backdrop-blur-md p-8 rounded-xl border border-gray-800">
             <h3 className="text-xl font-bold text-white mb-2">Mapbox Configuration Required</h3>
             <p className="text-gray-400 max-w-sm mb-4">
