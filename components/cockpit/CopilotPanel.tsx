@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useCityContext } from '../../lib/contexts/CityContext';
 import { buildRiskBrief } from '../../lib/copilot/riskBrief';
+import { Icon } from '../ui/FigmaShared';
 import { speak, useSpeechSupported } from '../../lib/voice/speech';
 import type { CopilotResponse } from '../../lib/copilot/ask';
 
@@ -44,7 +45,7 @@ export default function CopilotPanel() {
   return (
     <div className="flex flex-col w-full h-full bg-[var(--tp-bg)]">
       <div className="p-4 flex flex-col gap-3 border-b border-[var(--tp-border)]">
-        <p className="text-[11px] text-[var(--tp-text-muted)] font-medium">
+        <p className="text-[12px] text-[var(--tp-text-muted)] font-medium">
           Ask about road risk in plain English or Hindi. Answers use only the current risk model, never guesses.
         </p>
         <form className="flex gap-2" onSubmit={e => { e.preventDefault(); ask(question); }}>
@@ -62,7 +63,7 @@ export default function CopilotPanel() {
         </form>
         <div className="flex flex-wrap gap-2">
           {SUGGESTIONS.map(s => (
-            <button key={s} onClick={() => ask(s)} disabled={busy || !mobilityState} className="text-[11px] px-2 py-1 rounded-none border border-[var(--tp-border)] text-[var(--tp-text-secondary)] hover:border-[var(--tp-accent)] disabled:opacity-50">
+            <button key={s} onClick={() => ask(s)} disabled={busy || !mobilityState} className="text-[12px] px-2 py-1 rounded-none border border-[var(--tp-border)] text-[var(--tp-text-secondary)] hover:border-[var(--tp-accent)] disabled:opacity-50">
               {s}
             </button>
           ))}
@@ -72,12 +73,12 @@ export default function CopilotPanel() {
         {turns.length === 0 && <p className="text-[12px] text-[var(--tp-text-muted)]">No questions yet. Try a suggestion above.</p>}
         {turns.map((t, i) => (
           <div key={i} className="rail-section" style={{ padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <span className="text-[11px] font-semibold text-[var(--tp-text-muted)]">{t.question}</span>
+            <span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">{t.question}</span>
             <span className="text-[13px] text-[var(--tp-text-primary)] leading-relaxed">{t.answer}</span>
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase tracking-wider text-[var(--tp-accent)] font-bold">{SOURCE_LABEL[t.source]}</span>
+              <span className="text-[12px] text-[var(--ink-2)]">{SOURCE_LABEL[t.source]}</span>
               {canSpeak && (
-                <button onClick={() => speak(t.answer)} aria-label="Read answer aloud" className="text-[11px] text-[var(--tp-text-muted)] hover:text-[var(--tp-accent)]">🔊 Speak</button>
+                <button onClick={() => speak(t.answer)} aria-label="Read answer aloud" className="inline-flex items-center gap-1 text-[12px] text-[var(--tp-text-muted)] hover:text-[var(--tp-accent)]" ><Icon name="volume" size={14} /> Speak</button>
               )}
             </div>
           </div>

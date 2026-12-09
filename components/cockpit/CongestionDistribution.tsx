@@ -35,8 +35,8 @@ export default function CongestionDistribution() {
     <section className="analytics-card distribution">
       <div className="analytics-head">
         <div>
-          <span>CONGESTION MIX</span>
-          <small>CITY NETWORK</small>
+          <span>Congestion mix <span lang="hi">भीड़ का मिश्रण</span></span>
+          <small>City network</small>
         </div>
         <DataClassBadge type="Simulated" />
       </div>

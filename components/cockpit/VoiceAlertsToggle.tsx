@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useCityContext } from '../../lib/contexts/CityContext';
+import { Icon } from '../ui/FigmaShared';
 import { AlertAnnouncer } from '../../lib/voice/announcer';
 import { speak, stopSpeaking, useSpeechSupported } from '../../lib/voice/speech';
 
@@ -28,9 +29,9 @@ export default function VoiceAlertsToggle() {
       onClick={toggle}
       aria-pressed={enabled}
       title="Speak road-ahead warnings aloud"
-      className={`text-[11px] font-bold px-2.5 py-1 rounded-none border ${enabled ? 'border-[var(--tp-accent)] text-[var(--tp-accent)] bg-[var(--tp-accent-dim)]' : 'border-[var(--tp-border)] text-[var(--tp-text-muted)]'}`}
+      className={`inline-flex items-center gap-1.5 text-[12px] font-bold px-2.5 py-1 rounded-none border ${enabled ? 'border-[var(--tp-accent)] text-[var(--tp-accent)] bg-[var(--tp-accent-dim)]' : 'border-[var(--tp-border)] text-[var(--tp-text-muted)]'}`}
     >
-      {enabled ? '🔊 Voice on' : '🔈 Voice off'}
+      <Icon name={enabled ? 'volume' : 'volume-off'} size={15} />{enabled ? 'Voice on' : 'Voice off'}
     </button>
   );
 }

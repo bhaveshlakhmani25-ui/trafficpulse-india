@@ -63,19 +63,19 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
         {getDataSources({ mapboxToken: process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN, weatherLive: mobilityState.weather?.provenance === 'OPEN_METEO' }).map((src, i) => (
           <div key={i} className="rail-section" style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <div className="flex justify-between items-center">
-              <span className="text-[13px] font-bold text-[var(--tp-text-primary)] tracking-wide">{src.name}</span>
-              <span className={`text-[10px] px-2 py-0.5 rounded font-bold tracking-wider border ${src.status === 'ACTIVE' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-red-500/10 text-red-400 border-red-500/20'}`}>{src.status}</span>
+              <span className="text-[13px] font-bold text-[var(--tp-text-primary)]">{src.name}</span>
+              <span className={`text-[12px] px-2 py-0.5 rounded-none font-bold border ${src.status === 'ACTIVE' ? 'bg-[var(--ok-tint)] text-[var(--ok)] border-[var(--ok)]' : 'bg-[var(--risk-high-tint)] text-[var(--risk-high)] border-[var(--risk-high)]'}`}>{src.status}</span>
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Type</span><span className="text-[var(--tp-text-secondary)] font-medium">{src.type}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Data Class</span>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Type</span><span className="text-[var(--tp-text-secondary)] font-medium">{src.type}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Data Class</span>
                 {src.dataClass === 'SIMULATED' ? (
-                   <span className="text-amber-400 font-semibold text-[11px] bg-amber-500/10 self-start px-1.5 py-0.5 rounded">{src.dataClass}</span>
+                   <span className="text-[var(--risk-elev)] font-semibold text-[12px] bg-[var(--risk-elev-tint)] self-start px-1.5 py-0.5 rounded-none">{src.dataClass}</span>
                 ) : (
-                   <span className="text-[var(--tp-accent)] font-semibold text-[11px] bg-[var(--tp-accent-dim)] self-start px-1.5 py-0.5 rounded">{src.dataClass}</span>
+                   <span className="text-[var(--ok)] font-semibold text-[12px] bg-[var(--ok-tint)] self-start px-1.5 py-0.5 rounded-none">{src.dataClass}</span>
                 )}
               </div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Freshness</span><span className="text-[var(--tp-text-secondary)] font-medium">{src.freshness}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Freshness</span><span className="text-[var(--tp-text-secondary)] font-medium">{src.freshness}</span></div>
             </div>
           </div>
         ))}
@@ -111,16 +111,16 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
           {renderSectionHeader('Incident Details', undefined, "Simulated")}
           <div className="p-4 space-y-4">
             <div className="rail-section" style={{ borderColor: 'rgba(255, 60, 60, 0.4)', backgroundColor: 'rgba(255, 60, 60, 0.05)', padding: '16px' }}>
-              <p className="text-[13px] text-red-400 font-bold mb-2 tracking-wide">🚨 {inc.type.replace('_', ' ').toUpperCase()}</p>
+              <p className="text-[13px] text-[var(--risk-high)] font-bold mb-2"><Icon name="alert" size={14} /> {inc.type.replace('_', ' ')}</p>
               <p className="text-[var(--tp-text-primary)] text-[14px] font-medium mb-3 leading-snug">{inc.description}</p>
-              <p className="text-[11px] text-[var(--tp-text-muted)] font-medium truncate">{inc.roadName}</p>
+              <p className="text-[12px] text-[var(--tp-text-muted)] font-medium truncate">{inc.roadName}</p>
             </div>
             
             <div className="rail-section" style={{ padding: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 8px' }}>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Severity</span><span className="text-[var(--tp-traffic-severe)] font-bold uppercase tracking-wider">{inc.severity}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Status</span><span className="text-[var(--tp-text-primary)] font-medium uppercase">{inc.status}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Data Class</span><span className="text-[var(--tp-accent)] font-medium bg-[var(--tp-accent-dim)] px-1.5 py-0.5 rounded self-start">{inc.dataClass}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Provenance</span><span className="text-[var(--tp-text-secondary)] font-medium">{inc.provenance}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Severity</span><span className="text-[var(--tp-traffic-severe)] font-bold">{inc.severity}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Status</span><span className="text-[var(--tp-text-primary)] font-medium">{inc.status}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Data Class</span><span className="text-[var(--tp-accent)] font-medium bg-[var(--tp-accent-dim)] px-1.5 py-0.5 rounded-none self-start">{inc.dataClass}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Provenance</span><span className="text-[var(--tp-text-secondary)] font-medium">{inc.provenance}</span></div>
             </div>
           </div>
         </div>
@@ -135,18 +135,18 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
           <div className="p-4 space-y-4 text-xs">
             <div className="rail-section" style={{ padding: '16px' }}>
               <p className="text-[14px] font-bold text-[var(--tp-text-primary)] mb-1">{seg.roadName || 'Unnamed Road'}</p>
-              <p className="text-[11px] text-[var(--tp-text-muted)] font-medium">Class: <span className="uppercase text-[var(--tp-text-secondary)]">{seg.roadClass || 'unclassified'}</span></p>
+              <p className="text-[12px] text-[var(--tp-text-muted)] font-medium">Class: <span className="uppercase text-[var(--tp-text-secondary)]">{seg.roadClass || 'unclassified'}</span></p>
             </div>
             <div className="rail-section" style={{ padding: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 8px' }}>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Traffic State</span><span className={`font-bold tracking-wide ${
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Traffic State</span><span className={`font-bold ${
                   seg.trafficState === 'free-flow' ? 'text-[var(--tp-traffic-free)]' :
                   seg.trafficState === 'moderate' ? 'text-[var(--tp-traffic-moderate)]' :
                   seg.trafficState === 'congested' ? 'text-[var(--tp-traffic-heavy)]' :
                   seg.trafficState === 'severe' ? 'text-[var(--tp-traffic-severe)]' : 'text-[var(--tp-text-secondary)]'
-              } uppercase`}>{seg.trafficState}</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Speed</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{Math.round(seg.currentSpeedKmh)} km/h</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Density</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{Math.round(seg.estimatedDensityVehPerKmPerLane)} veh/km/ln</span></div>
-              <div className="flex flex-col gap-0.5"><span className="text-[10px] font-semibold text-[var(--tp-text-muted)] uppercase tracking-wider">Flow</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{seg.estimatedFlowVehPerHour} veh/h</span></div>
+              }`}>{seg.trafficState}</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Speed</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{Math.round(seg.currentSpeedKmh)} km/h</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Density</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{Math.round(seg.estimatedDensityVehPerKmPerLane)} veh/km/ln</span></div>
+              <div className="flex flex-col gap-0.5"><span className="text-[12px] font-semibold text-[var(--tp-text-muted)]">Flow</span><span className="text-[13px] text-[var(--tp-text-primary)] font-medium">{seg.estimatedFlowVehPerHour} veh/h</span></div>
             </div>
           </div>
         </div>
