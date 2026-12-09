@@ -21,6 +21,7 @@ const views: View[] = [
   { id: "checkpoints", label: "Checkpoints", icon: "checkpoint" },
   { id: "weather", label: "Weather", icon: "weather" },
   { id: "routes", label: "Routes", icon: "route" },
+  { id: "copilot", label: "Risk Co-Pilot", icon: "spark" },
   { id: "dataSources", label: "Data Sources", icon: "database" },
 ];
 

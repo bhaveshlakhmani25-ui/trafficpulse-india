@@ -6,6 +6,7 @@ import RoadAheadPanel from './RoadAheadPanel';
 import RouteComparisonPanel from './RouteComparisonPanel';
 import CameraPreviewPanel from './CameraPreviewPanel';
 import CheckpointPanel from './CheckpointPanel';
+import CopilotPanel from './CopilotPanel';
 import { getDataSources } from '../../lib/config/dataSourceStatus';
 
 interface ContextRailProps {
@@ -218,6 +219,8 @@ export default function ContextRail({ mobilityState }: ContextRailProps) {
     }
 
     switch(activeSection) {
+      case 'copilot':
+        return <CopilotPanel />;
       case 'dataSources':
         return renderDataSources();
       case 'overview':
