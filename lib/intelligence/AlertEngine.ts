@@ -25,7 +25,7 @@ export class AlertEngine {
           incidentId: incident.id,
           sourceType: 'simulation',
           provenance: incident.provenance,
-          dataClass: 'OBSERVED',
+          dataClass: incident.dataClass,
           confidence: 1.0,
         });
       }

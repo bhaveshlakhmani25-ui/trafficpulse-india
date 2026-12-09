@@ -2,7 +2,7 @@ import { TrafficSegment, Incident, TrafficIntelligenceNode, Camera, RoadConditio
 
 const SOURCE: SourceType = 'simulation';
 const PROV: Provenance = 'DEMO_SIMULATION';
-const OBSERVED: DataClass = 'OBSERVED';
+const SIMULATED: DataClass = 'SIMULATED';
 
 const CORRIDOR_COORDS: [number, number][] = [
   [77.6225, 12.9176], 
@@ -34,7 +34,7 @@ export const getBengaluruSimulation = () => ({
       trend: 'stable',
       sourceType: SOURCE,
       provenance: PROV,
-      dataClass: OBSERVED,
+      dataClass: SIMULATED,
       timestamp: new Date().toISOString(),
     }
   ] as TrafficSegment[],
@@ -54,7 +54,7 @@ export const getBengaluruSimulation = () => ({
       observedAt: new Date().toISOString(),
       sourceType: SOURCE,
       provenance: PROV,
-      dataClass: OBSERVED
+      dataClass: SIMULATED
     },
     {
       id: 'chk-blr-hsr',
@@ -70,7 +70,7 @@ export const getBengaluruSimulation = () => ({
       observedAt: new Date().toISOString(),
       sourceType: SOURCE,
       provenance: PROV,
-      dataClass: OBSERVED
+      dataClass: SIMULATED
     }
   ] as TrafficIntelligenceNode[],
   
@@ -86,7 +86,7 @@ export const getBengaluruSimulation = () => ({
       lastUpdated: new Date().toISOString(),
       sourceType: SOURCE,
       provenance: PROV,
-      dataClass: OBSERVED
+      dataClass: SIMULATED
     }
   ] as Camera[],
 
@@ -103,7 +103,7 @@ export const getBengaluruSimulation = () => ({
       observedAt: new Date().toISOString(),
       sourceType: SOURCE,
       provenance: PROV,
-      dataClass: OBSERVED
+      dataClass: SIMULATED
     }
   ] as RoadCondition[],
 
@@ -118,7 +118,7 @@ export const getBengaluruSimulation = () => ({
     confidence: 'High',
     sourceType: SOURCE,
     provenance: PROV,
-    dataClass: OBSERVED
+    dataClass: SIMULATED
   } as WeatherImpact,
 
   demoIncident: {
@@ -132,7 +132,7 @@ export const getBengaluruSimulation = () => ({
     status: 'active',
     sourceType: SOURCE,
     provenance: PROV,
-    dataClass: OBSERVED
+    dataClass: SIMULATED
   } as Incident,
 
   routes: [
@@ -149,7 +149,7 @@ export const getBengaluruSimulation = () => ({
       hasAlternatives: true,
       sourceType: SOURCE,
       provenance: PROV,
-      dataClass: OBSERVED
+      dataClass: SIMULATED
     },
     {
       id: 'route-blr-alt',
@@ -164,7 +164,7 @@ export const getBengaluruSimulation = () => ({
       hasAlternatives: true,
       sourceType: SOURCE,
       provenance: PROV,
-      dataClass: OBSERVED
+      dataClass: SIMULATED
     }
   ] as Route[]
 });

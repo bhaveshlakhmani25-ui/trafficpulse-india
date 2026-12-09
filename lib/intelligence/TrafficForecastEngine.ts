@@ -27,7 +27,7 @@ export class TrafficForecastEngine {
           value: 'Active incident on road',
           contribution: 'Increases delay and congestion',
           provenance: PROV,
-          dataClass: 'OBSERVED'
+          dataClass: activeIncidents[0].dataClass
         });
         evidenceIds.push(evId);
         contributingFactors.push('Incident upstream');
@@ -49,7 +49,7 @@ export class TrafficForecastEngine {
             value: `Queue length: ${chk.queueLengthMeters}m`,
             contribution: 'Indicates compounding traffic',
             provenance: PROV,
-            dataClass: 'OBSERVED'
+            dataClass: chk.dataClass
           });
           evidenceIds.push(evId);
           contributingFactors.push('Queue length increasing');
@@ -68,7 +68,7 @@ export class TrafficForecastEngine {
             value: `Speed dropped to ${chk.averageSpeedKmph} km/h`,
             contribution: 'Significantly below free flow',
             provenance: PROV,
-            dataClass: 'OBSERVED'
+            dataClass: chk.dataClass
           });
           evidenceIds.push(evId);
           contributingFactors.push('Average speed declining');

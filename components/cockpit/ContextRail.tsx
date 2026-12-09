@@ -59,7 +59,7 @@ function MobilityCard({ mobilityState }: { mobilityState: MobilityState }) {
 
   return (
     <section className="rail-section">
-      <div className="section-heading"><span>TRAFFIC INTELLIGENCE</span><DataClassBadge type="Observed" /></div>
+      <div className="section-heading"><span>TRAFFIC INTELLIGENCE</span><DataClassBadge type="Simulated" /></div>
       <div className="intel-grid">
         {rows.map(([label, value]) => (
           <div key={label}>
