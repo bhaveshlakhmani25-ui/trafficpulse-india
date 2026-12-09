@@ -208,6 +208,8 @@ button { font: inherit; }
 .sch-base { fill: none; stroke: #b9bdb6; stroke-width: .6; }
 .sch-major { fill: none; stroke: #9da19b; stroke-width: 1.2; }
 .sch-route { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.sch-route.synthetic { stroke-dasharray: 8 5; }
+.sch-route-label { fill: var(--ink); font-size: 13px; paint-order: stroke; stroke: var(--paper-2); stroke-width: 4; }
 .sch-num rect { fill: var(--ink); }
 .sch-num text { fill: var(--paper); font-size: 12px; font-weight: 700; text-anchor: middle; }
 .sch-elevated { fill: none; stroke: var(--risk-elev-fill); stroke-width: 4; stroke-linecap: round; }
@@ -399,7 +401,7 @@ tr.lit td, .fn-summary > div.lit { background: var(--action-tint); }
   .kpi-row { grid-template-columns: 1fr 1fr; }
   .kpi:nth-child(2) { border-right: 0; }
   .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
-  .map-frame { flex: none; height: 420px; }
+  .map-frame { flex: none; height: auto; aspect-ratio: 1000 / 700; }
   .map-key { left: 0; right: 0; bottom: 0; grid-template-columns: repeat(3, auto); column-gap: 14px; padding: 6px 10px; border-width: 1px 0 0; box-shadow: none; }
   .map-key strong, .map-key span:last-child { display: none; }
   .header-key { grid-column: 1 / -1; grid-row: 3; display: flex; padding: 6px 12px; border-top: 1px solid var(--rule); }
