@@ -1,4 +1,6 @@
 import { MobilityState, ScenarioState, Alert } from '../mobility/types';
+import { OpenMeteoWeatherSource } from '../dataSources/OpenMeteoWeatherSource';
+import { CityRegistry } from '../config/CityRegistry';
 import { SimulationSource } from '../dataSources/SimulationSource';
 import { TrafficForecastEngine } from '../intelligence/TrafficForecastEngine';
 import { IncidentRiskEngine } from '../intelligence/IncidentRiskEngine';
@@ -12,6 +14,7 @@ export class ScenarioEngine {
   private listeners: Set<StateListener> = new Set();
   private timers: ReturnType<typeof setTimeout>[] = [];
   private simulationSource = new SimulationSource();
+  private weatherSource = new OpenMeteoWeatherSource(this.simulationSource, id => CityRegistry.getCityConfig(id).centerCoordinates);
 
   constructor(cityId: string = 'bengaluru') {
     this.initializeState(cityId);
@@ -22,7 +25,7 @@ export class ScenarioEngine {
     const checkpoints = await this.simulationSource.getNodes(cityId);
     const cameras = await this.simulationSource.getCameras(cityId);
     const roadConditions = await this.simulationSource.getConditions(cityId);
-    const weather = await this.simulationSource.getCurrentWeather(cityId);
+    const weather = await this.weatherSource.getCurrentWeather(cityId);
     const routes = this.simulationSource.getDemoRoutes(cityId);
 
     this.state = {

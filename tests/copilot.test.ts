@@ -29,6 +29,12 @@ describe('buildRiskBrief', () => {
   it('always says the data is simulated', () => {
     expect(brief.dataNote).toMatch(/SIMULATED/);
   });
+
+  it('reports live weather only when the weather really is observed', () => {
+    expect(brief.dataNote).toMatch(/weather is SIMULATED/);
+    const live = buildRiskBrief({ ...state, weather: { ...state.weather!, dataClass: 'OBSERVED' } });
+    expect(live.dataNote).toMatch(/weather is LIVE \(Open-Meteo\)/);
+  });
 });
 
 describe('answerOffline', () => {

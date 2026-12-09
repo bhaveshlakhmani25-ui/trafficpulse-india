@@ -1,5 +1,5 @@
-export type SourceType = 'simulation' | 'mapbox' | 'iudx' | 'user';
-export type Provenance = 'DEMO_SIMULATION' | 'MAPBOX_DIRECTIONS_API' | 'IUDX_ADAPTIVE_TRAFFIC' | 'BTP_HISTORICAL' | 'SYSTEM_GENERATED' | 'CITY_SIMULATION';
+export type SourceType = 'simulation' | 'mapbox' | 'iudx' | 'user' | 'open-meteo';
+export type Provenance = 'DEMO_SIMULATION' | 'MAPBOX_DIRECTIONS_API' | 'IUDX_ADAPTIVE_TRAFFIC' | 'BTP_HISTORICAL' | 'SYSTEM_GENERATED' | 'CITY_SIMULATION' | 'OPEN_METEO';
 export type IncidentType = 'accident' | 'breakdown' | 'construction' | 'hazard' | 'congestion';
 export type IncidentSeverity = 'low' | 'medium' | 'high' | 'critical';
 export type TrafficState = 'free-flow' | 'moderate' | 'congested' | 'severe';

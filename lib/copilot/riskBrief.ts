@@ -4,7 +4,7 @@ import { MobilityState, RiskLevel } from '../mobility/types';
 export interface RiskBrief {
   city: string;
   dataNote: string;
-  weather: { rainfall: string; visibility: string } | null;
+  weather: { rainfall: string; visibility: string; live: boolean } | null;
   activeIncidents: { road: string; type: string; severity: string }[];
   topRisks: { road: string; score: number; level: RiskLevel; confidence: number; factors: string[] }[];
 }
@@ -27,10 +27,11 @@ export function buildRiskBrief(state: MobilityState, maxRoads = 5): RiskBrief {
     .sort((a, b) => b.score - a.score || LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level))
     .slice(0, maxRoads);
 
+  const weatherLive = state.weather?.dataClass === 'OBSERVED';
   return {
     city: state.cityId,
-    dataNote: 'Traffic, weather and incidents are SIMULATED for this demo; risk weights are uncalibrated assumptions.',
-    weather: state.weather ? { rainfall: state.weather.rainfall, visibility: state.weather.visibility } : null,
+    dataNote: `Traffic and incidents are SIMULATED for this demo; weather is ${weatherLive ? 'LIVE (Open-Meteo)' : 'SIMULATED'}; risk weights are uncalibrated assumptions.`,
+    weather: state.weather ? { rainfall: state.weather.rainfall, visibility: state.weather.visibility, live: weatherLive } : null,
     activeIncidents: state.incidents.filter(i => i.status === 'active').map(i => ({ road: i.roadName, type: i.type, severity: i.severity })),
     topRisks,
   };
@@ -51,7 +52,9 @@ function describe(r: RiskBrief['topRisks'][number], hi: boolean) {
 export function answerOffline(question: string, brief: RiskBrief): string {
   const q = question.toLowerCase();
   const hi = /[\u0900-\u097F]/.test(question); // Devanagari script -> answer in Hindi
-  const note = hi ? ' (डेमो डेटा: ट्रैफ़िक और मौसम सिम्युलेटेड हैं।)' : ` (${brief.dataNote})`;
+  const note = hi
+    ? (brief.weather?.live ? ' (डेमो डेटा: ट्रैफ़िक सिम्युलेटेड है, मौसम लाइव है।)' : ' (डेमो डेटा: ट्रैफ़िक और मौसम सिम्युलेटेड हैं।)')
+    : ` (${brief.dataNote})`;
   const d = (r: RiskBrief['topRisks'][number]) => describe(r, hi);
   const named = brief.topRisks.find(r => q.includes(r.road.toLowerCase()));
 
