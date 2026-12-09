@@ -150,18 +150,13 @@ button { font: inherit; }
 .nav-hindi { font-family: var(--hindi); font-size: 12px; font-weight: 400; color: var(--ink-3); }
 .nav-note { min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center; color: #fff; background: var(--risk-high); font-size: 12px; font-weight: 500; }
 .nav-links { margin-top: 2px; }
-.sidebar-index { margin: auto 16px 16px; padding: 12px 14px; border: 1px solid var(--rule); display: grid; gap: 2px; }
-.sidebar-index > span { font-size: 12px; color: var(--ink-3); }
-.sidebar-index strong { font-size: 28px; font-weight: 700; line-height: 1.1; }
-.sidebar-index strong small { font-size: 13px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }
-.sidebar-index > small { font-size: 12px; color: var(--ink-3); }
 
 .app-shell.sidebar-collapsed .app-header { grid-template-columns: 64px minmax(0, 1fr) auto auto; }
 .app-shell.sidebar-collapsed .workspace { grid-template-columns: 64px minmax(0, 1fr) 440px; }
 .app-shell.sidebar-collapsed .brand { justify-content: center; padding: 0; }
 .app-shell.sidebar-collapsed .brand-full { display: none; }
 .app-shell.sidebar-collapsed .brand-icon-only { display: block; }
-.sidebar.collapsed .nav-caption, .sidebar.collapsed .nav-label, .sidebar.collapsed .nav-note, .sidebar.collapsed .sidebar-index { display: none; }
+.sidebar.collapsed .nav-caption, .sidebar.collapsed .nav-label, .sidebar.collapsed .nav-note { display: none; }
 .sidebar.collapsed .nav-item { justify-content: center; padding: 0; }
 
 /* Data-class badge: a square key mark plus a word, matching the header key. */
@@ -372,7 +367,7 @@ tr.lit td, .fn-summary > div.lit { background: var(--action-tint); }
   .brand { justify-content: center; padding: 0; }
   .brand-full { display: none; }
   .brand-icon-only { display: block; }
-  .nav-caption, .nav-label, .nav-note, .sidebar-index { display: none; }
+  .nav-caption, .nav-label, .nav-note { display: none; }
   .nav-item { justify-content: center; padding: 0; }
   .clock { display: none; }
 }
@@ -389,13 +384,14 @@ tr.lit td, .fn-summary > div.lit { background: var(--action-tint); }
   .sidebar .nav-list { flex-direction: row; padding: 4px; }
   .sidebar .nav-item { width: auto; padding: 0 10px; min-height: 40px; }
   .sidebar .nav-label { display: flex; }
-  .sidebar .nav-hindi, .nav-links, .nav-caption, .sidebar-index { display: none; }
+  .sidebar .nav-hindi, .nav-links, .nav-caption { display: none; }
   .content-area { overflow: visible; padding: 12px; }
   .kpi-row { grid-template-columns: 1fr 1fr; }
   .kpi:nth-child(2) { border-right: 0; }
   .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
   .map-frame { flex: none; height: 420px; }
-  .map-key { font-size: 12px; padding: 8px 10px; }
+  .map-key { grid-template-columns: 1fr 1fr; column-gap: 12px; padding: 8px 10px; right: 12px; }
+  .map-key strong { grid-column: 1 / -1; }
   .schematic-note { padding: 6px 12px; text-align: left; }
   .analytics-grid { grid-template-columns: 1fr; }
   .trend-card, .distribution { grid-row: auto; grid-column: auto; }

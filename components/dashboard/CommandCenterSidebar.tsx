@@ -1,7 +1,6 @@
 import React from 'react';
 import { useCityContext } from '../../lib/contexts/CityContext';
 import { Button, Icon, IconName } from '../ui/FigmaShared';
-import { calculateMobilityIndex } from '../../lib/mobility/selectors';
 
 type View = {
   id: string;
@@ -83,11 +82,6 @@ export default function CommandCenterSidebar() {
         </a>
       </nav>
 
-      <div className="sidebar-index shrink-0 mt-auto">
-        <span>Mobility index</span>
-        <strong>{mobilityState ? calculateMobilityIndex(mobilityState) : '--'}<small>/100</small></strong>
-        <small>From simulated traffic</small>
-      </div>
     </aside>
   );
 }
