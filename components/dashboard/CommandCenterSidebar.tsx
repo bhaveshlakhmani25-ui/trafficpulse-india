@@ -1,28 +1,29 @@
 import React from 'react';
 import { useCityContext } from '../../lib/contexts/CityContext';
-import { Button, Icon, StatusIndicator, IconName } from '../ui/FigmaShared';
+import { Button, Icon, IconName } from '../ui/FigmaShared';
 import { calculateMobilityIndex } from '../../lib/mobility/selectors';
 
 type View = {
   id: string;
   label: string;
+  hindi: string;
   icon: IconName;
   note?: string;
 };
 
 const views: View[] = [
-  { id: "overview", label: "Overview", icon: "grid" },
-  { id: "roadAhead", label: "Road Ahead", icon: "road" },
-  { id: "traffic", label: "Traffic", icon: "traffic" },
-  { id: "incidents", label: "Incidents", icon: "incident" },
-  { id: "risk", label: "Risk & Forecast", icon: "risk" },
-  { id: "roadQuality", label: "Road Quality", icon: "quality" },
-  { id: "cameras", label: "Cameras", icon: "camera" },
-  { id: "checkpoints", label: "Checkpoints", icon: "checkpoint" },
-  { id: "weather", label: "Weather", icon: "weather" },
-  { id: "routes", label: "Routes", icon: "route" },
-  { id: "copilot", label: "Risk Co-Pilot", icon: "spark" },
-  { id: "dataSources", label: "Data Sources", icon: "database" },
+  { id: "overview", label: "Overview", hindi: "अवलोकन", icon: "grid" },
+  { id: "roadAhead", label: "Road ahead", hindi: "आगे की सड़क", icon: "road" },
+  { id: "traffic", label: "Traffic", hindi: "यातायात", icon: "traffic" },
+  { id: "incidents", label: "Incidents", hindi: "घटनाएँ", icon: "incident" },
+  { id: "risk", label: "Risk and forecast", hindi: "जोखिम और पूर्वानुमान", icon: "risk" },
+  { id: "roadQuality", label: "Road quality", hindi: "सड़क की हालत", icon: "quality" },
+  { id: "cameras", label: "Cameras", hindi: "कैमरे", icon: "camera" },
+  { id: "checkpoints", label: "Checkpoints", hindi: "चेकपॉइंट", icon: "checkpoint" },
+  { id: "weather", label: "Weather", hindi: "मौसम", icon: "weather" },
+  { id: "routes", label: "Routes", hindi: "मार्ग", icon: "route" },
+  { id: "copilot", label: "Risk Co-Pilot", hindi: "जोखिम सहायक", icon: "spark" },
+  { id: "dataSources", label: "Data sources", hindi: "डेटा स्रोत", icon: "database" },
 ];
 
 function SidebarItem({ item, active, onSelect, disabled }: { item: View; active: boolean; onSelect: () => void; disabled: boolean }) {
@@ -34,14 +35,16 @@ function SidebarItem({ item, active, onSelect, disabled }: { item: View; active:
       title={item.label}
     >
       <span className="nav-icon"><Icon name={item.icon} size={17} /></span>
-      <span className="nav-label">{item.label}</span>
+      <span className="nav-label">{item.label}<span className="nav-hindi" lang="hi">{item.hindi}</span></span>
       {item.note && <span className="nav-note">{item.note}</span>}
     </Button>
   );
 }
 
+const REPO = 'https://github.com/bhaveshlakhmani25-ui/trafficpulse-india';
+
 export default function CommandCenterSidebar() {
-  const { activeSection, setActiveSection, isTransitioning, mobilityState, sidebarCollapsed, setSidebarCollapsed } = useCityContext();
+  const { activeSection, setActiveSection, isTransitioning, mobilityState, sidebarCollapsed } = useCityContext();
 
   // Add notes based on active state (e.g., number of incidents)
   const viewsWithNotes = views.map(v => {
@@ -53,15 +56,8 @@ export default function CommandCenterSidebar() {
 
   return (
     <aside className={`sidebar ${sidebarCollapsed ? 'collapsed' : ''}`} style={{ height: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
-      <div className="nav-caption shrink-0 flex justify-between items-center w-full">
-        <span className="sidebar-title-text">INTELLIGENCE</span>
-        <button 
-          onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-          className="text-[var(--sidebar-muted)] hover:text-white transition-colors"
-          aria-label={sidebarCollapsed ? "Expand navigation" : "Collapse navigation"}
-        >
-          <Icon name={sidebarCollapsed ? "chevron-right" : "chevron"} size={16} />
-        </button>
+      <div className="nav-caption shrink-0">
+        <span className="sidebar-title-text">Sections <span lang="hi">खंड</span></span>
       </div>
       <nav className="nav-list shrink-0" aria-label="Primary navigation">
         {viewsWithNotes.map((item) => (
@@ -75,32 +71,22 @@ export default function CommandCenterSidebar() {
         ))}
       </nav>
       
-      <div className="nav-caption shrink-0 mt-6 border-t border-[var(--sidebar-border)] pt-6">ACCOUNT</div>
-      <nav className="nav-list shrink-0 mb-6">
-         <div className="nav-item opacity-60 cursor-not-allowed flex items-center">
-            <span className="nav-icon"><Icon name="clock" size={17} /></span>
-            <span className="nav-label">Sign in</span>
-         </div>
-         <div className="nav-item opacity-60 cursor-not-allowed flex items-center">
-            <span className="nav-icon"><Icon name="route" size={17} /></span>
-            <span className="nav-label">Manage profile</span>
-         </div>
-         <div className="nav-item opacity-60 cursor-not-allowed flex items-center">
-            <span className="nav-icon"><Icon name="layers" size={17} /></span>
-            <span className="nav-label">Preferences</span>
-         </div>
+      <div className="nav-caption shrink-0">
+        <span className="sidebar-title-text">Open data <span lang="hi">खुला डेटा</span></span>
+      </div>
+      <nav className="nav-list shrink-0 nav-links" aria-label="Open data">
+        <a className="nav-item" href={`${REPO}/tree/main/lib/blackspots/data`} target="_blank" rel="noreferrer">
+          <span className="nav-icon"><Icon name="database" size={17} /></span><span className="nav-label">Download the data</span>
+        </a>
+        <a className="nav-item" href={`${REPO}/blob/main/docs/FUTURE_SCOPE.md`} target="_blank" rel="noreferrer">
+          <span className="nav-icon"><Icon name="plus" size={17} /></span><span className="nav-label">Add your city</span>
+        </a>
       </nav>
 
-      <div className="sidebar-system shrink-0 mt-auto">
-        <div className="system-orbit"><span>{mobilityState ? calculateMobilityIndex(mobilityState) : '--'}</span><small>MOBILITY</small></div>
-        <div>
-          <span className="sidebar-system-title">{isTransitioning ? 'Updating Network' : 'Network stable'}</span>
-          <small>{isTransitioning ? 'Syncing...' : 'Live'}</small>
-        </div>
-      </div>
-      <div className="sidebar-footer shrink-0">
-        <span>TP / 01.4</span>
-        <StatusIndicator label={isTransitioning ? "Syncing" : "Online"} tone={isTransitioning ? "cyan" : "good"} />
+      <div className="sidebar-index shrink-0 mt-auto">
+        <span>Mobility index</span>
+        <strong>{mobilityState ? calculateMobilityIndex(mobilityState) : '--'}<small>/100</small></strong>
+        <small>From simulated traffic</small>
       </div>
     </aside>
   );

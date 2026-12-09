@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CityRegistry } from '../../lib/config/CityRegistry';
 import { useCityContext } from '../../lib/contexts/CityContext';
-import { Button, Icon, DataClassBadge, StatusIndicator } from '../ui/FigmaShared';
+import { Button, Icon } from '../ui/FigmaShared';
 import Image from 'next/image';
 import { BrandAssets } from '../../lib/brandAssets';
 
@@ -18,54 +18,48 @@ export default function CockpitHeader() {
 
   if (!activeCity) return null;
 
+  const cities = CityRegistry.getAllSupportedCities().map(name => CityRegistry.getCityConfig(name));
+
   return (
     <header className="app-header">
-      <div 
-        className="brand cursor-pointer" 
+      <button
+        className="brand"
         onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-        aria-label="Toggle navigation"
+        aria-label={sidebarCollapsed ? "Expand navigation" : "Collapse navigation"}
         aria-expanded={!sidebarCollapsed}
       >
-        <div className="brand-icon-only">
-          <Image src={BrandAssets.IconDark} alt="TrafficPulse AI Icon" width={32} height={32} />
-        </div>
-        <div className="brand-full">
-          <Image src={BrandAssets.LogoDarkOnNavy} alt="TrafficPulse AI" width={140} height={32} priority />
-        </div>
+        <Image className="brand-icon-only" src={BrandAssets.IconMonoNavy} alt="" width={28} height={28} />
+        <span className="brand-full">
+          <Image src={BrandAssets.LogoMonoNavy} alt="TrafficPulse AI" width={132} height={30} priority />
+          <small>Open road-risk data, India</small>
+        </span>
+      </button>
+
+      <nav className="city-tabs" aria-label="City">
+        {cities.map(cfg => (
+          <button
+            key={cfg.id}
+            className={`city-tab ${cfg.id === activeCity.id ? 'on' : ''}`}
+            aria-current={cfg.id === activeCity.id ? 'page' : undefined}
+            disabled={isTransitioning}
+            onClick={() => cfg.id !== activeCity.id && setActiveCity(cfg.id)}
+          >
+            {cfg.name}
+          </button>
+        ))}
+      </nav>
+
+      <div className="header-key" aria-label="What the labels mean">
+        <span><i className="key-real" />Real record</span>
+        <span><i className="key-live" />Live reading</span>
+        <span><i className="key-sim" />Simulated</span>
       </div>
-      <div className="relative">
-        <select 
-          value={activeCity.id}
-          disabled={isTransitioning}
-          onChange={(e) => setActiveCity(e.target.value)}
-          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-          aria-label="Select City"
-        >
-          {CityRegistry.getAllSupportedCities().map(name => {
-            const cfg = CityRegistry.getCityConfig(name);
-            return <option key={cfg.id} value={cfg.id}>{cfg.name}</option>;
-          })}
-        </select>
-        <Button className="city-selector" label="Select city">
-          <Icon name="location" size={16} /><span><small>CITY</small>{activeCity.name}</span><Icon name="chevron" size={15} />
-        </Button>
-      </div>
-      
-      <div className="header-provenance">
-        <DataClassBadge type={activeCity.dataMode === 'simulation' ? "Simulated" : "Observed"} />
-        <span className="header-rule" />
-        <span className="network-label">NETWORK {activeCity.id.toUpperCase().substring(0, 3)}</span>
-      </div>
-      
+
       <div className="header-actions">
-        {isTransitioning ? (
-           <StatusIndicator label="Switching..." tone="cyan" />
-        ) : (
-           <StatusIndicator label="System active" tone="good" />
-        )}
-        <div className="clock"><small>LOCAL TIME</small>{time}</div>
+        {isTransitioning && <span className="header-status">Loading {activeCity.name}…</span>}
+        <time className="clock" aria-label="Local time">{time}</time>
         <Button className={isDemoDriveActive ? "drive-button active" : "drive-button"} onClick={() => setDemoDriveActive(!isDemoDriveActive)}>
-          <Icon name={isDemoDriveActive ? "route" : "car"} size={17} />{isDemoDriveActive ? "Drive active" : "Start demo drive"}
+          <Icon name={isDemoDriveActive ? "route" : "car"} size={17} />{isDemoDriveActive ? "Stop demo drive" : "Start demo drive"}
         </Button>
       </div>
     </header>
