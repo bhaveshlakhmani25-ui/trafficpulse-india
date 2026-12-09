@@ -72,3 +72,20 @@ describe('distanceAlongRouteMeters', () => {
     expect(distanceAlongRouteMeters(route, [77.3, 28.7])).toBeUndefined();
   });
 });
+
+import { TrafficForecastEngine } from '../lib/intelligence/TrafficForecastEngine';
+import { MobilityState } from '../lib/mobility/types';
+
+describe('TrafficForecastEngine ids', () => {
+  it('gives the same forecast the same id across runs, so voice alerts are not repeated', () => {
+    const state = {
+      segments: [{ id: 'seg1', roadName: 'R', trafficState: 'severe', freeFlowSpeedKmh: 50 }],
+      incidents: [{ id: 'i1', roadName: 'R', status: 'active', dataClass: 'SIMULATED' }],
+      checkpoints: [],
+    } as unknown as MobilityState;
+    const a = TrafficForecastEngine.calculateForecast(state);
+    const b = TrafficForecastEngine.calculateForecast(state);
+    expect(a.forecasts[0].id).toBe(b.forecasts[0].id);
+    expect(a.evidence.map(e => e.id)).toEqual(b.evidence.map(e => e.id));
+  });
+});
